@@ -1,8 +1,8 @@
 # respond.io onboarding — Product Designer assessment
 
-**Prototype:** _TBD (live link)_  
-**Storybook:** _TBD (live link)_  
-**Repo:** _TBD_
+**Prototype:** https://chanyenqi018-ui.github.io/respondio-onboarding/  
+**Storybook:** https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/  
+**Repo:** https://github.com/chanyenqi018-ui/respondio-onboarding
 
 > Run locally: `npm install` · `npm run dev` (prototype) · `npm run storybook` (components)
 
