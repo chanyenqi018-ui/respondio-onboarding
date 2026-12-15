@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>respond.io · Design 2 v4 — 3 fast steps with feature panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1A6EFF; --blue-hover:#0058F0; --blue-tint:#F0F5FF;
+    --ink:#282E34; --ink-2:#626F7F; --ink-3:#8A96A3;
+    --line:#E3E8EF; --line-strong:#CBD4DF; --white:#FFFFFF;
+    --radius:8px;
+    --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{font-family:var(--font);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+  .split{display:flex;min-height:100vh;min-height:100dvh}
+
+  /* ---------- LEFT PANE ---------- */
+  .left{width:56%;background:var(--white);display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 40px 0}
+  .logo{display:flex;align-items:center;height:22px}
+  .logo svg{height:22px;width:auto;display:block}
+  .skip-ws{white-space:nowrap;color:var(--ink-2);font-size:14px;font-weight:500;text-decoration:none;padding:6px 4px;border-radius:6px}
+  .skip-ws:hover{color:var(--ink);text-decoration:underline}
+
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 40px}
+  .q{width:100%;max-width:460px;animation:rise .28s var(--ease)}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .q h1{font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0 0 8px;text-align:center}
+  .q .sub{font-size:15px;line-height:1.5;color:var(--ink-2);margin:0 0 28px;text-align:center}
+
+  /* TextField */
+  .field{display:block}
+  .field label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin:0 0 8px}
+  .field input{width:100%;height:48px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--white);
+    border:1px solid var(--line-strong);border-radius:var(--radius);transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+  .field input::placeholder{color:var(--ink-3)}
+  .field input:hover{border-color:#A9B5C3}
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,110,255,.16)}
+  .helper{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+  /* OptionTile */
+  .tiles{display:flex;flex-direction:column;gap:10px}
+  .tile{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;background:var(--white);
+    border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);
+    transition:border-color .15s var(--ease),background .15s var(--ease),box-shadow .15s var(--ease)}
+  .tile:hover{border-color:var(--line-strong);background:#FAFBFD}
+  .tile[aria-checked="true"]{border-color:var(--blue);background:var(--blue-tint);box-shadow:inset 0 0 0 1px var(--blue)}
+  .tile .ico{flex:0 0 36px;height:36px;border-radius:8px;background:#F4F6F9;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+  .tile[aria-checked="true"] .ico{background:var(--white);color:var(--blue)}
+  .tile .ico svg{width:18px;height:18px}
+  .tile .txt{flex:1;min-width:0}
+  .tile .t{display:block;font-size:15px;font-weight:600;line-height:1.35}
+  .tile .d{display:block;font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:2px}
+  .tile .radio{flex:0 0 18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--white);position:relative}
+  .tile[aria-checked="true"] .radio{border-color:var(--blue);background:var(--blue)}
+  .tile[aria-checked="true"] .radio::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--white)}
+
+  /* Completion */
+  .done{text-align:center}
+  .done .check{width:56px;height:56px;border-radius:50%;background:var(--blue-tint);color:var(--blue);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+  .done .check svg{width:26px;height:26px}
+  .done .summary{margin:24px auto 28px;max-width:360px;border:1px solid var(--line);border-radius:12px;text-align:left;overflow:hidden}
+  .done .row{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;font-size:14px;border-top:1px solid var(--line)}
+  .done .row:first-child{border-top:0}
+  .done .row span:first-child{color:var(--ink-2)}
+  .done .row span:last-child{font-weight:500;text-align:right}
+  .done .actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .note{margin:16px 0 0;font-size:13px;color:var(--ink-2);min-height:18px}
+
+  .btn{display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 18px;border-radius:var(--radius);
+    border:1px solid transparent;font-size:14px;font-weight:600;transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover:not(:disabled){background:var(--blue-hover)}
+  .btn-primary:disabled{background:#C9D6EA;color:#fff;cursor:not-allowed}
+  .btn-ghost{background:transparent;color:var(--ink-2)}
+  .btn-ghost:hover{background:#F4F6F9;color:var(--ink)}
+  .btn-link{background:none;border:0;color:var(--ink-2);font-size:14px;font-weight:500;padding:6px 8px;border-radius:6px;white-space:nowrap}
+  .btn-link:hover{color:var(--ink);text-decoration:underline}
+
+  /* ActionBar */
+  .actionbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 40px 32px;gap:12px}
+  .ab-left{justify-self:start}
+  .ab-right{justify-self:end;display:flex;align-items:center;gap:8px}
+  .progress{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:13px;font-weight:500}
+  .dots{display:flex;gap:6px}
+  .dot{width:8px;height:8px;border-radius:99px;background:#D6DDE6;transition:width .2s var(--ease),background .2s var(--ease)}
+  .dot.done{background:#9DBDF7}
+  .dot.active{width:22px;background:var(--blue)}
+  .hidden{visibility:hidden}
+
+  /* ---------- LEFT PANE v3b: real 3-screen grouping, all 9 questions ---------- */
+  .left{height:100vh;height:100dvh;min-height:0}
+  .stage{min-height:0;overflow-y:auto;align-items:flex-start;padding:28px 40px}
+  .q{max-width:520px;margin:auto}
+  .q.multi h1{font-size:26px;text-align:left;margin-bottom:6px}
+  .q.multi .sub{text-align:left;margin-bottom:22px}
+  .grp{margin:0 0 20px}
+  .grp:last-child{margin-bottom:4px}
+  .grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 9px}
+  .grp-t{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+  .grp-t .req{color:#D14343;margin-left:2px}
+  .opt-tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-left:6px}
+  .why{font-size:12.5px;line-height:1.45;color:var(--ink-3);margin:-3px 0 9px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field input{height:44px}
+  .field .err{display:none;margin:6px 0 0;font-size:12.5px;color:#C4322B}
+  .field.is-error input{border-color:#D14343;box-shadow:0 0 0 3px rgba(209,67,67,.14)}
+  .field.is-error .err{display:block}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 13px;border:1px solid var(--line-strong);border-radius:var(--radius);
+    background:var(--white);color:var(--ink);font-size:13.5px;font-weight:500;line-height:1.3;text-align:left;
+    transition:border-color .15s var(--ease),background .15s var(--ease),box-shadow .15s var(--ease)}
+  .chip:hover{border-color:#A9B5C3;background:#FAFBFD}
+  .chip[aria-checked="true"]{border-color:var(--blue);background:var(--blue-tint);box-shadow:inset 0 0 0 1px var(--blue);color:#0F4FC4}
+  .chip .mk-dot{flex:0 0 14px;height:14px;border-radius:50%;border:1.5px solid var(--line-strong);position:relative;background:#fff}
+  .chip[data-kind="multi"] .mk-dot{border-radius:4px}
+  .chip[aria-checked="true"] .mk-dot{border-color:var(--blue);background:var(--blue)}
+  .chip[aria-checked="true"] .mk-dot::after{content:"";position:absolute;left:3.5px;top:1.5px;width:4px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+  .chip.none{color:var(--ink-3);font-weight:400;border-style:dashed}
+
+  .search{position:relative;margin:0 0 9px}
+  .search input{width:100%;height:40px;padding:0 12px 0 36px;font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius);background:#fff}
+  .search input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,110,255,.16)}
+  .search svg{position:absolute;left:12px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--ink-3)}
+  .picked{font-size:12.5px;color:var(--ink-2);margin:8px 0 0}
+  .picked b{color:var(--ink);font-weight:600}
+
+  .phone{display:flex;gap:8px}
+  .phone select{flex:0 0 auto;height:44px;padding:0 30px 0 12px;font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius);
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23626F7F' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;appearance:none;-webkit-appearance:none}
+  .phone input{flex:1;min-width:0;height:44px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius)}
+  .phone input:focus,.phone select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,110,255,.16)}
+  .privacy{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .privacy svg{width:13px;height:13px;flex:none}
+
+  /* ---------- RIGHT PANE: marketing feature panel (v3) ---------- */
+  .right{width:44%;position:relative;overflow:hidden;background:#06010E;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:40px 36px;color:#fff}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+  .orb.p{width:520px;height:520px;background:#541773;opacity:.55;top:-160px;right:-180px}
+  .orb.b1{width:560px;height:560px;background:#003999;opacity:.6;bottom:-220px;left:-200px}
+  .orb.b2{width:360px;height:360px;background:#004AC7;opacity:.35;bottom:10%;right:-120px}
+
+  .mk{position:relative;z-index:1;width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center}
+  .mk-stage{position:relative;width:100%;height:470px;perspective:1400px}
+  .mk-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility 0s linear .55s}
+  .mk-slide.is-active{opacity:1;visibility:visible;transition:opacity .55s var(--ease)}
+  .mk-scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s var(--ease);will-change:transform}
+
+  .mk-photo{position:absolute;left:50%;top:6px;width:290px;height:392px;margin-left:-145px;border-radius:22px;overflow:hidden;
+    transform:translateZ(0) rotateY(-7deg) rotateX(2deg);
+    box-shadow:0 40px 80px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.10),0 0 90px -20px rgba(84,23,115,.55)}
+  .mk-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+  .mk-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,1,14,.55) 0%,rgba(6,1,14,0) 38%)}
+  .mk-floor{position:absolute;left:50%;bottom:34px;width:300px;height:46px;margin-left:-150px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(27,112,255,.38),rgba(84,23,115,.18) 45%,rgba(6,1,14,0) 72%);filter:blur(6px);transform:translateZ(-40px)}
+
+  .mk-card{position:absolute;display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:14px;
+    background:rgba(255,255,255,.96);color:#1C1D21;box-shadow:0 24px 44px -14px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.5) inset;
+    transform-style:preserve-3d;opacity:0}
+  .mk-slide.is-active .mk-card{animation:mkIn .6s cubic-bezier(.2,.8,.2,1) forwards, mkFloat 6s ease-in-out 1s infinite}
+  .mk-card .ic{flex:0 0 28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff}
+  .mk-card .ic svg{width:16px;height:16px;display:block}
+  .mk-card .tx{min-width:0}
+  .mk-card .hd{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:#6B7280;line-height:1.3}
+  .mk-card .bd{display:block;font-size:13px;font-weight:500;line-height:1.35;color:#1C1D21;margin-top:1px}
+  .mk-card.dark{background:rgba(20,14,34,.92);color:#fff;box-shadow:0 24px 44px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset}
+  .mk-card.dark .hd{color:#A9B4C6}
+  .mk-card.dark .bd{color:#fff}
+  @keyframes mkIn{from{opacity:0}to{opacity:1}}
+  @keyframes mkFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+
+  /* Step 1 cards */
+  .c-wa{left:6px;top:150px;width:214px;transform:translateZ(90px) rotateY(14deg) rotateZ(-2deg)}
+  .c-ig{right:0;top:62px;width:206px;transform:translateZ(70px) rotateY(-14deg) rotateZ(2deg)}
+  .c-ch{left:50%;bottom:22px;margin-left:-128px;width:256px;align-items:center;transform:translateZ(120px) rotateX(8deg)}
+  .ch-icons{display:flex;gap:7px}
+  .ch-icons span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+  .ch-icons svg{width:16px;height:16px;display:block}
+
+  /* Step 2 cards */
+  .c-as{left:0;top:96px;width:206px;align-items:center;transform:translateZ(90px) rotateY(14deg) rotateZ(-2deg)}
+  .c-note{right:0;top:214px;width:214px;transform:translateZ(100px) rotateY(-14deg) rotateZ(2deg)}
+  .c-team{left:50%;bottom:22px;margin-left:-118px;width:236px;align-items:center;transform:translateZ(120px) rotateX(8deg)}
+  .avs{display:flex}
+  .avs i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:flex;align-items:center;justify-content:center;
+    font-style:normal;font-size:11px;font-weight:600;color:#fff}
+  .avs i:first-child{margin-left:0}
+  .av-one{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;background:#1B70FF}
+
+  /* Step 3 cards */
+  .c-ai{left:0;top:120px;width:220px;transform:translateZ(100px) rotateY(14deg) rotateZ(-2deg)}
+  .c-wf{right:0;top:70px;width:206px;transform:translateZ(80px) rotateY(-14deg) rotateZ(2deg)}
+  .c-flow{left:50%;bottom:22px;margin-left:-132px;width:264px;align-items:center;transform:translateZ(120px) rotateX(8deg)}
+  .flow{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#3B4250}
+  .flow span{padding:4px 8px;border-radius:99px;background:#EEF3FF;color:#0F4FC4;white-space:nowrap}
+  .flow b{color:#9AA3B2;font-weight:500}
+  .ai-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#1B70FF;background:#EAF1FF;border-radius:99px;padding:2px 7px;margin-top:6px}
+
+  .mk-copy{margin-top:6px;text-align:center;min-height:92px;position:relative;width:100%}
+  .mk-text{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .5s var(--ease)}
+  .mk-text.is-active{opacity:1}
+  .mk-text h2{margin:0 0 8px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:#fff}
+  .mk-text p{margin:0 auto;max-width:380px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.70)}
+  .mk-dots{display:flex;gap:7px;margin-top:18px}
+  .mk-dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:width .25s var(--ease),background .25s var(--ease)}
+  .mk-dots i.on{width:22px;background:#1B70FF}
+
+  /* ---------- MOBILE ---------- */
+  @media (max-width: 900px){
+    .split{flex-direction:column}
+    .left,.right{width:100%}
+    .left{min-height:auto}
+    .topbar{padding:20px 20px 0}
+    .left{height:auto}
+    .stage{padding:28px 20px;align-items:flex-start;overflow:visible}
+    .two{grid-template-columns:1fr}
+    .q.multi h1{font-size:23px}
+    .q h1{font-size:24px}
+    .actionbar{padding:16px 20px 24px}
+    .right{padding:28px 20px 32px}
+    .mk-stage{height:400px}
+    .mk-photo{width:250px;height:338px;margin-left:-125px}
+  }
+  @media (max-width: 420px){
+    .ch{flex-wrap:wrap}
+    .ab-right .btn-link{padding:6px 4px}
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---------- v4: refined small pills (design for approval) ---------- */
+  .q{max-width:540px}
+  .q.multi h1{font-size:24px;line-height:1.3;letter-spacing:-.02em;margin-bottom:6px}
+  .q.multi .sub{font-size:14px;line-height:1.5;margin-bottom:26px;max-width:480px}
+  .grp{margin:0 0 24px}
+  .grp-h{margin:0 0 10px}
+  .grp-t{font-size:13px;font-weight:600;letter-spacing:-.003em;color:var(--ink)}
+  .why{font-size:12px;margin:-6px 0 10px}
+  .chips{gap:8px}
+  .chip{height:32px;min-height:32px;padding:0 13px;gap:6px;border-radius:999px;border-color:#D5DDE7;
+    font-size:13px;font-weight:500;line-height:1;white-space:nowrap;
+    transition:border-color .15s var(--ease),background .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease)}
+  .chip:hover,.chip.is-hover{border-color:#AEBAC8;background:#F6F8FB}
+  .chip[aria-checked="true"]{border-color:var(--blue);background:var(--blue-tint);color:#0F4FC4;box-shadow:none;font-weight:600}
+  .chip[aria-checked="true"]:hover,.chip[aria-checked="true"].is-hover{background:#E6EEFF}
+  .chip .mk-dot{flex:0 0 12px;width:12px;height:12px;border:1.5px solid #C3CDD9;background:#fff;transition:border-color .15s var(--ease),background .15s var(--ease)}
+  .chip[data-kind="multi"] .mk-dot{border-radius:3.5px}
+  .chip[aria-checked="true"] .mk-dot{border-color:var(--blue);background:var(--blue)}
+  .chip[aria-checked="true"] .mk-dot::after{left:3px;top:1px;width:3.5px;height:6.5px;border-width:0 1.6px 1.6px 0}
+  .search{margin:0 0 10px}
+  .search input{height:36px;font-size:13.5px;border-radius:var(--radius);border-color:#D5DDE7}
+  .stage{padding-top:24px}
+  .topbar{position:relative;z-index:3;background:#fff;padding-bottom:10px}
+  .topbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(#fff,rgba(255,255,255,0));pointer-events:none}
+  .chip:hover,.chip.is-hover{border-color:#9FABB9;background:#F1F4F8;color:var(--ink)}
+
+  /* ---------- v5: smaller pills, polished type, subtle motion ---------- */
+  .q.multi h1{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.022em;margin-bottom:6px}
+  .q.multi .sub{font-size:13.5px;line-height:1.5;color:var(--ink-2);margin-bottom:22px;max-width:470px}
+  .grp{margin:0 0 20px}
+  .grp-h{margin:0 0 8px}
+  .grp-t{font-size:12.5px;font-weight:600;letter-spacing:-.002em}
+  .why{font-size:12px;margin:-4px 0 8px}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .chips{gap:7px}
+  .chip{height:28px;min-height:28px;padding:0 11px;gap:6px;font-size:12.5px;
+    transition:border-color .15s var(--ease),background .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease),scale .12s var(--ease)}
+  .chip:active{scale:.97}
+  .chip .mk-dot{flex:0 0 11px;width:11px;height:11px;border-width:1.4px}
+  .chip[aria-checked="true"] .mk-dot::after{left:2.8px;top:.8px;width:3px;height:6px;border-width:0 1.5px 1.5px 0}
+  .chip .mk-dot::after{transition:opacity .15s var(--ease)}
+  .search{margin:0 0 8px}
+  .search input{height:34px;font-size:13px}
+  .btn{transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease),scale .12s var(--ease)}
+  .btn:active:not(:disabled){scale:.97}
+  .dot{transition:width .3s var(--ease),background .3s var(--ease)}
+  .mk-dots i{transition:width .3s var(--ease),background .3s var(--ease)}
+
+  /* left content between steps */
+  .q{animation:stepIn .25s var(--ease)}
+  .q.from-back{animation-name:stepInBack}
+  @keyframes stepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+  @keyframes stepInBack{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+  /* right panel: crossfade, photo ease-in, cards pop in sequence, gentle float */
+  .mk-slide{transition:opacity .45s var(--ease),visibility 0s linear .45s}
+  .mk-slide.is-active{transition:opacity .45s var(--ease)}
+  .mk-slide.is-active .mk-photo{animation:photoIn .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes photoIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+  .mk-slide.is-active .mk-card{animation:cardPop .35s cubic-bezier(.3,1.45,.55,1) both, cardFloat 6s ease-in-out infinite}
+  .mk-slide.is-active .mk-card:nth-of-type(3){animation-delay:.22s,.9s;animation-duration:.35s,5.6s}
+  .mk-slide.is-active .mk-card:nth-of-type(4){animation-delay:.29s,2.4s;animation-duration:.35s,6.4s}
+  .mk-slide.is-active .mk-card:nth-of-type(5){animation-delay:.36s,3.8s;animation-duration:.35s,7s}
+  @keyframes cardPop{0%{opacity:0;scale:.9}100%{opacity:1;scale:1}}
+  @keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+  .mk-card .ic,.mk-card .av-one,.mk-card .avs,.mk-card .ch-icons,.mk-card .flow{animation:none}
+  .mk-slide.is-active .mk-card .ic,.mk-slide.is-active .mk-card .av-one,.mk-slide.is-active .mk-card .avs,
+  .mk-slide.is-active .mk-card .ch-icons,.mk-slide.is-active .mk-card .flow{animation:iconPop .35s cubic-bezier(.3,1.6,.55,1) both;animation-delay:inherit}
+  .mk-slide.is-active .mk-card:nth-of-type(3) :is(.ic,.av-one,.avs,.ch-icons,.flow){animation-delay:.30s}
+  .mk-slide.is-active .mk-card:nth-of-type(4) :is(.ic,.av-one,.avs,.ch-icons,.flow){animation-delay:.37s}
+  .mk-slide.is-active .mk-card:nth-of-type(5) :is(.ic,.av-one,.avs,.ch-icons,.flow){animation-delay:.44s}
+  @keyframes iconPop{0%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+
+  @media (max-width:900px){
+    .q.multi h1{font-size:21px}
+    .q h1{font-size:22px}
+    .topbar{padding-bottom:8px}
+    .right{padding:24px 16px 32px}
+  }
+  .progress span:last-child{white-space:nowrap}
+  @media (max-width:420px){
+    .actionbar{gap:8px;padding-left:16px;padding-right:16px}
+    .progress{gap:8px}
+    .btn{padding:0 14px}
+    .chip{height:30px;min-height:30px}
+    .mk-stage{height:380px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .mk-card{opacity:1!important;scale:1!important}
+  }
+
+  /* ---------- v6: a little more breathing room (sizes unchanged) ---------- */
+  .topbar{padding-left:56px;padding-right:56px}
+  .stage{padding:16px 56px}
+  .actionbar{padding:12px 56px 16px}
+  .q.multi .sub{margin-bottom:28px}
+  .grp{margin:0 0 26px}
+  .grp:last-child{margin-bottom:4px}
+  .grp-h{margin:0 0 10px}
+  .chips{gap:9px}
+  @media (max-width:900px){
+    .topbar{padding-left:24px;padding-right:24px}
+    .stage{padding:28px 24px}
+    .actionbar{padding:16px 24px 24px}
+  }
+  @media (max-width:420px){
+    .actionbar{padding-left:20px;padding-right:20px}
+  }
+</style>
+</head>
+<body>
+<div class="split">
+  <!-- LEFT: light app.respond.io surface -->
+  <section class="left" aria-label="Onboarding">
+    <header class="topbar">
+      <div class="logo" aria-label="respond.io"><svg width="614" height="99" viewBox="0 0 614 99" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clipLogoHeader)">
+<path d="M150.278 28.8745V44.1454H146.113C142.147 44.1454 139.172 45.137 137.189 47.1202C135.206 49.1034 134.214 52.0783 134.214 56.2431V79.0502H116.96V28.8745H132.627V34.2292C135.801 30.0644 139.965 28.0812 145.32 28.0812C147.105 28.0812 148.692 28.2795 150.278 28.8745Z" fill="#1A1A1C"/>
+<path d="M203.628 59.8129H171.698C173.483 63.5811 177.251 65.5643 182.804 65.5643C187.167 65.5643 191.53 64.3744 195.893 61.5978L202.041 73.2989C196.091 77.8603 189.547 80.0419 182.209 80.0419C174.078 80.0419 167.335 77.662 161.98 72.5056C156.625 67.5475 154.047 61.2012 154.047 53.8632C154.047 46.5253 156.625 40.3773 161.781 35.2208C166.938 30.0644 173.284 27.6846 180.821 27.6846C187.96 27.6846 193.712 30.0644 198.075 34.6259C202.438 39.1873 204.619 44.7404 204.619 51.4834C204.818 54.2599 204.421 57.0364 203.628 59.8129ZM171.103 48.7068H188.555C188.555 46.5253 187.762 44.7404 186.175 43.3521C184.589 41.9638 182.605 41.1705 180.424 41.1705C178.242 41.1705 176.259 41.7655 174.672 43.1538C172.888 44.3437 171.698 46.1286 171.103 48.7068Z" fill="#1A1A1C"/>
+<path d="M208.982 70.5223L216.915 60.4078C221.278 64.5726 225.84 66.5558 230.798 66.5558C233.773 66.5558 235.161 65.7625 235.161 64.3743C235.161 63.581 234.169 62.5894 232.186 61.9944L226.633 59.6145C221.477 57.6313 217.709 55.2514 215.527 52.8715C213.346 50.4917 212.156 47.3185 212.156 43.5503C212.156 38.5923 213.941 34.8241 217.51 32.0476C221.08 29.2711 225.642 27.8828 231.591 27.8828C239.524 27.8828 245.672 30.2627 250.432 35.2208L242.301 45.7319C238.929 42.9554 235.359 41.3688 231.79 41.3688C229.41 41.3688 228.22 41.9638 228.22 43.352C228.22 44.3436 229.41 45.1369 231.591 46.1285L236.549 48.1118C241.904 50.095 245.474 52.2766 247.854 54.6564C250.035 57.0363 251.225 60.0112 251.225 63.7793C251.225 68.9357 249.242 72.9022 245.474 76.0754C241.507 79.0502 236.549 80.4385 230.6 80.4385C226.038 80.4385 222.072 79.6452 218.304 78.0586C214.337 75.877 211.164 73.4971 208.982 70.5223Z" fill="#1A1A1C"/>
+<path d="M306.359 35.0225C310.921 39.9806 313.102 46.1286 313.102 53.8632C313.102 61.3995 310.921 67.7459 306.359 72.7039C301.798 77.662 296.046 80.2402 289.105 80.2402C283.75 80.2402 279.586 78.6536 276.214 75.6788V97.0977H258.96V28.8745H274.628V34.0309C277.602 29.6678 282.362 27.6846 288.907 27.6846C296.046 27.6846 301.798 30.0645 306.359 35.0225ZM292.477 61.5978C294.46 59.6146 295.253 57.0364 295.253 53.8632C295.253 50.6901 294.262 48.1119 292.477 46.1286C290.692 44.1454 288.312 43.3521 285.337 43.3521C282.56 43.3521 280.181 44.3437 278.396 46.1286C276.611 47.9135 275.619 50.4917 275.619 53.8632C275.619 57.2347 276.611 59.8129 278.396 61.5978C280.181 63.5811 282.56 64.5727 285.337 64.5727C288.312 64.3744 290.692 63.5811 292.477 61.5978Z" fill="#1A1A1C"/>
+<path d="M319.25 53.8632C319.052 46.7236 321.828 40.5755 327.183 35.2208C332.538 30.0644 339.082 27.4862 346.42 27.4862C353.956 27.2879 360.303 29.8661 365.856 35.2208C371.211 40.3772 373.987 46.7236 373.789 53.8632C373.987 61.0028 371.211 67.1508 365.856 72.5056C360.501 77.662 353.956 80.2402 346.42 80.2402C338.884 80.4385 332.538 77.8603 327.183 72.5056C321.63 67.1508 319.052 61.0028 319.25 53.8632ZM353.361 61.2012C355.146 59.2179 356.138 56.6397 356.138 53.8632C356.138 50.8883 355.146 48.3101 353.361 46.5252C351.577 44.542 349.197 43.5504 346.42 43.5504C343.644 43.5504 341.264 44.542 339.479 46.5252C337.694 48.5085 336.702 50.8883 336.702 54.0615C336.702 57.2347 337.496 59.8129 339.479 61.5978C341.264 63.581 343.644 64.3743 346.42 64.3743C349.197 64.176 351.577 63.1844 353.361 61.2012Z" fill="#1A1A1C"/>
+<path d="M431.302 48.1119V78.852H414.048V50.4917C414.048 48.3102 413.453 46.5253 412.065 45.137C410.677 43.7487 408.892 43.1538 406.71 43.1538C404.529 43.1538 402.744 43.9471 401.554 45.137C400.165 46.5253 399.571 48.3102 399.571 50.4917V78.852H382.316V28.8745H397.984V33.0393C401.752 29.4695 406.512 27.6846 412.065 27.6846C417.816 27.6846 422.576 29.4695 425.948 33.2376C429.517 36.8074 431.302 41.7655 431.302 48.1119Z" fill="#1A1A1C"/>
+<path d="M476.322 3.88574H493.576V78.8519H477.908V73.6955C474.933 77.8603 470.174 80.0419 463.629 80.0419C456.688 80.0419 450.936 77.662 446.375 72.7039C441.813 67.7458 439.632 61.5978 439.632 54.0615C439.632 46.5252 441.813 40.1789 446.375 35.2208C450.936 30.2627 456.688 27.8829 463.629 27.8829C468.984 27.8829 473.148 29.4694 476.322 32.4443V3.88574ZM473.942 61.5978C475.727 59.8129 476.718 57.2347 476.718 53.8632C476.718 50.4917 475.727 47.9135 473.942 46.1286C472.157 44.1454 469.777 43.1537 467 43.1537C464.224 43.1537 462.042 44.1454 460.059 45.9303C458.076 47.9135 457.283 50.4917 457.283 53.6649C457.283 56.838 458.274 59.4162 460.059 61.3995C461.844 63.3827 464.224 64.176 467 64.176C469.777 64.3743 472.157 63.581 473.942 61.5978Z" fill="#1A1A1C"/>
+<path d="M505.079 74.6871C502.898 72.5055 501.906 69.9273 501.906 66.7542C501.906 63.581 502.898 60.8045 505.079 58.8212C507.261 56.6397 510.038 55.6481 513.211 55.6481C516.384 55.6481 518.962 56.6397 521.144 58.8212C523.325 61.0028 524.317 63.581 524.317 66.7542C524.317 69.9273 523.325 72.7039 521.144 74.6871C519.16 76.8687 516.384 77.8603 513.211 77.8603C510.038 77.8603 507.261 76.8687 505.079 74.6871Z" fill="#1A1A1C"/>
+<path d="M533.836 18.3633C531.853 16.3801 530.861 14.0002 530.861 11.2237C530.861 8.44717 531.853 5.86897 533.836 3.88574C535.819 1.9025 538.398 0.910889 541.174 0.910889C544.149 0.910889 546.529 1.9025 548.71 3.88574C550.694 5.86897 551.884 8.24885 551.884 11.2237C551.884 14.0002 550.892 16.3801 548.71 18.3633C546.727 20.3466 544.149 21.3382 541.174 21.3382C538.199 21.3382 535.819 20.3466 533.836 18.3633ZM532.646 78.8519V28.8745H549.9V78.8519H532.646Z" fill="#1A1A1C"/>
+<path d="M558.626 53.8632C558.428 46.7236 561.204 40.5755 566.559 35.2208C571.914 30.0644 578.458 27.4862 585.796 27.4862C593.333 27.2879 599.679 29.8661 605.232 35.2208C610.587 40.3772 613.363 46.7236 613.165 53.8632C613.363 61.0028 610.587 67.1508 605.232 72.5056C599.877 77.662 593.333 80.2402 585.796 80.2402C578.26 80.4385 571.914 77.8603 566.559 72.5056C561.204 67.1508 558.428 61.0028 558.626 53.8632ZM592.738 61.2012C594.523 59.2179 595.514 56.6397 595.514 53.8632C595.514 50.8883 594.523 48.3101 592.738 46.5252C590.953 44.542 588.573 43.5504 585.796 43.5504C583.02 43.5504 580.64 44.542 578.855 46.5252C577.07 48.5085 576.079 50.8883 576.079 54.0615C576.079 57.2347 576.872 59.8129 578.855 61.5978C580.64 63.581 583.02 64.3743 585.796 64.3743C588.771 64.176 590.953 63.1844 592.738 61.2012Z" fill="#1A1A1C"/>
+<path d="M33.6644 70.9189C35.6477 73.2988 35.251 76.8686 32.8712 78.8519C31.8795 79.6452 30.6896 80.0418 29.3013 80.0418C29.103 80.0418 28.9047 80.0418 28.7064 80.0418C27.1198 79.8435 25.9298 79.2485 24.9382 78.0586L1.73442 49.8967L1.33777 49.5V49.3017C-0.447137 46.9218 -0.0504906 43.5503 2.32939 41.5671C4.31262 39.9805 7.08914 39.9805 9.07238 41.1705L9.2707 40.9721L10.2623 42.5587L33.6644 70.9189ZM76.7006 18.165C74.3207 16.1817 70.7509 16.5784 68.966 18.9583L49.1337 42.9554C48.9353 43.1537 48.9353 43.1537 48.9353 43.352C46.9521 45.7319 47.3488 49.3017 49.7286 51.2849C50.7202 52.0782 51.9102 52.4749 53.2984 52.4749C53.4968 52.4749 53.6951 52.4749 53.8934 52.4749C55.48 52.2766 56.6699 51.6816 57.6616 50.4916L77.6922 26.0979C79.4771 23.718 79.0805 20.1482 76.7006 18.165Z" fill="#1D72FF"/>
+<path d="M100.698 23.3214C100.5 21.7348 99.7063 20.3465 98.5163 19.5532C97.3264 18.5616 95.7398 18.165 94.3515 18.3633C92.765 18.5616 91.3767 19.1566 90.3851 20.5449L52.902 66.3575L33.4663 42.5587C31.4831 40.1789 27.9133 39.7822 25.5334 41.7654C24.3434 42.7571 23.7485 44.1453 23.5502 45.5336C23.3518 47.1202 23.9468 48.5084 24.7401 49.6984L48.7372 78.8519C49.7288 80.0418 51.1171 80.6368 52.5053 80.8351C52.7037 80.8351 52.902 80.8351 53.1003 80.8351C54.2903 80.8351 55.6785 80.4385 56.6701 79.6452C57.0668 79.4468 57.2651 79.0502 57.4634 78.8519L99.3096 27.8828L99.5079 27.6845C100.301 26.2962 100.896 24.908 100.698 23.3214Z" fill="#1D72FF"/>
+</g>
+<defs>
+<clipPath id="clipLogoHeader">
+<rect width="612.819" height="97.1784" fill="white" transform="translate(0.345703 0.910889)"/>
+</clipPath>
+</defs>
+</svg></div>
+      <a class="skip-ws" href="#done" id="skipWs">Skip to workspace</a>
+    </header>
+
+    <div class="stage">
+      <main class="q" id="main" aria-live="polite"></main>
+    </div>
+
+    <footer class="actionbar" id="bar"></footer>
+  </section>
+
+  <!-- RIGHT: dark homepage-hero backdrop + live preview -->
+  <aside class="right" aria-label="What respond.io helps you do">
+    <div class="orb p"></div><div class="orb b1"></div><div class="orb b2"></div>
+    <div class="mk" id="mk">
+      <div class="mk-stage" id="mkStage">
+
+        <!-- Step 1: channels -->
+        <div class="mk-slide is-active" data-slide="1" aria-hidden="false">
+          <div class="mk-scene">
+            <div class="mk-floor"></div>
+            <div class="mk-photo"><img src="design2v3-assets/person-1.jpg" alt="Illustration: a business owner holding a phone"></div>
+            <div class="mk-card c-wa"><span class="ic" style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 16.4c-1.4 0-2.7-.4-3.8-1l-.3-.2-2.6.7.7-2.5-.2-.3A7.4 7.4 0 1 1 12 19.4zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1z"/></svg></span><span class="tx"><span class="hd">WhatsApp</span><span class="bd">Hi! Is this still available?</span></span></div>
+            <div class="mk-card c-ig"><span class="ic" style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><span class="tx"><span class="hd">Instagram</span><span class="bd">Can I book for Saturday?</span></span></div>
+            <div class="mk-card c-ch"><span class="ch-icons"><span style="background:#25D366"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 16.4c-1.4 0-2.7-.4-3.8-1l-.3-.2-2.6.7.7-2.5-.2-.3A7.4 7.4 0 1 1 12 19.4zm4.1-5.5c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1z"/></svg></span><span style="background:linear-gradient(135deg,#F58529,#DD2A7B,#8134AF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><span style="background:#0084FF"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.6 13.8L3 21l4.3-1.3A9 9 0 1 0 12 3zm1 12.1-2.3-2.4-4.4 2.4 4.8-5.1 2.3 2.4 4.3-2.4z"/></svg></span><span style="background:#111"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h2.6c.3 2 1.5 3.4 3.4 3.7v2.6a6 6 0 0 1-3.4-1.1v6.1a5.3 5.3 0 1 1-5.3-5.3h.5v2.7h-.5a2.6 2.6 0 1 0 2.6 2.6z"/></svg></span><span style="background:#1B70FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span></span></div>
+          </div>
+        </div>
+
+        <!-- Step 2: team -->
+        <div class="mk-slide" data-slide="2" aria-hidden="true">
+          <div class="mk-scene">
+            <div class="mk-floor"></div>
+            <div class="mk-photo"><img src="design2v3-assets/person-2.jpg" alt="Illustration: a support team lead holding a laptop"></div>
+            <div class="mk-card c-as"><span class="av-one">A</span><span class="tx"><span class="hd">Team Inbox</span><span class="bd">Assigned to you</span></span></div>
+            <div class="mk-card c-note dark"><span class="ic" style="background:#1B70FF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h14v12H9l-4 4z"/></svg></span><span class="tx"><span class="hd">Internal comments</span><span class="bd">Can you check this order?</span></span></div>
+            <div class="mk-card c-team"><span class="avs"><i style="background:#1B70FF">A</i><i style="background:#7C3AED">B</i><i style="background:#0E9F6E">C</i><i style="background:#E8590C">D</i></span><span class="tx"><span class="hd">Collaborators</span><span class="bd">Teammates join the chat</span></span></div>
+          </div>
+        </div>
+
+        <!-- Step 3: AI Agents and Workflows -->
+        <div class="mk-slide" data-slide="3" aria-hidden="true">
+          <div class="mk-scene">
+            <div class="mk-floor"></div>
+            <div class="mk-photo"><img src="design2v3-assets/person-3.jpg" alt="Illustration: a shop manager using a laptop"></div>
+            <div class="mk-card c-ai"><span class="ic" style="background:#1B70FF"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="tx"><span class="hd">AI Agent</span><span class="bd">AI Agent replied<span class="ai-tag">Answers, qualifies, books</span></span></span></div>
+            <div class="mk-card c-wf dark"><span class="ic" style="background:#7C3AED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v5a3 3 0 0 0 3 3H14"/></svg></span><span class="tx"><span class="hd">Workflows</span><span class="bd">Send a booking reminder</span></span></div>
+            <div class="mk-card c-flow"><span class="flow"><span>New chat</span><b>→</b><span>AI Agent replies</span><b>→</b><span>Route to team</span></span></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="mk-copy">
+        <div class="mk-text is-active" data-text="1"><h2>Omnichannel Inbox: every chat in one place</h2><p>WhatsApp, Instagram, Messenger, TikTok, Telegram and more, together in one team inbox.</p></div>
+        <div class="mk-text" data-text="2"><h2>Assign and collaborate as a team</h2><p>Each chat has one owner. Teammates join as collaborators and leave internal comments customers never see.</p></div>
+        <div class="mk-text" data-text="3"><h2>Automate with AI Agents and Workflows</h2><p>AI Agents answer, qualify leads and book appointments. Workflows route chats and follow up.</p></div>
+      </div>
+      <div class="mk-dots" id="mkDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "" };
+
+  /* All 9 real respond.io onboarding questions. Options copied from Design 1 (respondio-onboarding-preview.html). */
+  var INDUSTRY = ['E-commerce & Retail','SaaS & Technology','Healthcare','Education','Financial Services','Travel & Hospitality','Real Estate','Agency / Consulting','Other'];
+  var SIZE = ['1–10','11–50','51–250','251–500','501–1,000','More than 1,000'];
+  var CUSTOMERS = ['Consumers (B2C)','Businesses (B2B)','Both B2C & B2B'];
+  var GOALS = ['Assist with online checkout','Booking appointments','Sending quotations','Booking a free or trial class','Customer support','Receive payment','Sending bulk broadcasts','Others'];
+  var ROLE = ['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor'];
+  var SOURCE = ['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague'];
+  var CC = [['🇲🇾 +60','+60'],['🇸🇬 +65','+65'],['🇺🇸 +1','+1'],['🇬🇧 +44','+44'],['🇮🇩 +62','+62'],['🇵🇭 +63','+63']];
+  /* Grouping follows the real 3-screen onboarding as described in README Task 1:
+     step 1 = org details, step 2 = survey (industry, team size, customers, goals, role), step 3 = phone + attribution. */
+  var STEPS = { 1: ['org','website'], 2: ['industry','size','customers','goals','role'], 3: ['phone','source'] };
+
+  var main = document.getElementById("main");
+  var bar = document.getElementById("bar");
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var icon = function(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; };
+  var wsName = function(){ return state.org.trim() || "Your Workspace"; };
+
+  function chips(key, opts, kind){
+    var cur = state[key];
+    return '<div class="chips" role="' + (kind === 'multi' ? 'group' : 'radiogroup') + '" aria-label="' + esc(key) + '">' + opts.map(function(o){
+      var on = kind === 'multi' ? cur.indexOf(o) > -1 : cur === o;
+      return '<button type="button" class="chip" role="' + (kind === 'multi' ? 'checkbox' : 'radio') + '" aria-checked="' + (on ? 'true' : 'false') + '" data-key="' + key + '" data-kind="' + kind + '" data-val="' + esc(o) + '"><span class="mk-dot" aria-hidden="true"></span><span>' + esc(o) + '</span></button>';
+    }).join("") + '</div>';
+  }
+  function groupHead(title, opt, req){
+    return '<div class="grp-h"><span class="grp-t">' + title + (req ? '<span class="req" aria-hidden="true">*</span>' : '') + (opt ? '<span class="opt-tag">Optional</span>' : '') + '</span></div>';
+  }
+  function industryChips(){
+    var f = state.filter.trim().toLowerCase();
+    var list = INDUSTRY.filter(function(o){ return !f || o.toLowerCase().indexOf(f) > -1 || o === 'Other'; });
+    if (state.industry && list.indexOf(state.industry) < 0) list.unshift(state.industry);
+    return list.length ? chips('industry', list, 'single') : '<div class="chips"><span class="chip none">No match. Pick “Other”.</span></div>';
+  }
+
+  function renderStep(){
+    var h = "";
+    main.classList.remove("multi");
+    if (state.step === 1){
+      main.classList.add("multi");
+      h = '<h1>Tell us about your organization</h1><p class="sub">We use this to set up your workspace. You can change it later in Settings.</p>' +
+        '<div class="grp"><div class="two">' +
+          '<div class="field" id="fOrg"><label for="org">Organization name<span class="req" style="color:#D14343"> *</span></label>' +
+            '<input id="org" type="text" autocomplete="organization" maxlength="60" placeholder="e.g. Acme Support" value="' + esc(state.org) + '"><p class="err">Enter your organization name to continue.</p></div>' +
+          '<div class="field"><label for="website">Company website<span class="opt-tag">Optional</span></label>' +
+            '<input id="website" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" value="' + esc(state.website) + '"></div>' +
+        '</div></div>';
+    } else if (state.step === 2){
+      main.classList.add("multi");
+      h = '<h1>Tell us about your business</h1><p class="sub">We ask so we can suggest templates, channels and a team setup that fit you. You can skip this step.</p>' +
+        '<div class="grp">' + groupHead("What's your industry?") +
+          '<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>' +
+          '<input id="indSearch" type="text" placeholder="Search industries" aria-label="Search industries" autocomplete="off" value="' + esc(state.filter) + '"></div>' +
+          '<div id="indList">' + industryChips() + '</div></div>' +
+        '<div class="grp">' + groupHead("How many people work at your organization?") + chips('size', SIZE, 'single') + '</div>' +
+        '<div class="grp">' + groupHead("Who are your main customers?") + chips('customers', CUSTOMERS, 'single') + '</div>' +
+        '<div class="grp">' + groupHead("Why do you chat with customers?") + '<p class="why">Pick all that apply.</p>' + chips('goals', GOALS, 'multi') + '</div>' +
+        '<div class="grp">' + groupHead("What is your role at your organization?") + chips('role', ROLE, 'single') + '</div>';
+    } else if (state.step === 3){
+      main.classList.add("multi");
+      h = '<h1>Almost done</h1><p class="sub">Both questions are optional. You can add them later.</p>' +
+        '<div class="grp">' + groupHead("What is your phone number?", true) +
+          '<div class="phone"><select id="cc" aria-label="Country code">' + CC.map(function(c){ return '<option value="' + c[1] + '"' + (state.cc === c[1] ? ' selected' : '') + '>' + c[0] + '</option>'; }).join("") + '</select>' +
+          '<input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Phone number" placeholder="12 345 6789" value="' + esc(state.phone) + '"></div>' +
+          '<p class="privacy">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>We won\'t share your phone number with anyone.</span></p></div>' +
+        '<div class="grp">' + groupHead("How did you hear about us?", true) + '<p class="why">It helps us understand what works, and it never blocks you.</p>' + chips('source', SOURCE, 'single') + '</div>';
+    } else {
+      var rows = [['Organization', state.org.trim() || 'Not set'], ['Website', state.website.trim()], ['Industry', state.industry], ['Team size', state.size], ['Main customers', state.customers],
+                  ['Chat goals', state.goals.join(', ')], ['Role', state.role], ['Phone', state.phone.trim() ? state.cc + ' ' + state.phone.trim() : ''], ['Heard about us', state.source]];
+      h = '<div class="done"><div class="check">' + icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</div>' +
+          '<h1>' + esc(wsName()) + ' is ready</h1><p class="sub">Your workspace is set up. Anything you skipped can be added later in Settings.</p>' +
+          '<div class="summary">' + rows.map(function(r){ return '<div class="row"><span>' + r[0] + '</span><span>' + (r[1] ? esc(r[1]) : 'Skipped') + '</span></div>'; }).join("") + '</div>' +
+          '<div class="actions"><button type="button" class="btn btn-primary" id="openWs">Open Workspace →</button>' +
+          '<button type="button" class="btn-link" id="replay">Replay Design 2</button></div>' +
+          '<p class="note" id="doneNote"></p></div>';
+    }
+    main.innerHTML = h;
+    bindStep();
+  }
+
+  function renderBar(){
+    if (state.step === "done"){
+      bar.innerHTML = '<div class="ab-left"><button type="button" class="btn btn-ghost" id="back">← Back</button></div>' +
+        '<div class="progress" aria-label="All 3 steps complete"><span class="dots"><i class="dot done"></i><i class="dot done"></i><i class="dot done"></i></span><span>Done</span></div>' +
+        '<div class="ab-right"></div>';
+    } else {
+      var s = state.step, dots = "";
+      for (var i=1;i<=3;i++) dots += '<i class="dot' + (i<s ? " done" : i===s ? " active" : "") + '"></i>';
+      var right = s === 2
+        ? '<button type="button" class="btn-link" id="skipStep">Skip</button><button type="button" class="btn btn-primary" id="next">Next →</button>'
+        : s === 3
+        ? '<button type="button" class="btn btn-primary" id="next">Get started →</button>'
+        : '<button type="button" class="btn btn-primary" id="next">Next →</button>';
+      bar.innerHTML = '<div class="ab-left"><button type="button" class="btn btn-ghost' + (s===1 ? " hidden" : "") + '" id="back"' + (s===1 ? ' tabindex="-1" aria-hidden="true"' : '') + '>← Back</button></div>' +
+        '<div class="progress" role="group" aria-label="Step ' + s + ' of 3"><span class="dots" aria-hidden="true">' + dots + '</span><span>Step ' + s + ' of 3</span></div>' +
+        '<div class="ab-right">' + right + '</div>';
+    }
+    updateNext();
+    var back = document.getElementById("back");
+    if (back) back.onclick = function(){ go(state.step === "done" ? 3 : state.step - 1); };
+    var next = document.getElementById("next");
+    if (next) next.onclick = function(){ advance(); };
+    var sk = document.getElementById("skipStep");
+    if (sk) sk.onclick = function(){ go(3); };
+  }
+  function advance(){
+    if (state.step === 1 && !state.org.trim()){
+      var f = document.getElementById("fOrg"); if (f) f.classList.add("is-error");
+      var i = document.getElementById("org"); if (i) i.focus();
+      return;
+    }
+    if (state.step === 3) go("done"); else go(state.step + 1);
+  }
+  function updateNext(){
+    var next = document.getElementById("next");
+    if (!next) return;
+    next.disabled = state.step === 1 && !state.org.trim();
+  }
+
+  function bindChips(scope){
+    var list = scope.querySelectorAll(".chip[data-key]");
+    Array.prototype.forEach.call(list, function(c){
+      c.onclick = function(){
+        var key = c.getAttribute("data-key"), val = c.getAttribute("data-val"), kind = c.getAttribute("data-kind");
+        if (kind === 'multi'){ var a = state[key]; state[key] = a.indexOf(val) > -1 ? a.filter(function(x){ return x !== val; }) : a.concat([val]); }
+        else state[key] = (state[key] === val && key === 'source') ? '' : val;
+        var group = c.parentNode;
+        Array.prototype.forEach.call(group.querySelectorAll(".chip[data-key]"), function(o){
+          var v = o.getAttribute("data-val");
+          o.setAttribute("aria-checked", (kind === 'multi' ? state[key].indexOf(v) > -1 : state[key] === v) ? "true" : "false");
+        });
+        c.focus({ preventScroll: true });
+      };
+    });
+  }
+
+  function bindStep(){
+    var org = document.getElementById("org");
+    if (org){
+      org.addEventListener("input", function(){ state.org = org.value; document.getElementById("fOrg").classList.remove("is-error"); updateNext(); });
+      org.addEventListener("keydown", function(e){ if (e.key === "Enter") advance(); });
+      try { org.focus({ preventScroll: true }); } catch(e){}
+    }
+    var web = document.getElementById("website");
+    if (web) web.addEventListener("input", function(){ state.website = web.value; });
+    var search = document.getElementById("indSearch");
+    if (search) search.addEventListener("input", function(){
+      state.filter = search.value;
+      var box = document.getElementById("indList"); box.innerHTML = industryChips(); bindChips(box);
+    });
+    var cc = document.getElementById("cc");
+    if (cc) cc.addEventListener("change", function(){ state.cc = cc.value; });
+    var ph = document.getElementById("phone");
+    if (ph) ph.addEventListener("input", function(){ state.phone = ph.value; });
+    bindChips(main);
+    var st = main.closest(".stage"); if (st) st.scrollTop = 0;
+    var open = document.getElementById("openWs");
+    if (open) open.onclick = function(){ document.getElementById("doneNote").textContent = "Prototype end — this opens your respond.io workspace."; };
+    var replay = document.getElementById("replay");
+    if (replay) replay.onclick = function(){ state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "" }; go(1); };
+  }
+
+  function updatePreview(){
+    var n = state.step === "done" ? 3 : state.step;
+    var slides = document.querySelectorAll(".mk-slide"), texts = document.querySelectorAll(".mk-text"), dots = document.querySelectorAll("#mkDots i");
+    Array.prototype.forEach.call(slides, function(el){ var on = Number(el.getAttribute("data-slide")) === n; el.classList.toggle("is-active", on); el.setAttribute("aria-hidden", on ? "false" : "true"); });
+    Array.prototype.forEach.call(texts, function(el){ el.classList.toggle("is-active", Number(el.getAttribute("data-text")) === n); });
+    Array.prototype.forEach.call(dots, function(el, i){ el.classList.toggle("on", i + 1 === n); });
+  }
+
+  /* gentle parallax: the scene tilts a little toward the mouse */
+  (function(){
+    var right = document.querySelector(".right");
+    if (!right || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    right.addEventListener("mousemove", function(e){
+      var r = right.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      Array.prototype.forEach.call(document.querySelectorAll(".mk-slide.is-active .mk-scene"), function(sc){
+        sc.style.transform = "rotateY(" + (x * 7).toFixed(2) + "deg) rotateX(" + (-y * 5).toFixed(2) + "deg)";
+      });
+    });
+    right.addEventListener("mouseleave", function(){
+      Array.prototype.forEach.call(document.querySelectorAll(".mk-scene"), function(sc){ sc.style.transform = ""; });
+    });
+  })();
+
+  function hashFor(s){ return s === "done" ? "#done" : "#step" + s; }
+  function stepFromHash(){
+    var h = (location.hash || "").toLowerCase();
+    if (h === "#done") return "done";
+    var m = /^#step([123])$/.exec(h);
+    return m ? Number(m[1]) : 1;
+  }
+  function go(s){
+    var prev = state.step === "done" ? 4 : state.step, nxt = s === "done" ? 4 : s;
+    main.classList.toggle("from-back", nxt < prev);
+    state.step = s;
+    var h = hashFor(s);
+    if (location.hash !== h) history.replaceState(null, "", h);
+    renderStep(); renderBar(); updatePreview();
+  }
+
+  window.addEventListener("hashchange", function(){ var s = stepFromHash(); if (s !== state.step){ state.step = s; renderStep(); renderBar(); updatePreview(); } });
+  document.getElementById("skipWs").addEventListener("click", function(e){ e.preventDefault(); go("done"); });
+
+  state.step = stepFromHash();
+  if (!location.hash) history.replaceState(null, "", "#step1");
+  renderStep(); renderBar(); updatePreview();
+})();
+</script>
+</body>
+</html>

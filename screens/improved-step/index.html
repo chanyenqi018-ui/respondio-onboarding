@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>respond.io · Set up your workspace</title>
+<link rel="icon" href="../../components/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/layout.css">
+<link rel="stylesheet" href="../../components/rio-components.css">
+<style>/* Screen-only: the completion moment (tick, then workspace). Uses tokens only. */
+
+.done{width:100%;max-width:520px;margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.done-check{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin-bottom:var(--rio-space-7);
+  background:rgba(44,165,74,.12);border:1px solid rgba(44,165,74,.35);
+  animation:checkPop .55s cubic-bezier(.2,.9,.3,1.25) both}
+.done-check svg{width:44px;height:44px;display:block}
+.done-check circle{fill:none;stroke:var(--rio-success);stroke-width:2.5;stroke-linecap:round;
+  stroke-dasharray:151;stroke-dashoffset:151;transform:rotate(-90deg);transform-origin:50% 50%;
+  animation:drawRing .6s ease-out .1s forwards}
+.done-check path{fill:none;stroke:var(--rio-success);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:30;stroke-dashoffset:30;animation:drawTick .38s ease-out .55s forwards}
+@keyframes checkPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes drawRing{to{stroke-dashoffset:0}}
+@keyframes drawTick{to{stroke-dashoffset:0}}
+.done-title{font:var(--rio-type-display);letter-spacing:var(--rio-tracking-display);margin-bottom:var(--rio-space-3);animation:rise .45s var(--rio-ease) .25s both}
+.done-sub{font:var(--rio-type-body);color:var(--rio-text-3);animation:rise .45s var(--rio-ease) .4s both}
+.done-progress{width:180px;height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:22px}
+.done-progress i{display:block;height:100%;width:0;border-radius:2px;background:var(--rio-success);opacity:.85}
+.done-progress.is-running i{animation:fillBar 1.8s linear forwards}
+.done-progress.is-full i{width:100%}
+@keyframes fillBar{from{width:0}to{width:100%}}
+.done-links{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:30px;animation:rise .45s var(--rio-ease) .6s both}
+.done-link{background:none;border:0;padding:var(--rio-space-1) 2px;cursor:pointer;font:var(--rio-type-label);color:var(--rio-text-4);transition:color var(--rio-fast) var(--rio-ease)}
+.done-link:hover{color:var(--rio-text-2)}
+.done-link.is-primary{color:var(--rio-link)}
+.done-link.is-primary:hover{color:var(--rio-text)}
+.done-link:focus-visible{outline:2px solid var(--rio-focus);outline-offset:2px;border-radius:4px}
+.done-sep{width:1px;height:12px;background:rgba(255,255,255,.14)}
+@media (prefers-reduced-motion:reduce){.done-check,.done-check circle,.done-check path,.done-title,.done-sub,.done-links{animation:none!important}
+  .done-check circle,.done-check path{stroke-dashoffset:0}}
+@media (max-width:720px){.done-title{font-size:26px;line-height:32px}}
+
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<div class="app">
+  <header class="topbar">
+    <div class="logo"><img src="../../components/assets/respond-io-logo.svg" alt="respond.io" width="124" height="20"></div>
+    <button class="skip-ws" id="skipWs">Skip to workspace</button>
+  </header>
+  <div class="stage">
+    <main class="stage-main" id="main" aria-live="polite"></main>
+    <div id="bar"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../components/rio-components.js"></script>
+<script>
+/* =====================================================================
+   Data + flow (Task 2). Questions and options are respond.io's real ones.
+   ===================================================================== */
+const TOTAL=9;
+/* All 9 real respond.io onboarding questions, one per centred screen, in respond.io's order. */
+const Q=[
+ {key:'org',title:"What's your organization name?",helper:"We use it to name your workspace. You can change it later.",type:'text',required:true},
+ {key:'website',title:"What's your company website?",helper:"Optional. Helps us tailor your workspace.",type:'website',optional:true},
+ {key:'industry',title:"What's your industry?",helper:"So we can show examples and templates that match your business.",type:'search',
+  options:['E-commerce & Retail','SaaS & Technology','Healthcare','Education','Financial Services','Travel & Hospitality','Real Estate','Agency / Consulting','Other']},
+ {key:'size',title:"How many people work at your organization?",helper:"This helps us suggest the right team and inbox setup.",type:'single',cols:2,
+  options:['1–10','11–50','51–250','251–500','501–1,000','More than 1,000']},
+ {key:'customers',title:"Who are your main customers?",helper:"Consumers and businesses chat differently, so we adjust your starter workflows.",type:'single',
+  options:['Consumers (B2C)','Businesses (B2B)','Both B2C & B2B']},
+ {key:'goals',title:"Why do you chat with customers?",helper:"Pick all that apply — we'll tailor your workspace shortcuts.",type:'multi',cols:2,
+  options:['Assist with online checkout','Booking appointments','Sending quotations','Booking a free or trial class','Customer support','Receive payment','Sending bulk broadcasts','Others']},
+ {key:'role',title:"What is your role at your organization?",helper:"So we can suggest the right permissions and next steps.",type:'single',cols:2,
+  options:['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor']},
+ {key:'phone',title:"What is your phone number?",helper:"Optional. You can add it later.",type:'phone',optional:true},
+ {key:'source',title:"How did you hear about us?",helper:"Optional. It helps us understand what works, and it never blocks you.",type:'single',optional:true,cols:2,
+  options:['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague']},
+];
+const LABEL={org:'Organization',website:'Website',industry:'Industry',size:'Team size',customers:'Customers',goals:'Chat goals',role:'Role',phone:'Phone number',source:'Heard about us'};
+const COUNTRY_CODES=[['🇲🇾 +60','+60','Malaysia'],['🇸🇬 +65','+65','Singapore'],['🇺🇸 +1','+1','United States'],['🇬🇧 +44','+44','United Kingdom'],['🇮🇩 +62','+62','Indonesia'],['🇵🇭 +63','+63','Philippines']];
+const blank=()=>({org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:''});
+
+let view='t2', step=1, done=false;
+const {h,QuestionShell,StepProgress,OptionTile,OptionGroup,TextField,ActionBar}=window.RIO;
+let doneAuto=false, donePaused=false, doneTimer=null;
+let ans=blank();
+let filter='';
+const main=document.getElementById('main'), bar=document.getElementById('bar'), toastEl=document.getElementById('toast');
+
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),2400);}
+function hasAnswer(q){const v=ans[q.key];return Array.isArray(v)?v.length>0:!!String(v).trim();}
+function setHash(){history.replaceState(null,'',view==='ws'?'#workspace':done?'#task2-done':'#task2-step'+step);}
+function clearDoneTimer(){clearTimeout(doneTimer);doneTimer=null;}
+
+function render(){
+  clearDoneTimer();
+  main.replaceChildren(); bar.replaceChildren(); setHash();
+  if(view==='ws')return renderWorkspace();
+  if(done)return renderDone();
+  const q=Q[step-1], n=step;
+  const eyebrow='Question '+n+' of '+TOTAL;
+  let body, canAdvance=hasAnswer(q);
+
+  if(q.type==='text'){
+    const tf=TextField({id:'org',label:'Organization name',placeholder:'e.g. Acme Support',value:ans.org,required:true,
+      error:'Enter your organization name to continue.',autofocus:true,
+      onInput:v=>{ans.org=v;setNext();},onEnter:()=>goNext()});
+    body=tf; window.__tf=tf;
+  } else if(q.type==='website'){
+    const tf=TextField({id:'website',label:'Company website',placeholder:'https://example.com',value:ans.website,autofocus:true,
+      onInput:v=>{ans.website=v;setNext();},onEnter:()=>goNext()});
+    body=tf;
+  } else if(q.type==='phone'){
+    const sel=h('select',{class:'rio-select',id:'phone-cc','aria-label':'Country code'},
+      COUNTRY_CODES.map(([txt,code,name])=>h('option',{value:code,selected:ans.cc===code},txt)));
+    sel.value=ans.cc;
+    sel.addEventListener('change',()=>{ans.cc=sel.value;});
+    const tf=TextField({id:'phone',label:null,placeholder:'12 345 6789',value:ans.phone,autofocus:true,
+      onInput:v=>{ans.phone=v;setNext();},onEnter:()=>goNext()});
+    tf.input.type='tel'; tf.input.setAttribute('aria-label','Phone number'); tf.input.setAttribute('inputmode','tel');
+    const lock=h('span',{'aria-hidden':'true',style:'display:inline-flex'});
+    lock.innerHTML='<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+    body=h('div',{},
+      h('div',{class:'rio-phone-row'},h('div',{class:'rio-phone-row__cc'},sel),h('div',{class:'rio-phone-row__num'},tf)),
+      h('p',{class:'rio-privacy'},lock,"We won't share your phone number with anyone."));
+  } else if(q.type==='search'){
+    const list=h('div');
+    const draw=()=>{
+      const f=filter.trim().toLowerCase();
+      const opts=q.options.filter(o=>!f||o.toLowerCase().includes(f)||o==='Other');
+      const g=OptionGroup({kind:'single',scroll:true,ariaLabel:q.title,children:opts.map(o=>OptionTile({label:o,kind:'single',selected:ans.industry===o,
+        onSelect:v=>{ans.industry=v;render();}}))});
+      list.replaceChildren(g); g.__sync&&queueMicrotask(g.__sync);
+    };
+    const tf=TextField({id:'industry-search',label:null,placeholder:'Search industries',value:filter,search:true,onInput:v=>{filter=v;draw();},autofocus:false});
+    body=h('div',{},tf,list); draw();
+  } else {
+    const multi=q.type==='multi';
+    body=OptionGroup({kind:multi?'multi':'single',cols:q.cols,ariaLabel:q.title,children:q.options.map(o=>OptionTile({label:o,kind:multi?'multi':'single',
+      selected:multi?ans[q.key].includes(o):ans[q.key]===o,
+      onSelect:v=>{ if(multi){const a=ans[q.key];ans[q.key]=a.includes(v)?a.filter(x=>x!==v):[...a,v];}
+                    else ans[q.key]=(ans[q.key]===v&&q.optional)?'':v; render(); focusTile(v);}}))});
+  }
+  main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body}));
+  drawBar();
+
+  function drawBar(){
+    const last=n===TOTAL;
+    let right;
+    if(last) right=[{label:'Get started →',variant:'primary',onClick:finish}];
+    else if(q.required&&!canAdvance) right=[{label:'Next →',variant:'primary',disabled:true,onClick:goNext}];
+    else right=canAdvance?[{label:'Next →',variant:'primary',onClick:goNext}]:[{label:'Skip',variant:'secondary',onClick:goNext}];
+    bar.replaceChildren(ActionBar({back:n>1?{label:'← Back',onClick:()=>{step--;render();}}:null,progress:{current:n,total:TOTAL},right}));
+  }
+  function setNext(){canAdvance=hasAnswer(q);drawBar();}
+  window.__drawBar=drawBar;
+}
+function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
+function goNext(){
+  const q=Q[step-1];
+  if(q.required&&!hasAnswer(q)){window.__tf&&window.__tf.setError('Enter your organization name to continue.');window.__tf&&window.__tf.input.focus();return;}
+  if(step<TOTAL){step++;filter='';render();} else finish();
+}
+function finish(){done=true;doneAuto=true;donePaused=false;render();}
+
+function renderDone(){
+  const name=ans.org.trim()||'Your workspace';
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 52 52'); svg.setAttribute('aria-hidden','true');
+  const ring=document.createElementNS(NS,'circle'); ring.setAttribute('cx','26'); ring.setAttribute('cy','26'); ring.setAttribute('r','24');
+  const tick=document.createElementNS(NS,'path'); tick.setAttribute('d','M16 27l7 7 13-14');
+  svg.append(ring,tick);
+  const prog=h('div',{class:'done-progress '+(doneAuto&&!donePaused?'is-running':'is-full'),'aria-hidden':'true'},h('i'));
+  const live=doneAuto&&!donePaused;
+  const pauseBtn=h('button',{type:'button',class:'done-link',id:'donePause'},live?'Pause':'Replay');
+  const openBtn=h('button',{type:'button',class:'done-link is-primary',id:'doneOpen'},'Open workspace now →');
+  main.append(h('section',{class:'done',id:'task2-done',role:'status','aria-live':'polite'},
+    h('div',{class:'done-check'},svg),
+    h('h1',{class:'done-title'},name+' is ready'),
+    h('p',{class:'done-sub'},donePaused?'Paused.':'Taking you to your workspace...'),
+    prog,
+    h('div',{class:'done-links'},pauseBtn,h('span',{class:'done-sep','aria-hidden':'true'}),openBtn)));
+  // No bottom ActionBar here: the completion moment stays calm and centred.
+  const goWs=()=>{clearDoneTimer();view='ws';render();};
+  openBtn.onclick=goWs;
+  if(live){
+    doneTimer=setTimeout(goWs,1800);
+    pauseBtn.onclick=()=>{clearDoneTimer();donePaused=true;render();};
+  } else {
+    pauseBtn.onclick=()=>{doneAuto=true;donePaused=false;render();};
+  }
+}
+function renderWorkspace(){
+  const name=ans.org.trim()||'Your workspace';
+  main.append(h('section',{class:'done'},
+    h('p',{class:'rio-question-shell__eyebrow'},name),
+    h('h1',{class:'done-title'},'Welcome to your workspace'),
+    h('p',{class:'done-sub'},'Prototype: this is where the respond.io homepage opens.'),
+    h('div',{class:'done-links'},
+      h('button',{type:'button',class:'done-link',onclick:replay},'Replay flow'),
+      h('span',{class:'done-sep','aria-hidden':'true'}),
+      h('a',{class:'done-link is-primary',href:'../second-screen/index.html'},'Connect your first channel →'))));
+}
+function replay(){clearDoneTimer();ans=blank();filter='';step=1;done=false;doneAuto=false;donePaused=false;view='t2';render();}
+
+
+document.getElementById('skipWs').onclick=()=>{view='t2';done=true;doneAuto=true;donePaused=false;render();};
+/* deep links: #task2-step1 … #task2-step9, #task2-done, #workspace */
+(function init(){const m=location.hash.match(/task2-step(\d+)/);
+  if(location.hash==='#workspace'){view='ws';} else if(location.hash==='#task2-done'){done=true;doneAuto=false;} else if(m)step=Math.min(TOTAL,Math.max(1,+m[1]));
+  render();})();
+
+</script>
+</body>
+</html>

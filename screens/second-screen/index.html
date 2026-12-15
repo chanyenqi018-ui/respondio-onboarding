@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>respond.io · Connect your first channel</title>
+<link rel="icon" href="../../components/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../tokens/tokens.css">
+<link rel="stylesheet" href="../../components/layout.css">
+<link rel="stylesheet" href="../../components/rio-components.css">
+
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
+<div class="app">
+  <header class="topbar">
+    <div class="logo"><img src="../../components/assets/respond-io-logo.svg" alt="respond.io" width="124" height="20"></div>
+    <button class="skip-ws" id="skipWs">Skip to workspace</button>
+  </header>
+  <div class="stage">
+    <main class="stage-main" id="main" aria-live="polite"></main>
+    <div id="bar"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../../components/rio-components.js"></script>
+<script>
+/* Task 3 second screen: built only from the 5 components + tokens. No <style> on this page. */
+const {h,QuestionShell,StepProgress,OptionTile,OptionGroup,TextField,ActionBar}=window.RIO;
+const main=document.getElementById('main'), bar=document.getElementById('bar'), toastEl=document.getElementById('toast');
+function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),2400);}
+function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
+let channel='';
+function render(){renderTask3();}
+/* =====================================================================
+   Task 3: "Connect your first channel". Same components, no new CSS.
+   ===================================================================== */
+const CHANNELS=[
+ {label:'Website Live Chat',meta:'~2 min · Paste 1 script'},
+ {label:'Telegram',meta:'~5 min · Needs BotFather token'},
+ {label:'WhatsApp Business',meta:'Connect ~5 min · Free Meta test number available · Meta verification: 10 min–14 working days, optional to start'},
+];
+function renderTask3(){
+  const g=OptionGroup({kind:'single',ariaLabel:'Channel',children:CHANNELS.map(c=>OptionTile({label:c.label,meta:c.meta,kind:'single',wide:true,selected:channel===c.label,
+    onSelect:v=>{channel=v;renderTask3Keep(v);}}))});
+  main.replaceChildren(QuestionShell({eyebrow:'First channel · Optional',title:'Which channel do you want to connect first?',
+    helper:'Pick one to start. Setup times are honest estimates. You can add more channels later.',children:g}));
+  drawT3Bar();
+}
+function renderTask3Keep(v){render();focusTile(v);}
+function drawT3Bar(){
+  bar.replaceChildren(ActionBar({back:{label:'← Back',onClick:()=>{location.href='../improved-step/index.html#workspace';}},
+    progress:{current:1,total:1,label:'Step 1 of 1 · First channel'},
+    right:[{label:'Skip for now',variant:'secondary',onClick:()=>toast('Skipped. Nothing is blocked. You land in the workspace.')},
+           {label:channel?'Connect '+channel+' →':'Connect →',variant:'primary',disabled:!channel,onClick:()=>{if(channel)toast('Prototype: would start '+channel+' setup.')}}]}));
+}
+
+document.getElementById('skipWs').onclick=()=>{location.href='../improved-step/index.html#workspace';};
+render();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Page frame shared by every screen (not a component): calm glow backdrop, top bar, stage, toast.
+   Needs tokens/tokens.css. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--rio-font);background:var(--rio-bg);color:var(--rio-text);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit}
+
+/* Backdrop */
+.bg{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
+.bg .g1{width:640px;height:640px;background:var(--rio-glow-purple);top:-260px;left:-120px;animation:drift1 38s ease-in-out infinite alternate}
+.bg .g2{width:720px;height:720px;background:var(--rio-glow-blue);bottom:-360px;right:-160px;animation:drift2 46s ease-in-out infinite alternate}
+.bg .g3{width:420px;height:420px;background:var(--rio-glow-blue-2);top:30%;right:18%;opacity:.22;animation:drift3 54s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(120px,80px)}}
+@keyframes drift2{to{transform:translate(-140px,-60px)}}
+@keyframes drift3{to{transform:translate(-90px,70px)}}
+@media (prefers-reduced-motion:reduce){.bg i{animation:none}}
+
+
+/* Frame */
+.app{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:64px 1fr}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:0 var(--rio-space-7)}
+.logo{display:flex;align-items:center;height:20px}
+.logo svg{height:20px;width:auto;display:block}
+.skip-ws{justify-self:end;background:none;border:0;color:var(--rio-text-3);font:var(--rio-type-label);cursor:pointer;padding:var(--rio-space-2);border-radius:var(--rio-radius)}
+.skip-ws:hover{color:var(--rio-text)}
+
+.stage{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);min-height:0;min-width:0}
+.stage-main{display:flex;align-items:center;justify-content:center;padding:var(--rio-space-2) var(--rio-space-6);overflow-y:auto}
+
+.logo img{height:20px;width:auto;display:block}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,10px);z-index:5;padding:10px var(--rio-space-4);border-radius:var(--rio-radius);background:#212123;border:1px solid var(--rio-border-strong);font:var(--rio-type-label);color:var(--rio-text);opacity:0;pointer-events:none;transition:all .2s var(--rio-ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:720px){.topbar{padding:0 var(--rio-space-4)}}
