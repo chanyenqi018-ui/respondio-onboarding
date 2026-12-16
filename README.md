@@ -76,117 +76,151 @@ Plain HTML, CSS and JavaScript. No framework, so anyone (or any AI tool) can rea
 
 ## 🔍 Task 1 · Find the problem
 
-**How I worked.** I went through respond.io's new-user onboarding as a first-time user (3 screens, 9 questions) and then looked at the dashboard it drops you on. I looked for places where a new user could get confused, get stuck, or give up. Evidence for each issue goes in [`evidence/`](evidence/). No respond.io analytics were available to me, so I give **no baseline numbers**.
+**How I worked.** I signed up for a respond.io trial and went through the onboarding as a new user, from the first setup screen until the empty Inbox. I took a screenshot at each step (8 in total, saved in [`evidence/`](evidence/)). Then I looked for places where a new user could get confused, get stuck, or give up. Every claim below is something you can see in one of those screenshots.
 
-### Issue 1 · Step 2: a survey with no Skip and no reason given
+The flow has two parts:
+- **The survey (3 steps, 9 questions).** Step 1 "Tell us more about your business", step 2 "Help us get to know your organization", step 3 "Last step, let's set up your profile".
+- **After the survey.** A welcome video modal, the "Let's get started" checklist, the Channel Catalog, and the empty Inbox.
+
+I had no respond.io analytics, so I give **no baseline numbers**.
+
+### The 3 steps of the current onboarding
+
+| Step 1 of 3 (light mode) | Step 2 of 3 | Step 3 of 3 |
+|---|---|---|
+| ![Step 1 of 3](evidence/01-create-organization-step1of3.jpg) | ![Step 2 of 3](evidence/02-about-your-organization-step2of3.jpg) | ![Step 3 of 3](evidence/03-profile-step3of3.jpg) |
+| *Step 1: Organization name (required, with the error "This field is required"), Website, Industry dropdown, and team size (required). No Skip, only a greyed-out Next. "Have an account? Sign In" at the bottom.* | *Step 2: "Who are your main customers?" (required dropdown) and "Why do you chat with customers?" (required, 8 radio options). No Skip. Back and a greyed-out Next.* | *Step 3: Role (required dropdown), phone number (optional), and "How did you hear about us?" (required dropdown). No Skip. Back and a greyed-out "Get started".* |
+
+### Issue 1 · The survey: required questions, no Skip, and no reason given
+
 | | |
 |---|---|
-| **Where it happens** | Onboarding step 2 of 3 (the qualification questions: industry, team size, main customers, why you chat with customers, role). |
-| **What the user sees** | Several questions on one screen. No Skip. No line that says why respond.io asks. |
-| **What goes wrong** | The user has to answer everything to move on, and does not know what they get back. Some pick random answers to get through. Some leave. |
-| **Who is affected** | Every new user, before they have seen any value. |
-| **Why it matters: for the user** | Effort and doubt at the very start. It feels like a form, not like setup. |
-| **Why it matters: for respond.io** | Drop-off before the first channel is connected. Random answers also make the sales and product segmentation worse. |
-| **Evidence** | [`evidence/step2-no-skip.png`](evidence/step2-no-skip.png) [ASK CHRIS: add file. Capture: step 2, full page, nothing selected] |
+| **Where it happens** | The 3-step onboarding survey, before the user sees the product. Most clearly on step 2 ("Help us get to know your organization") and step 3 ("Last step, let's set up your profile"). |
+| **What the user sees** | Questions marked with a red \* are required: Organization name and team size (step 1), "Who are your main customers?" and "Why do you chat with customers?" (step 2), Role and "How did you hear about us?" (step 3). In all 3 screenshots the required fields are empty and the main button (Next / Get started) is greyed out. The only buttons are Back and Next / Get started. There is **no Skip** on any step. No line on any step explains why respond.io asks these questions. |
+| **What goes wrong** | The greyed-out buttons and the red \* marks show that the user must answer every required question before moving on, even questions that do nothing for them, such as "How did you hear about us?". They are not told what they get back for answering. The risk: some users pick any answer just to get through, and some leave. On step 1, the empty Organization name field shows a red error, "This field is required". |
+| **Who is affected** | Every new user, before they have connected a channel or seen any value. |
+| **Why it matters: for the user** | They have to do work for respond.io before they get anything back. The flow feels like a form they must fill, not a setup that helps them. |
+| **Why it matters: for respond.io** | Drop-off here happens before the first channel is connected, so the user never reaches the first useful result. Guessed answers are also weak data for sales and marketing. For example, a forced "How did you hear about us?" is not reliable attribution. |
+| **Evidence** | Screenshots 01, 02 and 03 above. |
 
-<!-- When the file is added, show it here:
-![Step 2: no Skip, no reason given](evidence/step2-no-skip.png) -->
+![Step 2: required questions, no Skip](evidence/02-about-your-organization-step2of3.jpg)
+*Screenshot 02 · Step 2 of 3. Both questions are marked required (\*). There is no Skip and no line saying why respond.io asks. Next is greyed out while nothing is selected.*
 
-### Issue 2 · Step 3: "How did you hear about us?" is required and blocks Get started
+![Step 3: "How did you hear about us?" is required](evidence/03-profile-step3of3.jpg)
+*Screenshot 03 · Step 3 of 3. "How did you hear about us?" is marked required (\*), the same as Role. "Get started" is greyed out. There is no Skip.*
+
+### Issue 2 · After the survey: a welcome video and a trial warning come before any setup
+
 | | |
 |---|---|
-| **Where it happens** | Onboarding step 3 of 3, the last screen before the product. |
-| **What the user sees** | A required "How did you hear about us?" question and a long optional phone-number section on the same screen. |
-| **What goes wrong** | "Get started" stays blocked until the user answers a question that does nothing for them. The optional phone section looks like more work. |
-| **Who is affected** | Every new user, at the moment of highest intent (one click from the product). |
-| **Why it matters: for the user** | The reward is held back by a question about respond.io, not about them. |
-| **Why it matters: for respond.io** | Friction at the last step. A forced answer is also low-quality attribution data. |
-| **Evidence** | [`evidence/step3-required-source.png`](evidence/step3-required-source.png) (Get started blocked) and [`evidence/step3-phone-section.png`](evidence/step3-phone-section.png) [ASK CHRIS: add files] |
+| **Where it happens** | The first screen after the survey (the welcome modal), and the top banner on every screen after it. |
+| **What the user sees** | A modal, "Welcome to respond.io! 🎉", with confetti. It says "Enjoy 7 days of full access to the Growth plan!" and "See how respond.io helps your team grow." It shows a video from the founder and a list of features (AI Agent, Broadcasts, Integrations, Workflows, Team Inbox, Reports). Its only button is "Explore now". At the top of the screen, a banner says: "Your Growth Plan trial ends in 7 days on Dec 18, 2026. Upgrade now to avoid service disruption!", next to an "Upgrade now" button. A toast says "Your organization have activated trial subscription successfully." |
+| **What goes wrong** | The user has just finished a 3-step survey. The next thing they see is not a setup step. It is a video and a trial message. The banner warns about "service disruption" and pushes "Upgrade now" before the user has set anything up. The modal covers the rest of the workspace. |
+| **Who is affected** | Every new trial user, at the moment they first enter the product. |
+| **Why it matters: for the user** | Their attention goes to a video and a countdown, not to the first useful step. An "Upgrade now" warning this early can feel like pressure before they have seen any value. |
+| **Why it matters: for respond.io** | The brief says onboarding should help users "reach their first useful result, such as connecting a channel". This first moment after the survey points to the plan and the upgrade instead. Users who don't connect a channel are less likely to see value before the 7-day trial ends. |
+| **Evidence** | Screenshot 04 below. The banner is also visible in screenshots 05–08. |
 
-<!-- ![Step 3: required attribution blocks Get started](evidence/step3-required-source.png) -->
+![Welcome modal and trial banner](evidence/04-welcome-modal-trial-banner.jpg)
+*Screenshot 04 · Right after the survey. The welcome modal offers a video and "Explore now". The top banner says the trial ends in 7 days and "Upgrade now to avoid service disruption!".*
 
-### Issue 3 · Step 1 and the whole flow: layout problems (dense form, overlapping dropdown, and too much empty space)
+### Issue 3 · Getting to a connected channel takes several screens, and the empty Inbox adds a pop-up
+
 | | |
 |---|---|
-| **Where it happens** | Onboarding step 1 of 3. |
-| **What the user sees** | Many workspace and personal fields at once. When the dropdown opens, it covers the radio buttons under it. There is also a "Sign in" link, though the user has just signed up. |
-| **What goes wrong** | The user can't see or reach the options under the open dropdown. The page feels like a long form before any value. "Sign in" offers a way out. |
-| **Also found (my own observation, all 3 screens)** | There is a lot of empty white space around the forms. The screens feel bare, and nothing tells the user what respond.io can do for them while they fill in the forms. |
-| **Who is affected** | Every new user, on the very first screen. |
-| **Why it matters: for the user** | A visible bug at the start lowers trust, and a long form raises the effort before any value. |
-| **Why it matters: for respond.io** | Drop-off at the first screen, before the workspace exists. Empty space is a missed chance to show the product's value (one inbox for every channel, team collaboration, AI Agents) at the moment a new user decides whether to continue. |
-| **Evidence** | [`evidence/step1-dense-form.png`](evidence/step1-dense-form.png) and [`evidence/step1-dropdown-overlap.png`](evidence/step1-dropdown-overlap.png) [ASK CHRIS: add files] |
+| **Where it happens** | The "Let's get started" checklist, the Channel Catalog, and the Inbox. |
+| **What the user sees** | **Checklist:** "👋 Hello, Chan! Let's get started." with progress "0 of 4". The first item, "Connect Channels to unify messaging and calls", is open and has a "Connect Channel" button. **Channel Catalog:** this page sits inside "Workspace settings" (with a settings menu on the left: General settings, User settings, Team settings, Channels, Integrations…). It shows tabs (All, Business Messaging, Calls, RCS, SMS, Email, Live Chat) and 10 channel cards, each with its own "Connect" button: WhatsApp Business Platform (API), TikTok, Facebook Messenger, Instagram, Telegram, Viber, LINE, WeChat, WhatsApp Cloud API, Custom Channel. **Inbox:** the Inbox says "Looks Like Your Inbox Is Empty" with a "Connect Channel" button. On top of it, a modal appears: "Let's power up your inbox 🚀 … To start chatting with customers, just connect a channel…", with the buttons "Close" and "How?". |
+| **What goes wrong** | The Channel Catalog is inside Workspace settings, and the user has to choose from 10 channels. The checklist shows a direct "Connect Channel" button, but the catalog itself puts the user in a settings area with many choices, before any channel is connected. In the Inbox, the same message appears twice: the empty state asks the user to connect a channel, and a modal on top says the same thing again. The modal's main button is "How?", not "Connect", so it adds a step instead of starting the connection. The checklist is still at "0 of 4". |
+| **Who is affected** | Every new user who has not connected a channel yet, which is the main goal of onboarding. |
+| **Why it matters: for the user** | More screens and choices before the first useful result. A repeated message can feel like nagging. "How?" does not say what happens next. |
+| **Why it matters: for respond.io** | Connecting a channel is the first useful result named in the brief. Every extra screen or choice on the way is a place where a trial user can stop. A user who stops here never sees the Inbox working. |
+| **Evidence** | Screenshots 05, 06, 07 and 08 below. |
 
-<!-- ![Step 1: dropdown covers the radio buttons](evidence/step1-dropdown-overlap.png) -->
+![Checklist 0 of 4](evidence/05-onboarding-checklist-0of4.jpg)
+*Screenshot 05 · "Let's get started" checklist at "0 of 4". The first item is "Connect Channels", with a "Connect Channel" button.*
 
-### After onboarding: the same problem shows up on the dashboard
-The brief says the goal is to reach "a first useful result, such as connecting a channel and replying to a customer". After onboarding, the dashboard shows a "Growth Plan trial ends in 7 days" banner and "You have no channels connected". So the user lands with a trial clock running and nothing set up. This is **supporting evidence** for why I measure "channel connected" in Task 1 and offer a next step after onboarding in Task 2. It is not a 4th issue, because the brief asks for 2–3.
-Evidence: [`evidence/dashboard-no-channels.png`](evidence/dashboard-no-channels.png) [ASK CHRIS: re-add the dashboard screenshot you shared earlier. I could not find the file on my side.]
+![Channel Catalog in Workspace settings](evidence/06-channel-catalog-opens-in-new-tab.jpg)
+*Screenshot 06 · The Channel Catalog, inside Workspace settings. 10 channel cards, each with its own "Connect" button. (Assumption: from the file name, this page opened in a new tab. The screenshot does not show the browser tabs, so I don't rely on that.)*
+
+![Inbox with a modal on top](evidence/07-inbox-empty-with-modal.jpg)
+*Screenshot 07 · The Inbox. The empty state "Looks Like Your Inbox Is Empty" is behind a modal, "Let's power up your inbox", with "Close" and "How?". Both ask the user to connect a channel.*
+
+![Empty Inbox](evidence/08-inbox-empty-state.jpg)
+*Screenshot 08 · The same Inbox after the modal is closed. "Looks Like Your Inbox Is Empty" and "Connect Channel". No conversations yet.*
 
 ### Ranking (most to least important)
-1. **Issue 1 · No Skip, no reason:** it covers the most questions and gives the user no control, so it hurts the most people at the most points.
-2. **Issue 2 · Required attribution:** it blocks the last button at the highest-intent moment; very costly per user, but it is one question.
-3. **Issue 3 · Layout problems (dense form, overlap, empty space):** a clear bug and real friction, but limited in scope and quick to fix. The empty-space part matters more for how the product feels than for whether users get stuck.
 
-Proposed: keep this order. It ranks by how many users and questions each issue touches, then by cost per user (proposed, Chris to confirm).
+1. **Issue 1 · Required questions, no Skip, no reason given.** It reaches every new user, and it comes first. If users leave here, they never see the product, so it blocks everything that comes after. The screenshots show it on all 3 survey steps.
+2. **Issue 3 · Long path to a connected channel, plus a repeated pop-up.** It also reaches every new user, and it sits directly on the first useful result (connecting a channel). But respond.io already offers a "Connect Channel" button in several places, so users are guided, just not directly.
+3. **Issue 2 · Welcome video and trial warning first.** Every new user sees it, but it can be closed with one click ("Explore now" or the ✕), and the checklist on the next screen points to "Connect Channel". So it is distracting, not blocking.
 
-### Where the empty-space finding is fixed
-Design 1 (Task 2, one question per screen) fixes the dense form and overlap, but it does not add product value to the screen. **Design 2** fixes the empty-space finding: the right side becomes a feature panel that shows what respond.io does, step by step. The latest Design 2 is in [`screens/design2-alternative/`](screens/design2-alternative/index.html). The earlier version with a live workspace preview is kept in [`screens/design2-live-preview-old/`](screens/design2-live-preview-old/index.html).
+This ranking uses two things: **reach** (how many new users meet the issue) and **severity** (does it block the user, or only slow or distract them).
 
 ### The issue I chose to fix in Task 2, and why I chose it over the others
+
 **Issue 1.**
-- **Over Issue 2:** Issue 2 is one question. Fixing only it leaves 5+ unexplained questions with no Skip.
-- **Over Issue 3:** Issue 3 is one screen and a layout fix. It doesn't change how many questions people must answer.
-- **It is also the root of the other two.** All three come from asking a lot at once, with no way out and no reason given. So the fix for Issue 1 (one question per screen, a "why we ask" line, Skip on everything except the name) also removes Issue 2 (attribution becomes optional) and Issue 3 (no crowded screen, no overlapping dropdown).
-- **Trade-off I accept:** more screens (9 instead of 3). Skip and clear progress offset it. I test this in the plan below.
+
+- **Over Issue 2:** Issue 2 is one modal and one banner. They can be closed in one click. Issue 1 cannot be skipped, and it stands before the user has seen anything.
+- **Over Issue 3:** Issue 3 is about the path after the survey. Fixing the survey first means more users arrive at that path. I still deal with Issue 3 in a smaller way: after the 9 questions, the prototype shows a tick, then the workspace, with a "Connect your first channel →" link to the second screen, "Which channel do you want to connect first?" (Task 3). That screen asks one simple question instead of showing 10 channel cards in settings.
+- **It is the one my prototype fixes directly.** Task 2 keeps all 9 real questions, but:
+  - asks them **one per screen**,
+  - adds a **"why we ask" line** under each question,
+  - adds **Skip** on every question except the organization name (the workspace needs a name),
+  - makes "How did you hear about us?" optional, so "Get started" works with nothing picked.
+- **Trade-off I accept:** more screens (9 instead of 3). Skip and a clear "Step X of 9" progress bar offset this. The measurement plan below tests it.
+- **The empty-space observation.** The 3 survey screenshots also show a lot of empty space around the forms, and nothing about what respond.io does while the user answers. I did not count this as a separate issue, because it does not block anyone and the brief asks for 2–3 issues. **Design 2** ([alternative design](screens/design2-alternative/index.html)) answers it: it keeps the real 3-screen grouping and adds a right-hand feature panel that shows what respond.io does. Design 1 (one question per screen) fixes the long form, but does not add product value to the screen.
 
 ### How I would measure it (PostHog or Pendo)
 
 **1. Events to track** (the funnel, in order)
-| # | Event | Properties |
-|---|---|---|
-| 1 | `signup_completed` | `source` |
-| 2 | `onboarding_started` | `variant` (`old` / `new`) |
-| 3 | `onboarding_question_viewed` | `question_key`, `step_index` |
-| 4 | `onboarding_question_answered` or `onboarding_question_skipped` | `question_key` |
-| 5 | `onboarding_completed` | `answered_count`, `skipped_count`, `duration_s` |
-| 6 | `channel_connect_started` | `channel` |
-| 7 | `channel_connected` | `channel` |
-| 8 | `first_reply_sent` | |
+
+| # | Event | When it fires | Properties |
+|---|---|---|---|
+| 1 | `signup_completed` | Account created | `source` |
+| 2 | `onboarding_started` | First survey screen shown | `variant` (`old` / `new`) |
+| 3 | `onboarding_question_viewed` | A question is shown | `question_key`, `step_index` |
+| 4 | `onboarding_question_answered` or `onboarding_question_skipped` | User answers or skips | `question_key` |
+| 5 | `onboarding_completed` | Last survey step finished ("Get started") | `answered_count`, `skipped_count`, `duration_s` |
+| 6 | `welcome_modal_closed` | Welcome modal closed (Issue 2) | `action` (`explore_now` / `close`) |
+| 7 | `channel_connect_started` | User clicks Connect Channel / Connect | `channel`, `entry_point` (`checklist` / `inbox` / `inbox_modal` / `second_screen`) |
+| 8 | `channel_connected` | A channel is connected | `channel` |
+| 9 | `first_reply_sent` | First reply to a customer | |
 
 **2. The main number I expect to change**
 - **Primary metric:** share of new users who reach `onboarding_completed` in their first session. Expected: **up**.
-- **Secondary:** share who reach `channel_connected` in their first session (**up**), and median time from `onboarding_started` to `onboarding_completed` (**down**).
-- **Baseline:** I have none. Proposed source: respond.io's own analytics, the last 4 weeks of new sign-ups on the current flow, split by sign-up source (proposed, Chris to confirm). I do not give a target percentage, because I would be inventing it.
+- **Secondary metric (the brief's own example):** share of new users who reach `channel_connected` in their first session. Expected: **up**. Also: median time from `onboarding_started` to `onboarding_completed`, expected **down**.
+- **For Issue 3:** share of users who start connecting a channel (`channel_connect_started`) and then connect it (`channel_connected`), split by `entry_point`.
+- **Baseline:** I have none. Assumption: respond.io uses its own analytics for the last 4 weeks of new sign-ups on the current flow, split by sign-up source, as the baseline. I give no target percentage, because I would be inventing it.
 
 **3. What result tells me the fix worked (success rule)**
-All three must hold in an A/B test, same sign-up sources, run until the sample size set from the baseline is reached:
+
+All three must hold in an A/B test, with the same sign-up sources, run until the sample size set from the baseline is reached:
 1. The primary metric is higher in the new flow, at the significance level the team uses (for example 95%).
-2. `channel_connected` in the first session is **not lower** than the old flow.
-3. No guardrail below is worse than the tolerance agreed with the team Proposed tolerance: a guardrail counts as worse only if it drops by more than 5 percentage points against the old flow (proposed, Chris to confirm).
+2. `channel_connected` in the first session is **not lower** than in the old flow.
+3. No guardrail below is worse than the tolerance agreed with the team. Assumption: a guardrail counts as worse only if it drops by more than 5 percentage points against the old flow.
 
 **4. Guardrails (must not get worse)**
-- Answer rate for industry, team size and goals (data quality). Some drop is expected because people can now skip; a collapse is not OK.
+- Answer rate for industry, team size, main customers and goals (data quality). Some drop is expected because people can now skip. A collapse is not OK.
 - `first_reply_sent` within 7 days (real activation).
 - Setup-related support tickets.
-- Attribution coverage. It will fall because the question is optional. That is an accepted cost. Mitigation: ask again in the product after the first reply.
+- Attribution coverage for "How did you hear about us?". It will fall because the question becomes optional. That is an accepted cost. Mitigation: ask again in the product after the first reply.
 
 **5. How to run it in PostHog**
-1. Add the 8 events above (`posthog.capture('onboarding_started', {variant})` and so on).
-2. **Funnels insight:** add steps 2, 5, 7, 8 in order. Conversion window: 1 day from sign-up (proposed, Chris to confirm). Break down by `variant`.
-3. **Trends insight:** median of `duration_s` on `onboarding_completed`, by `variant`.
-4. **Per-question drop-off:** a second funnel `question_viewed` → `answered` or `skipped`, broken down by `question_key`. It shows if one question loses people.
+1. Add the 9 events above (for example `posthog.capture('onboarding_started', { variant })`).
+2. **Funnels insight:** steps 2 → 5 → 7 → 8, in order. Assumption: conversion window of 1 day from sign-up, for "first session". Break down by `variant`.
+3. **Trends insight:** median `duration_s` on `onboarding_completed`, by `variant`.
+4. **Per-question drop-off:** a second funnel, `onboarding_question_viewed` → answered or skipped, broken down by `question_key`. It shows if one question loses people.
 5. **Experiment:** create a feature flag (`onboarding_v2`, 50/50), then an Experiment with goal metric = funnel (`onboarding_started` → `onboarding_completed`). Add `channel_connected` and `first_reply_sent` as secondary metrics. PostHog shows significance and sample size.
 
-**6. Extra idea: measuring the empty-space finding (Design 2)**
-- **Fix to test:** Design 2 keeps the real 3-screen grouping and adds a right-hand feature panel that introduces respond.io (Omnichannel Inbox, team collaboration, AI Agents and Workflows) while the user fills in the forms.
+**6. Extra idea: measuring the empty-space observation (Design 2)**
+- **Fix to test:** Design 2 keeps the real 3-screen grouping and adds a right-hand feature panel that introduces respond.io while the user fills in the forms.
 - **Events:** the same funnel, plus `feature_panel_viewed` (property: `step_index`).
-- **Compare:** old flow vs Design 1 (one question per screen) vs Design 2 (3 screens + feature panel), same sign-up sources.
+- **Compare:** old flow vs Design 1 (one question per screen) vs Design 2 (3 screens + feature panel), with the same sign-up sources.
 - **Numbers:** `onboarding_completed` and `channel_connected` in the first session (up), and time to complete (down or similar).
 - **Did users notice the value?** A one-question in-app survey after onboarding, e.g. "How clear is what respond.io can do for you?" (1–5). Optional; needs respond.io's agreement.
 - No baseline or target is given. Baselines come from respond.io's data.
 
-**If the team uses Pendo instead:** tag the onboarding pages, add the same track events, build a **Funnel** with the same steps, segment by the variant, and use a **Guide** to run the new flow for 50% of visitors.
+**If the team uses Pendo instead:** tag the survey pages, add the same track events, build a **Funnel** with the same steps, segment by the variant, and use a **Guide** to show the new flow to 50% of visitors.
 
 ---
 
@@ -258,11 +292,13 @@ This is not meant to replace respond.io's design system or anything the team has
 ---
 
 ## 📝 Assumptions
-- I worked from the sign-up onboarding as a new user and the dashboard after it. I have no respond.io analytics, so **no baseline numbers or targets are given**; the success rule is relative (higher / not lower), not a made-up percentage.
-- Task 1 evidence screenshots are still to be added (see evidence/README.md). The issue text follows what I saw; check it against the pictures.
-- The funnel conversion window (1 day) and guardrail tolerance (5 percentage points) are proposals, not respond.io settings (proposed, Chris to confirm).
-- The industry options are common categories: E-commerce & Retail, SaaS & Technology, Healthcare, Education, Financial Services, Travel & Hospitality, Real Estate, Agency / Consulting, Other. Proposed: keep this list unless respond.io's real list differs (proposed, Chris to confirm).
-- The channel setup times on the second screen (Website Live Chat ~2 min; Telegram ~5 min; WhatsApp Business connect ~5 min, Meta verification 10 min–14 working days) come from my own research. Proposed: keep them, shown as estimates (proposed, Chris to confirm).
+- I worked from my own respond.io trial (11 Dec 2026): the 3-step sign-up survey and the screens after it, up to the empty Inbox. The Task 1 evidence is my own 8 screenshots from that trial, saved in [`evidence/`](evidence/).
+- I describe only what the screenshots show. Where a screenshot shows a greyed-out button, I assume it is disabled until the required (\*) fields are filled. I did not test this with a click.
+- The file name of screenshot 06 says the Channel Catalog "opens in a new tab". The screenshot does not show browser tabs, so Task 1 does not rely on this.
+- I have no respond.io analytics, so **no baseline numbers or targets are given**. The success rule is relative (higher / not lower), not a made-up percentage. Assumption: the baseline comes from respond.io's own analytics, the last 4 weeks of new sign-ups on the current flow, split by sign-up source.
+- Assumption: the funnel conversion window is 1 day from sign-up (used as "first session"), and a guardrail counts as worse only if it drops by more than 5 percentage points against the old flow. These are my choices for the test, not respond.io settings.
+- Assumption: the industry options are common categories: E-commerce & Retail, SaaS & Technology, Healthcare, Education, Financial Services, Travel & Hospitality, Real Estate, Agency / Consulting, Other. If respond.io's real list is different, the prototype should use the real list.
+- Assumption: the channel setup times on the second screen (Website Live Chat ~2 min; Telegram ~5 min; WhatsApp Business connect ~5 min, Meta verification 10 min–14 working days) come from my own research and are shown as estimates.
 - In the alternative design, the suggested channels, workflows and checklist items are illustrative, not respond.io data.
 - Prototype only: nothing is saved, no backend.
 

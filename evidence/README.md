@@ -2,23 +2,18 @@
 
 The brief says: "Evidence: a screenshot or a short screen recording, saved in the repo or linked."
 
-## Status: EMPTY. [ASK CHRIS] These files must be added by you.
-I searched the box (bot attachments, /workspace/uploads, respondio-preview, respondio-brand, anything named respond/dashboard/onboarding) and your earlier chat. **No real respond.io onboarding screenshot is saved on my side.** The only respond.io-looking images on the box are our own prototype renders, and those must **not** be used as evidence. I will not fake evidence.
+## Status: complete
+These are my own screenshots from my respond.io trial on 11 Dec 2026, taken as a new user from the first setup screen to the empty Inbox. They are used in [README → Task 1](../README.md#task-1--find-the-problem).
 
-## What to capture (about 10 minutes)
-Use a fresh sign-up (incognito) so it shows what a new user sees. Phone screenshots are fine. Blur your email and phone number.
+| # | File | What it shows | Used for |
+|---|---|---|---|
+| 01 | [`01-create-organization-step1of3.jpg`](01-create-organization-step1of3.jpg) | Step 1 of 3, "Tell us more about your business" (light mode). Organization name required, with the error "This field is required". Website, Industry dropdown, team size required. No Skip. Greyed-out Next. | Overview, Issue 1 |
+| 02 | [`02-about-your-organization-step2of3.jpg`](02-about-your-organization-step2of3.jpg) | Step 2 of 3, "Help us get to know your organization". "Who are your main customers?" and "Why do you chat with customers?", both required. No Skip, no reason given. Greyed-out Next. | Overview, Issue 1 |
+| 03 | [`03-profile-step3of3.jpg`](03-profile-step3of3.jpg) | Step 3 of 3, "Last step, let's set up your profile". Role required, phone optional, "How did you hear about us?" required. No Skip. Greyed-out "Get started". | Overview, Issue 1 |
+| 04 | [`04-welcome-modal-trial-banner.jpg`](04-welcome-modal-trial-banner.jpg) | "Welcome to respond.io!" modal with a founder video, feature list and "Explore now". Top banner: trial ends in 7 days, "Upgrade now to avoid service disruption!". | Issue 2 |
+| 05 | [`05-onboarding-checklist-0of4.jpg`](05-onboarding-checklist-0of4.jpg) | "Let's get started" checklist, "0 of 4". First item "Connect Channels to unify messaging and calls" with "Connect Channel". | Issue 3 |
+| 06 | [`06-channel-catalog-opens-in-new-tab.jpg`](06-channel-catalog-opens-in-new-tab.jpg) | Channel Catalog inside Workspace settings. 10 channel cards, each with "Connect". | Issue 3 |
+| 07 | [`07-inbox-empty-with-modal.jpg`](07-inbox-empty-with-modal.jpg) | Empty Inbox behind a modal, "Let's power up your inbox", with "Close" and "How?". | Issue 3 |
+| 08 | [`08-inbox-empty-state.jpg`](08-inbox-empty-state.jpg) | Empty Inbox: "Looks Like Your Inbox Is Empty" and "Connect Channel". | Issue 3 |
 
-| # | File name (use exactly) | Which page | What to capture | Issue |
-|---|---|---|---|---|
-| 1 | `step2-no-skip.png` | Onboarding step 2 | The whole screen with the questions visible. It must show there is no Skip and no "why we ask" line | Issue 1 |
-| 2 | `step3-required-source.png` | Onboarding step 3 | "How did you hear about us?" empty, and the **Get started** button blocked or greyed | Issue 2 |
-| 3 | `step3-phone-section.png` | Onboarding step 3 | The optional phone-number section | Issue 2 |
-| 4 | `step1-dense-form.png` | Onboarding step 1 | The whole form on one screen | Issue 3 |
-| 5 | `step1-dropdown-overlap.png` | Onboarding step 1 | The dropdown open and covering the radio buttons below it | Issue 3 |
-| 6 | `dashboard-no-channels.png` | Dashboard right after onboarding | The "Growth Plan trial ends in 7 days" banner and "You have no channels connected". You shared this screenshot earlier, so re-send or re-save it | Supporting evidence |
-| 7 | `recording-full-flow.mp4` (optional) | Whole flow | A 30–60 second screen recording | All |
-
-## After you add the files
-1. In `README.md`, find the three lines that look like `<!-- ![...](evidence/...png) -->` under each issue and remove the `<!--` and `-->` so the picture shows.
-2. Keep each PNG under about 1 MB. If a video is too big for GitHub, upload it (Loom or YouTube unlisted) and put the link in the README.
-3. Tick this list: all of 1–5 exist. (6 is a bonus.)
+Note on 06: the file name says the Channel Catalog "opens in a new tab". The screenshot does not show browser tabs, so the README does not rely on that.
