@@ -1,0 +1,40 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d1-5-ActionBar.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 1 · Dark</span>
+
+# ActionBar
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### First step (Next disabled)
+
+<Canvas of={S.FirstStep} sourceState="hidden" />
+
+### Next
+
+<Canvas of={S.Next} sourceState="hidden" />
+
+### Skip (optional and empty)
+
+<Canvas of={S.Skip} sourceState="hidden" />
+
+### Get started (last step)
+
+<Canvas of={S.GetStarted} sourceState="hidden" />
+
+### Loading
+
+<Canvas of={S.Loading} sourceState="hidden" />
+
+### Two actions
+
+<Canvas of={S.TwoActions} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>back</code></td><td>Back button with a label and onClick. null on step 1.</td></tr><tr><td><code>progress</code></td><td>StepProgress settings.</td></tr><tr><td><code>right</code></td><td>Buttons on the right: Next, Skip or Get started.</td></tr></tbody></table>

@@ -49,7 +49,24 @@
     <link href="./sb-addons/storybook-core-server-presets-0/common-manager-bundle.js" rel="modulepreload" />
     
     <link href="./sb-addons/docs-1/manager-bundle.js" rel="modulepreload" />
-       
+    
+    <link href="./sb-addons/storybook-2/manager-bundle.js" rel="modulepreload" />
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Manager sidebar: clean, Buefy-like, respond.io brand */
+  .sidebar-container, .sidebar-container * { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif !important; }
+  .sidebar-header img { height: 22px; width: auto; }
+</style>
+<style>
+  /* Hide docs toolbar tools (grid, background, outline); keep full screen */
+  button[title="Grid visibility"], button[aria-label="Grid visibility"],
+  button[title="Preview background"], button[aria-label="Preview background"],
+  button[title="Outline tool"], button[aria-label="Outline tool"],
+  button[title="Measure tool"], button[aria-label="Measure tool"] { display: none !important; }
+</style>
+ 
 
     <style>
       #storybook-root[hidden] {
@@ -137,6 +154,8 @@
         import './sb-addons/storybook-core-server-presets-0/common-manager-bundle.js';
       
         import './sb-addons/docs-1/manager-bundle.js';
+      
+        import './sb-addons/storybook-2/manager-bundle.js';
       
 
       import './sb-manager/runtime.js';

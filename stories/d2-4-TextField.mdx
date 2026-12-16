@@ -1,0 +1,44 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d2-4-TextField.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 2 · Light</span>
+
+# TextField
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### Default
+
+<Canvas of={S.Default} sourceState="hidden" />
+
+### Filled
+
+<Canvas of={S.Filled} sourceState="hidden" />
+
+### Focus
+
+<Canvas of={S.Focus} sourceState="hidden" />
+
+### Optional
+
+<Canvas of={S.Optional} sourceState="hidden" />
+
+### Error
+
+<Canvas of={S.Error} sourceState="hidden" />
+
+### Search
+
+<Canvas of={S.Search} sourceState="hidden" />
+
+### Phone with country code
+
+<Canvas of={S.Phone} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>.field input</code></td><td>Text input, 44px tall, 8px corners.</td></tr><tr><td><code>.field.is-error</code></td><td>Red border and error line.</td></tr><tr><td><code>.search input</code></td><td>Smaller search input with an icon.</td></tr><tr><td><code>.phone</code></td><td>Country code select plus phone input.</td></tr></tbody></table>

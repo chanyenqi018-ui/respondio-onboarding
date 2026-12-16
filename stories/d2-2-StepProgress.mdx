@@ -1,0 +1,32 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d2-2-StepProgress.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 2 · Light</span>
+
+# StepProgress
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### Step 1 of 3
+
+<Canvas of={S.Step1} sourceState="hidden" />
+
+### Step 2 of 3
+
+<Canvas of={S.Step2} sourceState="hidden" />
+
+### Step 3 of 3
+
+<Canvas of={S.Step3} sourceState="hidden" />
+
+### Done
+
+<Canvas of={S.Done} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>.dot</code></td><td>One step. Grey until reached.</td></tr><tr><td><code>.dot.active</code></td><td>Current step, a wider blue pill.</td></tr><tr><td><code>.dot.done</code></td><td>Finished step, light blue.</td></tr></tbody></table>

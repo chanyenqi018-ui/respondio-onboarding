@@ -1,0 +1,28 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d1-1-QuestionShell.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 1 · Dark</span>
+
+# QuestionShell
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### Default
+
+<Canvas of={S.Default} sourceState="hidden" />
+
+### Optional badge
+
+<Canvas of={S.OptionalBadge} sourceState="hidden" />
+
+### Long title
+
+<Canvas of={S.LongTitle} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>eyebrow</code></td><td>Small label above the title, e.g. "Question 1 of 9".</td></tr><tr><td><code>title</code></td><td>The question.</td></tr><tr><td><code>helper</code></td><td>One line saying why we ask.</td></tr><tr><td><code>optional</code></td><td>Shows the "Optional" badge.</td></tr><tr><td><code>children</code></td><td>The answer area.</td></tr></tbody></table>

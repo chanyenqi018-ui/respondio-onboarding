@@ -1,0 +1,32 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d1-2-StepProgress.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 1 · Dark</span>
+
+# StepProgress
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### First step
+
+<Canvas of={S.FirstStep} sourceState="hidden" />
+
+### Middle step
+
+<Canvas of={S.MiddleStep} sourceState="hidden" />
+
+### Last step
+
+<Canvas of={S.LastStep} sourceState="hidden" />
+
+### Custom label
+
+<Canvas of={S.CustomLabel} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>current</code></td><td>Current step, starting at 1.</td></tr><tr><td><code>total</code></td><td>Number of steps.</td></tr><tr><td><code>label</code></td><td>Replaces "Step X of N".</td></tr></tbody></table>

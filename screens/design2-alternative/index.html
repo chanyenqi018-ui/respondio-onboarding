@@ -88,6 +88,7 @@
   .btn-link:hover{color:var(--ink);text-decoration:underline}
 
   /* ActionBar */
+  .actionbar[hidden]{display:none}
   .actionbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 40px 32px;gap:12px}
   .ab-left{justify-self:start}
   .ab-right{justify-self:end;display:flex;align-items:center;gap:8px}
@@ -348,9 +349,45 @@
   @media (max-width:420px){
     .actionbar{padding-left:20px;padding-right:20px}
   }
+
+  /* Step 1 regrouped: stacked fields, top-aligned like the other steps */
+  .grp.stack{display:flex;flex-direction:column;gap:14px}
+  .q.is-moment{align-self:center;margin-top:auto;margin-bottom:auto}
+  .done.moment,.done.ws{display:flex;flex-direction:column;align-items:center;padding:24px 0}
+  .done.moment .check{width:80px;height:80px;margin-bottom:24px;animation:d2CheckPop .55s cubic-bezier(.2,.9,.3,1.25) both}
+  .done.moment .check svg{width:36px;height:36px}
+  .done.moment .check svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:d2DrawTick .38s ease-out .35s forwards}
+  @keyframes d2CheckPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes d2DrawTick{to{stroke-dashoffset:0}}
+  .done.moment h1{animation:rise .45s var(--ease) .25s both}
+  .done.moment .sub{animation:rise .45s var(--ease) .4s both}
+  .done-progress{width:180px;height:2px;border-radius:2px;background:#E6EAF0;overflow:hidden;margin-top:22px}
+  .done-progress i{display:block;height:100%;width:0;border-radius:2px;background:#1B70FF;opacity:.85}
+  .done-progress.is-running i{animation:d2Fill 1.8s linear forwards}
+  .done-progress.is-full i{width:100%}
+  @keyframes d2Fill{from{width:0}to{width:100%}}
+  .done-links{display:flex;gap:18px;align-items:center;justify-content:center;margin-top:30px;animation:rise .45s var(--ease) .6s both}
+  .done-link{background:none;border:0;padding:4px 2px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;color:#626F7F;text-decoration:none}
+  .done-link:hover{color:#1C1D21}
+  .done-link.is-primary{color:#1B70FF}
+  .done-sep{width:1px;height:14px;background:#D5DCE5}
+  .ws-name{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#626F7F}
+  .other-wrap{margin-top:10px;max-width:360px}
+  .other-input{width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
+  .other-input:focus{outline:none;border-color:#1B70FF;box-shadow:0 0 0 3px rgba(27,112,255,.15)}
+  /* Selected chip check: centred in a filled blue circle */
+  .chip .mk-dot{display:inline-grid;place-items:center;box-sizing:border-box;align-self:center}
+  .chip .mk-dot::after{display:none!important}
+  .chip[aria-checked="true"] .mk-dot{background:#1B70FF;border-color:#1B70FF}
+  .chip .mk-dot::before{content:"";width:7px;height:4px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:translateY(-1px) rotate(-45deg);opacity:0;transition:opacity .15s var(--ease)}
+  .chip[aria-checked="true"] .mk-dot::before{opacity:1}
+  /* Marketing card: flow pills fit inside the card */
+  .c-flow{width:max-content;margin-left:0;transform:translateX(-50%) translateZ(120px) rotateX(8deg);max-width:calc(100% - 16px)}
+  .c-flow .flow{flex-wrap:wrap;justify-content:center;row-gap:6px}
 </style>
+<link rel="stylesheet" href="../../components/prefs.css">
 </head>
-<body>
+<body data-design="2">
 <div class="split">
   <!-- LEFT: light app.respond.io surface -->
   <section class="left" aria-label="Onboarding">
@@ -439,19 +476,25 @@
 <script>
 (function(){
   "use strict";
-  var state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "" };
+  var state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
 
   /* All 9 real respond.io onboarding questions. Options copied from Design 1 (respondio-onboarding-preview.html). */
   var INDUSTRY = ['E-commerce & Retail','SaaS & Technology','Healthcare','Education','Financial Services','Travel & Hospitality','Real Estate','Agency / Consulting','Other'];
   var SIZE = ['1–10','11–50','51–250','251–500','501–1,000','More than 1,000'];
   var CUSTOMERS = ['Consumers (B2C)','Businesses (B2B)','Both B2C & B2B'];
   var GOALS = ['Assist with online checkout','Booking appointments','Sending quotations','Booking a free or trial class','Customer support','Receive payment','Sending bulk broadcasts','Others'];
-  var ROLE = ['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor'];
-  var SOURCE = ['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague'];
+  var ROLE = ['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor','Other'];
+  var SOURCE = ['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague','Other'];
   var CC = [['🇲🇾 +60','+60'],['🇸🇬 +65','+65'],['🇺🇸 +1','+1'],['🇬🇧 +44','+44'],['🇮🇩 +62','+62'],['🇵🇭 +63','+63']];
   /* Grouping follows the real 3-screen onboarding as described in README Task 1:
      step 1 = org details, step 2 = survey (industry, team size, customers, goals, role), step 3 = phone + attribution. */
-  var STEPS = { 1: ['org','website'], 2: ['industry','size','customers','goals','role'], 3: ['phone','source'] };
+  /* Regrouped to match the real respond.io 3-screen survey: step 1 = org name, website, industry, team size;
+     step 2 = main customers, why you chat; step 3 = role, phone, how did you hear. All 9 questions kept. */
+  var STEPS = { 1: ['org','website','industry','size'], 2: ['customers','goals'], 3: ['role','phone','source'] };
+  var OTHER_LABEL = { industry: 'Other', goals: 'Others', role: 'Other', source: 'Other' };
+  var view = 'steps';
+  var doneTimer = null;
+  var doneAuto = false, donePaused = false;
 
   var main = document.getElementById("main");
   var bar = document.getElementById("bar");
@@ -469,65 +512,81 @@
   function groupHead(title, opt, req){
     return '<div class="grp-h"><span class="grp-t">' + title + (req ? '<span class="req" aria-hidden="true">*</span>' : '') + (opt ? '<span class="opt-tag">Optional</span>' : '') + '</span></div>';
   }
+  function otherPicked(key){
+    var lab = OTHER_LABEL[key];
+    return key === 'goals' ? state.goals.indexOf(lab) > -1 : state[key] === lab;
+  }
+  function otherInput(key){
+    if (!otherPicked(key)) return '';
+    return '<div class="other-wrap"><input class="other-input" id="other-' + key + '" type="text" maxlength="80" data-other="' + key + '" placeholder="Please specify" aria-label="Please specify" autocomplete="off" value="' + esc(state.other[key]) + '"></div>';
+  }
+  function industryGroup(){
+    return '<div class="grp">' + groupHead("What's your industry?") +
+      '<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>' +
+      '<input id="indSearch" type="text" placeholder="Search industries" aria-label="Search industries" autocomplete="off" value="' + esc(state.filter) + '"></div>' +
+      '<div id="indList">' + industryChips() + '</div>' + otherInput('industry') + '</div>';
+  }
   function industryChips(){
     var f = state.filter.trim().toLowerCase();
     var list = INDUSTRY.filter(function(o){ return !f || o.toLowerCase().indexOf(f) > -1 || o === 'Other'; });
-    if (state.industry && list.indexOf(state.industry) < 0) list.unshift(state.industry);
     return list.length ? chips('industry', list, 'single') : '<div class="chips"><span class="chip none">No match. Pick “Other”.</span></div>';
   }
 
   function renderStep(){
     // "Skip to workspace" only past the org name screen, once the org name exists; never on the done view.
-    document.getElementById("skipWs").hidden = !(state.org.trim() && (state.step === 2 || state.step === 3));
+    document.getElementById("skipWs").hidden = !(view === 'steps' && state.org.trim() && (state.step === 2 || state.step === 3));
+    main.classList.toggle("is-moment", state.step === "done" || view === 'ws');
     var h = "";
     main.classList.remove("multi");
     if (state.step === 1){
       main.classList.add("multi");
       h = '<h1>Tell us about your organization</h1><p class="sub">We use this to set up your workspace. You can change it later in Settings.</p>' +
-        '<div class="grp"><div class="two">' +
+        '<div class="grp stack">' +
           '<div class="field" id="fOrg"><label for="org">Organization name<span class="req" style="color:#D14343"> *</span></label>' +
             '<input id="org" type="text" autocomplete="organization" maxlength="60" placeholder="e.g. Acme Support" value="' + esc(state.org) + '"><p class="err">Enter your organization name to continue.</p></div>' +
           '<div class="field"><label for="website">Company website<span class="opt-tag">Optional</span></label>' +
             '<input id="website" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" value="' + esc(state.website) + '"></div>' +
-        '</div></div>';
+        '</div>' +
+        industryGroup() +
+        '<div class="grp">' + groupHead("How many people work at your organization?") + chips('size', SIZE, 'single') + '</div>';
     } else if (state.step === 2){
       main.classList.add("multi");
-      h = '<h1>Tell us about your business</h1><p class="sub">We ask so we can suggest templates, channels and a team setup that fit you. You can skip this step.</p>' +
-        '<div class="grp">' + groupHead("What's your industry?") +
-          '<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>' +
-          '<input id="indSearch" type="text" placeholder="Search industries" aria-label="Search industries" autocomplete="off" value="' + esc(state.filter) + '"></div>' +
-          '<div id="indList">' + industryChips() + '</div></div>' +
-        '<div class="grp">' + groupHead("How many people work at your organization?") + chips('size', SIZE, 'single') + '</div>' +
+      h = '<h1>Help us get to know your organization</h1><p class="sub">We ask so we can suggest templates and workflows that fit you. You can skip this step.</p>' +
         '<div class="grp">' + groupHead("Who are your main customers?") + chips('customers', CUSTOMERS, 'single') + '</div>' +
-        '<div class="grp">' + groupHead("Why do you chat with customers?") + '<p class="why">Pick all that apply.</p>' + chips('goals', GOALS, 'multi') + '</div>' +
-        '<div class="grp">' + groupHead("What is your role at your organization?") + chips('role', ROLE, 'single') + '</div>';
+        '<div class="grp">' + groupHead("Why do you chat with customers?") + '<p class="why">Pick all that apply.</p>' + chips('goals', GOALS, 'multi') + otherInput('goals') + '</div>';
     } else if (state.step === 3){
       main.classList.add("multi");
-      h = '<h1>Almost done</h1><p class="sub">Both questions are optional. You can add them later.</p>' +
+      h = '<h1>Almost done</h1><p class="sub">All optional. You can add them later.</p>' +
+        '<div class="grp">' + groupHead("What is your role at your organization?") + chips('role', ROLE, 'single') + otherInput('role') + '</div>' +
         '<div class="grp">' + groupHead("What is your phone number?", true) +
           '<div class="phone"><select id="cc" aria-label="Country code">' + CC.map(function(c){ return '<option value="' + c[1] + '"' + (state.cc === c[1] ? ' selected' : '') + '>' + c[0] + '</option>'; }).join("") + '</select>' +
           '<input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Phone number" placeholder="12 345 6789" value="' + esc(state.phone) + '"></div>' +
           '<p class="privacy">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>We won\'t share your phone number with anyone.</span></p></div>' +
-        '<div class="grp">' + groupHead("How did you hear about us?", true) + '<p class="why">It helps us understand what works, and it never blocks you.</p>' + chips('source', SOURCE, 'single') + '</div>';
+        '<div class="grp">' + groupHead("How did you hear about us?", true) + '<p class="why">It helps us understand what works, and it never blocks you.</p>' + chips('source', SOURCE, 'single') + otherInput('source') + '</div>';
+    } else if (view === 'ws') {
+      h = '<div class="done ws"><p class="ws-name">' + esc(wsName()) + '</p>' +
+          '<h1>Welcome to your workspace</h1><p class="sub">Prototype: this is where the respond.io homepage opens.</p>' +
+          '<div class="done-links"><button type="button" class="done-link" id="replay">Replay flow</button>' +
+          '<span class="done-sep" aria-hidden="true"></span>' +
+          '<a class="done-link is-primary" href="../second-screen/index.html">Connect your first channel →</a></div></div>';
     } else {
-      var rows = [['Organization', state.org.trim() || 'Not set'], ['Website', state.website.trim()], ['Industry', state.industry], ['Team size', state.size], ['Main customers', state.customers],
-                  ['Chat goals', state.goals.join(', ')], ['Role', state.role], ['Phone', state.phone.trim() ? state.cc + ' ' + state.phone.trim() : ''], ['Heard about us', state.source]];
-      h = '<div class="done"><div class="check">' + icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</div>' +
-          '<h1>' + esc(wsName()) + ' is ready</h1><p class="sub">Your workspace is set up. Anything you skipped can be added later in Settings.</p>' +
-          '<div class="summary">' + rows.map(function(r){ return '<div class="row"><span>' + r[0] + '</span><span>' + (r[1] ? esc(r[1]) : 'Skipped') + '</span></div>'; }).join("") + '</div>' +
-          '<div class="actions"><button type="button" class="btn btn-primary" id="openWs">Open Workspace →</button>' +
-          '<button type="button" class="btn-link" id="replay">Replay Design 2</button></div>' +
-          '<p class="note" id="doneNote"></p></div>';
+      var live = doneAuto && !donePaused;
+      h = '<div class="done moment" role="status" aria-live="polite"><div class="check">' + icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</div>' +
+          '<h1>' + esc(wsName()) + ' is ready</h1><p class="sub">' + (donePaused ? 'Paused.' : 'Taking you to your workspace...') + '</p>' +
+          '<div class="done-progress ' + (live ? 'is-running' : 'is-full') + '" aria-hidden="true"><i></i></div>' +
+          '<div class="done-links"><button type="button" class="done-link" id="donePause">' + (live ? 'Pause' : 'Replay') + '</button>' +
+          '<span class="done-sep" aria-hidden="true"></span>' +
+          '<button type="button" class="done-link is-primary" id="doneOpen">Open workspace now →</button></div></div>';
     }
     main.innerHTML = h;
     bindStep();
   }
 
   function renderBar(){
-    if (state.step === "done"){
-      bar.innerHTML = '<div class="ab-left"><button type="button" class="btn btn-ghost" id="back">← Back</button></div>' +
-        '<div class="progress" aria-label="All 3 steps complete"><span class="dots"><i class="dot done"></i><i class="dot done"></i><i class="dot done"></i></span><span>Done</span></div>' +
-        '<div class="ab-right"></div>';
+    bar.hidden = false;
+    if (state.step === "done" || view === 'ws'){
+      bar.innerHTML = '';
+      bar.hidden = true;
     } else {
       var s = state.step, dots = "";
       for (var i=1;i<=3;i++) dots += '<i class="dot' + (i<s ? " done" : i===s ? " active" : "") + '"></i>';
@@ -574,8 +633,30 @@
           var v = o.getAttribute("data-val");
           o.setAttribute("aria-checked", (kind === 'multi' ? state[key].indexOf(v) > -1 : state[key] === v) ? "true" : "false");
         });
+        if (OTHER_LABEL[key]) syncOther(key, val === OTHER_LABEL[key] && otherPicked(key));
         c.focus({ preventScroll: true });
       };
+    });
+  }
+
+  function syncOther(key, focus){
+    var existing = document.getElementById("other-" + key);
+    if (otherPicked(key)){
+      if (!existing){
+        var anchor = key === 'industry' ? document.getElementById("indList") : main.querySelector('.chip[data-key="' + key + '"]').parentNode;
+        anchor.insertAdjacentHTML("afterend", otherInput(key));
+        bindOther();
+      }
+      if (focus){ try { document.getElementById("other-" + key).focus({ preventScroll: true }); } catch(e){} }
+    } else if (existing){
+      existing.parentNode.remove();
+      state.other[key] = "";
+    }
+  }
+  function bindOther(){
+    Array.prototype.forEach.call(main.querySelectorAll(".other-input"), function(inp){
+      if (inp.__bound) return; inp.__bound = true;
+      inp.addEventListener("input", function(){ state.other[inp.getAttribute("data-other")] = inp.value; });
     });
   }
 
@@ -598,12 +679,25 @@
     var ph = document.getElementById("phone");
     if (ph) ph.addEventListener("input", function(){ state.phone = ph.value; });
     bindChips(main);
+    bindOther();
     var st = main.closest(".stage"); if (st) st.scrollTop = 0;
-    var open = document.getElementById("openWs");
-    if (open) open.onclick = function(){ document.getElementById("doneNote").textContent = "Prototype end — this opens your respond.io workspace."; };
+    var goWs = function(){ clearTimeout(doneTimer); doneTimer = null; view = 'ws'; history.replaceState(null, "", "#workspace"); renderStep(); renderBar(); updatePreview(); };
+    var open = document.getElementById("doneOpen");
+    if (open) open.onclick = goWs;
+    var pause = document.getElementById("donePause");
+    if (pause) pause.onclick = function(){
+      if (doneAuto && !donePaused){ clearTimeout(doneTimer); doneTimer = null; donePaused = true; renderStep(); }
+      else { doneAuto = true; donePaused = false; renderStep(); startDoneTimer(); }
+    };
+    if (state.step === "done" && view === 'steps' && doneAuto && !donePaused) startDoneTimer();
     var replay = document.getElementById("replay");
-    if (replay) replay.onclick = function(){ state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "" }; go(1); };
+    if (replay) replay.onclick = function(){
+      view = 'steps'; doneAuto = false; donePaused = false;
+      state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
+      go(1);
+    };
   }
+  function startDoneTimer(){ clearTimeout(doneTimer); doneTimer = setTimeout(function(){ view = 'ws'; history.replaceState(null, "", "#workspace"); renderStep(); renderBar(); updatePreview(); }, 1800); }
 
   function updatePreview(){
     var n = state.step === "done" ? 3 : state.step;
@@ -629,14 +723,16 @@
     });
   })();
 
-  function hashFor(s){ return s === "done" ? "#done" : "#step" + s; }
+  function hashFor(s){ return view === 'ws' ? "#workspace" : s === "done" ? "#done" : "#step" + s; }
   function stepFromHash(){
     var h = (location.hash || "").toLowerCase();
-    if (h === "#done") return "done";
+    if (h === "#done" || h === "#workspace") return "done";
     var m = /^#step([123])$/.exec(h);
     return m ? Number(m[1]) : 1;
   }
   function go(s){
+    view = 'steps'; donePaused = false; doneAuto = s === "done";
+    clearTimeout(doneTimer); doneTimer = null;
     var prev = state.step === "done" ? 4 : state.step, nxt = s === "done" ? 4 : s;
     main.classList.toggle("from-back", nxt < prev);
     state.step = s;
@@ -645,13 +741,20 @@
     renderStep(); renderBar(); updatePreview();
   }
 
-  window.addEventListener("hashchange", function(){ var s = stepFromHash(); if (s !== state.step){ state.step = s; renderStep(); renderBar(); updatePreview(); } });
+  window.addEventListener("hashchange", function(){
+    var h = (location.hash || "").toLowerCase();
+    if (h === "#workspace"){ state.step = "done"; view = 'ws'; renderStep(); renderBar(); updatePreview(); return; }
+    var s = stepFromHash();
+    if (s !== state.step || view === 'ws'){ view = 'steps'; doneAuto = false; donePaused = false; clearTimeout(doneTimer); state.step = s; renderStep(); renderBar(); updatePreview(); }
+  });
   document.getElementById("skipWs").addEventListener("click", function(e){ e.preventDefault(); if (!state.org.trim()) return; go("done"); });
 
   state.step = stepFromHash();
+  if ((location.hash || "").toLowerCase() === "#workspace") view = 'ws';
   if (!location.hash) history.replaceState(null, "", "#step1");
   renderStep(); renderBar(); updatePreview();
 })();
 </script>
+<script src="../../components/prefs.js"></script>
 </body>
 </html>

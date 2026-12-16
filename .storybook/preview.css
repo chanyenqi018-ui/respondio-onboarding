@@ -1,3 +1,52 @@
-body{background:var(--rio-bg);color:var(--rio-text);font-family:var(--rio-font);margin:0}
-.sb-dark{background:var(--rio-bg);color:var(--rio-text);font-family:var(--rio-font);min-height:180px;padding:var(--rio-space-8) var(--rio-space-6);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
-.sb-frame{width:min(640px,92vw)}
+/* Storybook docs look: Buefy-style docs site in respond.io's brand. */
+:root{--doc-ink:#1F2328;--doc-muted:#57606A;--doc-line:#E6EAF0;--doc-soft:#F6F8FB;--doc-blue:#1B70FF}
+body{background:#fff;color:var(--doc-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0}
+
+/* Demo boxes */
+.sb-demo{width:100%;box-sizing:border-box;border-radius:8px;padding:40px 32px;display:flex;align-items:center;justify-content:center;min-height:140px}
+.sb-demo--dark{background:#06010E;color:#fff;
+  background-image:radial-gradient(600px 300px at 15% 0%,rgba(84,23,115,.45),transparent 70%),radial-gradient(600px 320px at 100% 100%,rgba(0,57,153,.45),transparent 70%)}
+.sb-demo--light{background:#fff;border:1px solid var(--doc-line);color:#282E34}
+.sb-demo--bar{padding:0;display:block}
+.sb-demo--bar.sb-demo--dark{padding:0}
+.sb-w-sm{width:min(360px,100%)}
+.sb-w-md{width:min(520px,100%)}
+.sb-w-lg{width:min(560px,100%)}
+.sb-stack{display:flex;flex-direction:column;gap:12px;width:100%}
+.sb-frame{width:min(640px,100%)}
+
+/* Docs page typography */
+.sbdocs.sbdocs-wrapper{padding:48px 24px 80px;max-width:960px}
+.sbdocs.sbdocs-content{max-width:880px}
+.sbdocs h1, .sbdocs .sbdocs-title{font-family:Inter,sans-serif!important;font-size:40px!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.02em;color:var(--doc-ink)!important;margin:0 0 12px!important;border:0!important}
+.sbdocs .doc-lead, .sbdocs .doc-lead p{font-size:18px;line-height:1.55;color:var(--doc-muted);margin:0 0 8px}
+.sbdocs h2{font-family:Inter,sans-serif!important;font-size:26px!important;font-weight:700!important;color:var(--doc-ink)!important;border-bottom:1px solid var(--doc-line)!important;padding-bottom:10px!important;margin:48px 0 8px!important;letter-spacing:-.01em}
+.sbdocs h3{font-family:Inter,sans-serif!important;font-size:17px!important;font-weight:600!important;color:var(--doc-ink)!important;margin:36px 0 12px!important;letter-spacing:0}
+.sbdocs p, .sbdocs li{font-family:Inter,sans-serif;color:var(--doc-ink)}
+.sbdocs a{color:var(--doc-blue)}
+.sbdocs .doc-note{font-size:14px;color:var(--doc-muted);margin:4px 0 0}
+.sbdocs .sbdocs-preview{border:1px solid var(--doc-line)!important;border-radius:8px!important;box-shadow:none!important;background:var(--doc-soft)!important;margin:0 0 0!important;overflow:hidden}
+.sbdocs .docs-story{background:var(--doc-soft);padding:24px!important}
+.sbdocs .docblock-code-toggle{background:#fff!important;border-top:1px solid var(--doc-line)!important;border-radius:0 0 8px 8px!important}
+.sbdocs .docblock-code-toggle button{color:var(--doc-blue)!important;font-family:Inter,sans-serif!important;font-weight:500}
+.sbdocs .docblock-source{margin:0!important;border:1px solid var(--doc-line)!important;border-top:0!important;border-radius:0 0 8px 8px!important;box-shadow:none!important}
+.sbdocs table{font-family:Inter,sans-serif;border:1px solid var(--doc-line);border-radius:8px;box-shadow:none!important;margin:16px 0 0!important}
+.sbdocs table th{font-size:12px!important;text-transform:uppercase;letter-spacing:.04em;color:var(--doc-muted)!important;background:#FAFBFC}
+.sbdocs table td{font-size:14px!important;color:var(--doc-ink)!important}
+.sbdocs table td:first-child code{color:#0F4FC4;background:#F0F5FF}
+.sbdocs .doc-links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.sbdocs .doc-links a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--doc-line);text-decoration:none;font-weight:600;font-size:14px;color:var(--doc-ink)}
+.sbdocs .doc-links a.primary{background:var(--doc-blue);border-color:var(--doc-blue);color:#fff}
+.sbdocs .doc-design{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--doc-blue);margin:0 0 10px}
+
+/* Show code toggle sits under the demo, not on top of it */
+.sbdocs .sbdocs-preview{display:flex!important;flex-direction:column}
+.sbdocs .sbdocs-preview > div{position:static!important}
+.sbdocs .docblock-code-toggle{position:static!important;display:flex;justify-content:flex-start;padding:6px 10px!important}
+.sbdocs .docblock-code-toggle button{margin:0 4px 0 0!important}
+.sbdocs table.doc-props{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--doc-line);border-radius:8px;overflow:hidden;margin:12px 0 0}
+.sbdocs table.doc-props th,.sbdocs table.doc-props td{text-align:left;padding:10px 14px;border-top:1px solid var(--doc-line);border-left:0;border-right:0;border-bottom:0}
+.sbdocs table.doc-props th{border-top:0}
+.sbdocs table.doc-props td:first-child{width:180px;white-space:nowrap}
+.sbdocs .sbdocs-preview-actions{margin-top:0!important;padding:4px 8px;border:1px solid var(--doc-line);border-top:0;border-radius:0 0 8px 8px;background:#fff}
+.sbdocs .sbdocs-preview{border-radius:8px 8px 0 0!important}

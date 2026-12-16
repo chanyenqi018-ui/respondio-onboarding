@@ -2,7 +2,7 @@
 
 **Chris Chan Yen Qi** · I fixed the one problem that stops new users before they see the product.
 
-**[▶ Open the prototype](https://chanyenqi018-ui.github.io/respondio-onboarding/)** · [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/) · [Design 2 alternative](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)
+I made two designs: **[▶ Design 1](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)** · **[▶ Design 2](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)** · [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/)
 
 ## The problem (Task 1)
 
@@ -28,8 +28,10 @@
 - Org name is the only required question; everything after it can be skipped.
 - "Skip to workspace" appears only from step 2, once the org name is entered.
 - respond.io's dark brand stays. This is a refreshed onboarding layer, not a new design system.
+- "Other + free text" on industry, chat goals, role and "How did you hear about us?" is my addition. It is not in respond.io's current survey.
+- Both designs have a light/dark theme toggle and a language picker (English, Bahasa Melayu, 简体中文), like respond.io's own survey.
 
-[Try the prototype →](https://chanyenqi018-ui.github.io/respondio-onboarding/)
+[Try Design 1 →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/) · [Try Design 2 →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)
 
 ## How we'd know it worked
 

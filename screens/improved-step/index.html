@@ -44,9 +44,12 @@
   .done-check circle,.done-check path{stroke-dashoffset:0}}
 @media (max-width:720px){.done-title{font-size:26px;line-height:32px}}
 
+.other-wrap{margin-top:12px}
+.other-wrap .rio-text-field__msg:empty{display:none}
 </style>
+<link rel="stylesheet" href="../../components/prefs.css">
 </head>
-<body>
+<body data-design="1">
 <div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
 <div class="app">
   <header class="topbar">
@@ -78,14 +81,23 @@ const Q=[
  {key:'goals',title:"Why do you chat with customers?",helper:"Pick all that apply — we'll tailor your workspace shortcuts.",type:'multi',cols:2,
   options:['Assist with online checkout','Booking appointments','Sending quotations','Booking a free or trial class','Customer support','Receive payment','Sending bulk broadcasts','Others']},
  {key:'role',title:"What is your role at your organization?",helper:"So we can suggest the right permissions and next steps.",type:'single',cols:2,
-  options:['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor']},
+  options:['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor','Other']},
  {key:'phone',title:"What is your phone number?",helper:"Optional. You can add it later.",type:'phone',optional:true},
  {key:'source',title:"How did you hear about us?",helper:"Optional. It helps us understand what works, and it never blocks you.",type:'single',optional:true,cols:2,
-  options:['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague']},
+  options:['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague','Other']},
 ];
 const LABEL={org:'Organization',website:'Website',industry:'Industry',size:'Team size',customers:'Customers',goals:'Chat goals',role:'Role',phone:'Phone number',source:'Heard about us'};
 const COUNTRY_CODES=[['🇲🇾 +60','+60','Malaysia'],['🇸🇬 +65','+65','Singapore'],['🇺🇸 +1','+1','United States'],['🇬🇧 +44','+44','United Kingdom'],['🇮🇩 +62','+62','Indonesia'],['🇵🇭 +63','+63','Philippines']];
-const blank=()=>({org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:''});
+const blank=()=>({org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:'',other:{industry:'',goals:'',role:'',source:''}});
+// "Other + free text": Other reveals a type-your-own field. Our addition, not in respond.io's current survey.
+const OTHER_LABEL={industry:'Other',goals:'Others',role:'Other',source:'Other'};
+const otherPicked=key=>key==='goals'?ans.goals.includes(OTHER_LABEL[key]):ans[key]===OTHER_LABEL[key];
+function otherField(key){
+  if(!otherPicked(key))return null;
+  const tf=TextField({id:'other-'+key,label:null,placeholder:'Please specify',value:ans.other[key],onInput:v=>{ans.other[key]=v;}});
+  tf.classList.add('other-wrap'); tf.input.setAttribute('aria-label','Please specify');
+  return tf;
+}
 
 let view='t2', step=1, done=false;
 let lastAnimatedStep=null; // entry animation plays only when the step changes
@@ -140,7 +152,8 @@ function render(){
       const opts=q.options.filter(o=>!f||o.toLowerCase().includes(f)||o==='Other');
       const g=OptionGroup({kind:'single',scroll:true,ariaLabel:q.title,children:opts.map(o=>OptionTile({label:o,kind:'single',selected:ans.industry===o,
         onSelect:v=>{ans.industry=v;render();focusTile(v);}}))});
-      list.replaceChildren(g); g.__sync&&queueMicrotask(g.__sync);
+      const of=otherField('industry');
+      list.replaceChildren(...(of?[g,of]:[g])); g.__sync&&queueMicrotask(g.__sync);
     };
     const tf=TextField({id:'industry-search',label:null,placeholder:'Search industries',value:filter,search:true,onInput:v=>{filter=v;draw();},autofocus:false});
     body=h('div',{},tf,list); draw();
@@ -150,6 +163,8 @@ function render(){
       selected:multi?ans[q.key].includes(o):ans[q.key]===o,
       onSelect:v=>{ if(multi){const a=ans[q.key];ans[q.key]=a.includes(v)?a.filter(x=>x!==v):[...a,v];}
                     else ans[q.key]=(ans[q.key]===v&&q.optional)?'':v; render(); focusTile(v);}}))});
+    const of=OTHER_LABEL[q.key]&&otherField(q.key);
+    if(of)body=h('div',{},body,of);
   }
   main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body}));
   // Same step re-rendered (e.g. an option was clicked): don't replay the entry animation.
@@ -223,5 +238,6 @@ document.getElementById('skipWs').onclick=()=>{if(!ans.org.trim())return;view='t
   render();})();
 
 </script>
+<script src="../../components/prefs.js"></script>
 </body>
 </html>

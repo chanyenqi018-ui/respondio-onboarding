@@ -1,0 +1,24 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d2-1-QuestionShell.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 2 · Light</span>
+
+# QuestionShell
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### Screen heading (step 1)
+
+<Canvas of={S.StepHeading} sourceState="hidden" />
+
+### Question group
+
+<Canvas of={S.QuestionGroup} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>.q.multi h1</code></td><td>Screen title, 22px, left-aligned.</td></tr><tr><td><code>.q.multi .sub</code></td><td>One line under the title.</td></tr><tr><td><code>.grp-t</code></td><td>Label of one question group.</td></tr></tbody></table>

@@ -1,0 +1,32 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d2-3-OptionTile.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 2 · Light</span>
+
+# OptionTile
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### Default
+
+<Canvas of={S.Default} sourceState="hidden" />
+
+### Hover
+
+<Canvas of={S.Hover} sourceState="hidden" />
+
+### Selected
+
+<Canvas of={S.Selected} sourceState="hidden" />
+
+### Multi-select
+
+<Canvas of={S.MultiSelect} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>.chip</code></td><td>One pill choice.</td></tr><tr><td><code>aria-checked</code></td><td>"true" when selected.</td></tr><tr><td><code>data-kind</code></td><td>'single' (round mark) or 'multi' (square mark).</td></tr></tbody></table>

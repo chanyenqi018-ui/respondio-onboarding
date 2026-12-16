@@ -1,0 +1,20 @@
+import { light, field, search, html } from './d2-helpers.js';
+
+export default {
+  title: 'Design 2 · Light/TextField',
+  parameters: { docs: { description: { component: 'A white text input with an 8px radius and a label above it. Design 2 uses it for the organization name, website, search and phone number. You can type in every demo.' } } },
+};
+const f = (o) => light(html(field(o)), { width: 'sm' });
+
+export const Default = { render: () => f({ id: 'd2-tf-1', label: 'Organization name', placeholder: 'e.g. Acme Support' }), parameters: { docs: { source: { code: field({ id: 'org', label: 'Organization name', placeholder: 'e.g. Acme Support' }) } } } };
+export const Filled = { render: () => f({ id: 'd2-tf-2', label: 'Organization name', value: 'Kopi Kita Cafe' }), parameters: { docs: { source: { code: field({ id: 'org', label: 'Organization name', value: 'Kopi Kita Cafe' }) } } } };
+export const Focus = { render: () => f({ id: 'd2-tf-3', label: 'Organization name', placeholder: 'e.g. Acme Support' }), play: async ({ canvasElement }) => canvasElement.querySelector('input').focus({ preventScroll: true }), parameters: { docs: { source: { code: '.field input:focus {\n  border-color: var(--blue);\n  box-shadow: 0 0 0 3px rgba(26, 110, 255, .16);\n}' } } } };
+export const Optional = { name: 'Optional', render: () => f({ id: 'd2-tf-4', label: 'Company website', placeholder: 'https://example.com', optional: true }), parameters: { docs: { source: { code: field({ id: 'website', label: 'Company website', placeholder: 'https://example.com', optional: true }) } } } };
+export const Error = { render: () => f({ id: 'd2-tf-5', label: 'Organization name', placeholder: 'e.g. Acme Support', error: 'Enter your organization name to continue.' }), parameters: { docs: { source: { code: field({ id: 'org', label: 'Organization name', placeholder: 'e.g. Acme Support', error: 'Enter your organization name to continue.' }).replace('class="field"', 'class="field is-error"') } } } };
+export const Search = { render: () => light(html(search('d2-tf-6')), { width: 'sm' }), parameters: { docs: { source: { code: search('indSearch') } } } };
+export const Phone = {
+  name: 'Phone with country code',
+  render: () => light(html('<div class="field"><label>What is your phone number?<span class="opt-tag">Optional</span></label><div class="phone"><select aria-label="Country code"><option>🇲🇾 +60</option><option>🇸🇬 +65</option></select><input type="tel" aria-label="Phone number" placeholder="12 345 6789"></div>' +
+    '<p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>We won\'t share your phone number with anyone.</span></p></div>'), { width: 'sm' }),
+  parameters: { docs: { source: { code: ['<div class="phone">', '  <select aria-label="Country code">…</select>', '  <input type="tel" aria-label="Phone number" placeholder="12 345 6789">', '</div>', '<p class="privacy">…We won\'t share your phone number with anyone.</p>'].join('\n') } } },
+};

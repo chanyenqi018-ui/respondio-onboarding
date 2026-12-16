@@ -1,0 +1,44 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './d1-4-TextField.stories.js';
+
+<Meta of={S} name="Docs" />
+
+<span className="doc-design">Design 1 · Dark</span>
+
+# TextField
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+## Examples
+
+### Default
+
+<Canvas of={S.Default} sourceState="hidden" />
+
+### Filled
+
+<Canvas of={S.Filled} sourceState="hidden" />
+
+### Focus
+
+<Canvas of={S.Focus} sourceState="hidden" />
+
+### With help text
+
+<Canvas of={S.WithHelp} sourceState="hidden" />
+
+### Error
+
+<Canvas of={S.Error} sourceState="hidden" />
+
+### Search
+
+<Canvas of={S.Search} sourceState="hidden" />
+
+### Disabled
+
+<Canvas of={S.Disabled} sourceState="hidden" />
+
+## Props
+
+<table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>id</code></td><td>Links the label to the input.</td></tr><tr><td><code>label</code></td><td>Label above the field.</td></tr><tr><td><code>placeholder</code></td><td>Hint text when empty.</td></tr><tr><td><code>error</code></td><td>Error message shown under the field.</td></tr><tr><td><code>help</code></td><td>Grey help line under the field.</td></tr><tr><td><code>search</code></td><td>Adds the search icon.</td></tr></tbody></table>
