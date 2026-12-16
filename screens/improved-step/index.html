@@ -49,6 +49,9 @@
 
 .other-wrap{margin-top:12px}
 .other-wrap .rio-text-field__msg:empty{display:none}
+/* First screen only: the safety line sits lower, without moving the question */
+@media (min-height:680px){.rio-question-shell__note{position:relative;top:9vh}}
+@media (min-height:860px){.rio-question-shell__note{top:16vh}}
 </style>
 <link rel="stylesheet" href="../../components/prefs.css">
 </head>
@@ -91,7 +94,8 @@ const Q=[
 const LABEL={org:'Organization',website:'Website',industry:'Industry',size:'Team size',customers:'Customers',goals:'Chat goals',role:'Role',phone:'Phone number',source:'Heard about us'};
 const COUNTRY_CODES=[['🇲🇾 +60','+60','Malaysia'],['🇸🇬 +65','+65','Singapore'],['🇺🇸 +1','+1','United States'],['🇬🇧 +44','+44','United Kingdom'],['🇮🇩 +62','+62','Indonesia'],['🇵🇭 +63','+63','Philippines']];
 const CONSENT='I know why I was asked, and I agree respond.io can use my answers to improve my experience.';
-const SAFE='Your answers are safe. We only use them to improve your experience.';
+const lockIcon=()=>{const t=document.createElement('template');t.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:6px"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';return t.content.firstChild;};
+const SAFE='Your answers are safe. We use them to improve your experience.';
 const blank=()=>({consent:false,org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:'',other:{industry:'',goals:'',role:'',source:''}});
 // "Other + free text": Other reveals a type-your-own field. Our addition, not in respond.io's current survey.
 const OTHER_LABEL={industry:'Other',goals:'Others',role:'Other',source:'Other'};
@@ -176,7 +180,7 @@ function render(){
     body=h('div',{},body,group);
   }
   main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body,
-    note:q.key==='phone'?null:h('span',null,'🔒 '+SAFE,n===TOTAL?[h('br'),'Read the ',h('a',{href:'https://respond.io/privacy-policy',target:'_blank',rel:'noopener'},'Privacy Policy'),' and ',h('a',{href:'https://respond.io/terms-of-service',target:'_blank',rel:'noopener'},'Terms of Service'),'.']:null)}));
+    note:n===1?h('span',null,lockIcon(),SAFE,h('br'),'Read the ',h('a',{href:'https://respond.io/privacy-policy',target:'_blank',rel:'noopener'},'Privacy Policy'),' and ',h('a',{href:'https://respond.io/terms-of-service',target:'_blank',rel:'noopener'},'Terms of Service'),'.'):null}));
   // Same step re-rendered (e.g. an option was clicked): don't replay the entry animation.
   if(step===lastAnimatedStep)main.querySelector('.rio-question-shell').style.animation='none'; else lastAnimatedStep=step;
   drawBar();

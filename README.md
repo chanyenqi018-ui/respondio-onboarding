@@ -57,8 +57,8 @@ Trust comes before anything else in the product. It can be fixed with clear word
 
 - The same questions, and the same required and optional fields as today.
 - Every step says why we ask.
-- One safety line on the question screens: "Your answers are safe. We only use them to improve your experience."
-- One tick on the last step, so users confirm they know why they were asked, with links to respond.io's Privacy Policy and Terms of Service.
+- One safety line on the first screen: "Your answers are safe. We use them to improve your experience."
+- One tick on the last step, so users confirm they know why they were asked. The first screen links respond.io's Privacy Policy and Terms of Service.
 - More design than a standard form: Storytelling shows the product beside the questions, and Immersive asks one question per screen.
 - respond.io's brand stays. "Other + free text", the light/dark toggle and the language picker are my additions. Only English is live.
 
@@ -74,7 +74,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 | Storytelling design | Shows what respond.io can do while you answer; only 3 steps | More on screen, so heavier to build and maintain |
 | Immersive design | One calm question at a time | 9 screens, so it can feel longer |
 
-**The trade-off:** the tick comes after the questions, so the safety line on each step has to earn trust first. That line must also be true, so respond.io's legal team should confirm the wording before it ships.
+**The trade-off:** the tick comes after the questions, so the safety line on the first screen has to earn trust first. That line must also be true, so respond.io's legal team should confirm the wording before it ships.
 
 **What I would do next:** test both designs with 5 people who don't know respond.io and ask if they feel safe sharing, A/B test the stronger one, then look at the empty Inbox, where a new user can't try a reply before connecting a real channel.
 
