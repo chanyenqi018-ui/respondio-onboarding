@@ -12,6 +12,7 @@ export const Default = {
     eyebrow: 'Question 1 of 9', title: "What's your organization name?",
     helper: 'We use it to name your workspace. You can change it later.',
     children: TextField({ id: 'd1-qs-org', label: 'Organization name', placeholder: 'e.g. Acme Support' }),
+    note: 'Read the Privacy Policy and Terms of Service.',
   })),
   parameters: { docs: { source: { code: [
 '<section class="rio-question-shell">',
@@ -19,6 +20,7 @@ export const Default = {
 '  <h1 class="rio-question-shell__title">What\'s your organization name?</h1>',
 '  <p class="rio-question-shell__helper">We use it to name your workspace. You can change it later.</p>',
 '  <div class="rio-question-shell__body">…answer…</div>',
+'  <p class="rio-question-shell__note">Read the Privacy Policy and Terms of Service.</p>',
 '</section>'].join('\n') } } },
 };
 

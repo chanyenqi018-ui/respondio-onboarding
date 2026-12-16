@@ -43,9 +43,9 @@ For the theme and language controls, add `data-design="1"` to `<body>`, link `co
 
 ## 1. QuestionShell
 
-The centred frame for one question: eyebrow, title, helper, then the answer area.
+The centred frame for one question: eyebrow, title, helper, the answer area, then an optional note.
 
-- Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`.
+- Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`, `note` (small line under the answer, for example the privacy and terms links).
 - Don't use it for dashboards, tables, or screens with several questions.
 - States: default, or with the "Optional" badge. It has no interactive states.
 
@@ -54,7 +54,8 @@ main.append(QuestionShell({
   eyebrow: 'Question 1 of 9',
   title: "What's your organization name?",
   helper: 'We use it to name your workspace. You can change it later.',
-  children: TextField({ id: 'org', label: 'Organization name', required: true })
+  children: TextField({ id: 'org', label: 'Organization name', required: true }),
+  note: 'Read the Privacy Policy and Terms of Service.'
 }));
 ```
 
@@ -80,6 +81,7 @@ One choice in a list. Single choice (radio) or multiple (checkbox).
 - For more than about 12 options, put a search TextField above, like the industry step.
 - States: default, hover, focus, selected, disabled.
 - Don't use it for actions or navigation (use ActionBar buttons) or for free text.
+- Consent tick: use one `multi`, `wide` tile (screen 1 of the Immersive design). Keep Next disabled until it is ticked.
 
 ```js
 OptionGroup({ kind: 'single', cols: 2, ariaLabel: 'Team size', children:

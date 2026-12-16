@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-DP-a4wHm.js";import{a as s,i as c,n as l,o as u,r as d,s as f,t as p}from"./d1-2-StepProgress.stories-Bosz5-DC.js";function m(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...n(),...e.components};return(0,g.jsxs)(g.Fragment,{children:[(0,g.jsx)(a,{of:u,name:`Docs`,tags:[`dev`]}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-BrI9zpoo.js";import{a as s,i as c,n as l,o as u,r as d,s as f,t as p}from"./d1-2-StepProgress.stories-Bosz5-DC.js";function m(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...n(),...e.components};return(0,g.jsxs)(g.Fragment,{children:[(0,g.jsx)(a,{of:u,name:`Docs`,tags:[`dev`]}),`
 `,(0,g.jsx)(`span`,{className:`doc-design`,children:`Immersive design`}),`
 `,(0,g.jsx)(t.h1,{id:`stepprogress`,children:`StepProgress`}),`
 `,(0,g.jsx)(`div`,{className:`doc-lead`,children:s.parameters.docs.description.component}),`

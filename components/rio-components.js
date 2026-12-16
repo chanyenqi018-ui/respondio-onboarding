@@ -11,12 +11,13 @@ const h=(tag,attrs={},...kids)=>{const e=document.createElement(tag);
   return e;};
 
 /* 1. QuestionShell: eyebrow + title + helper + body, centred, max 560px */
-function QuestionShell({eyebrow,title,helper,optional,children}){
+function QuestionShell({eyebrow,title,helper,optional,children,note}){
   return h('section',{class:'rio-question-shell','aria-labelledby':'q-title'},
     h('div',{class:'rio-question-shell__eyebrow'},eyebrow),
     h('h1',{class:'rio-question-shell__title',id:'q-title'},title, optional?h('span',{class:'rio-question-shell__badge'},'Optional'):null),
     h('p',{class:'rio-question-shell__helper'},helper),
-    h('div',{class:'rio-question-shell__body'},children));
+    h('div',{class:'rio-question-shell__body'},children),
+    note?h('p',{class:'rio-question-shell__note'},note):null);
 }
 
 /* 2. StepProgress: dots (active = blue pill) + "Step X of N" label */
