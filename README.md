@@ -20,7 +20,7 @@ I signed up for a free trial on 11 December and went from sign-up to the Inbox o
 ### Issue 1 · Users are not told why they are filling this in
 
 - **Where:** sign-up, setup steps 1 to 3 ([1](evidence/01-create-organization-step1of3.jpg), [2](evidence/02-about-your-organization-step2of3.jpg), [3](evidence/03-profile-step3of3.jpg)).
-- **What the user sees:** required questions about their business, role and phone number. Nothing says why they are asked or how the answers are used, and there is no place to agree. Only the phone number has a safety line ("We won't share your phone number with anyone").
+- **What the user sees:** required questions about their business, role and phone number. Nothing says why they are asked or how the answers are used. Only the phone number has a safety line ("We won't share your phone number with anyone").
 - **Who it affects:** every new user. Without a reason, people can become guarded and answer carelessly or leave. For respond.io that means less trust at the very first step, and weaker data.
 
 ![Current survey, step 2 of 3: questions about the business, with no reason and no word on safety](evidence/02-about-your-organization-step2of3.jpg)
@@ -72,7 +72,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 | Design | Pro | Con |
 |---|---|---|
 | Today's respond.io | Plain, tidy and clear | Says little about why it asks, or how answers are used |
-| Storytelling design | Shows what respond.io can do while you answer; only 3 steps | More on screen, so heavier to build and maintain |
+| Storytelling design | Shows what respond.io can do while you answer; only 3 steps | More on screen, so heavier to build and maintain. On phones it shows only the questions |
 | Immersive design | One calm question at a time | 9 screens, so it can feel longer |
 
 **The trade-off:** I chose a short safety line over a consent tick, so users have nothing extra to do, but trust rests on that one line. That line must also be true, so respond.io's legal team should confirm the wording before it ships.

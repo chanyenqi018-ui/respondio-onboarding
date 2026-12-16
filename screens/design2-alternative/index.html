@@ -423,6 +423,8 @@
     .actionbar .signin{grid-column:1 / -1;grid-row:auto;position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;transform:none;pointer-events:none}
     .actionbar .signin a{pointer-events:auto}
   }
+  /* Phones and small tablets: just the questions, no story panel */
+  @media (max-width:900px){ .right{display:none} }
 </style>
 <link rel="stylesheet" href="../../components/prefs.css">
 </head>
