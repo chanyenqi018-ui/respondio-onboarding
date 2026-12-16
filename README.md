@@ -25,7 +25,7 @@ I signed up for a free trial on 11 December and went from sign-up to the Inbox o
 
 ![Current survey, step 2 of 3: questions about the business, with no reason and no word on safety](evidence/02-about-your-organization-step2of3.jpg)
 
-### Issue 2 · The setup is a standard form that shows nothing of what you get
+### Potential Issue 2 · The setup is a standard form that didn't shows of what users get (Storytelling design to encounter)
 
 - **Where:** the same 3 setup steps.
 - **What the user sees:** plain fields, dropdowns and radio buttons, like most B2B software sign-ups. No glimpse of the product, and no hint of what the answers will change.
