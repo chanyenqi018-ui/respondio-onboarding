@@ -27,6 +27,10 @@ button{font-family:inherit}
 
 .stage{display:grid;grid-template-rows:1fr auto;grid-template-columns:minmax(0,1fr);min-height:0;min-width:0}
 .stage-main{display:flex;align-items:center;justify-content:center;padding:var(--rio-space-2) var(--rio-space-6);overflow-y:auto}
+/* No solid bar at the bottom: the questions fade softly into the ActionBar as they scroll */
+.stage-main{padding-bottom:28px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 44px),transparent);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 44px),transparent)}
 
 .logo img{height:20px;width:auto;display:block}
 

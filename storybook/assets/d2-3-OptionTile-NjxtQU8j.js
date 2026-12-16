@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-CTZgjkdq.js";import{a as s,c,i as l,l as u,n as d,o as f,r as p,s as m,t as h,u as g}from"./d2-3-OptionTile.stories-7P2u5QU_.js";function _(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...n(),...e.components};return(0,y.jsxs)(y.Fragment,{children:[(0,y.jsx)(a,{of:u,name:`Docs`,tags:[`dev`]}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-CbaGyumJ.js";import{a as s,c,i as l,l as u,n as d,o as f,r as p,s as m,t as h,u as g}from"./d2-3-OptionTile.stories-7P2u5QU_.js";function _(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...n(),...e.components};return(0,y.jsxs)(y.Fragment,{children:[(0,y.jsx)(a,{of:u,name:`Docs`,tags:[`dev`]}),`
 `,(0,y.jsx)(`span`,{className:`doc-design`,children:`Storytelling design`}),`
 `,(0,y.jsx)(t.h1,{id:`optiontile`,children:`OptionTile`}),`
 `,(0,y.jsx)(`div`,{className:`doc-lead`,children:c.parameters.docs.description.component}),`

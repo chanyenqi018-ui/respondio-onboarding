@@ -110,6 +110,7 @@ The bottom bar of every flow screen: Back, progress, main action.
 
 - Props: `back` (`{label, onClick}` or null on step 1), `progress` (StepProgress props or null), `right` (up to 2 buttons: `{label, variant, disabled, loading, onClick}`).
 - The right button reads **Next →**, and **Get started →** on the last step. It stays disabled until a required question has an answer.
+- No solid background or top line: the questions fade softly into the bar as they scroll. On phones it is one slim row (Back · progress · Next).
 - Survey questions have no Skip. An optional question just shows **Next →**.
 - For an optional action (for example connecting a channel on the second screen), show **Skip for now**, and add the action button once a choice is made.
 - On the first screen, put "Have an account? Sign in" under the progress (`p.signin` inside the bar), as respond.io has it today.

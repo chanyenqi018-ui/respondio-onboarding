@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../tokens/tokens.css">
-<link rel="stylesheet" href="../../components/layout.css">
-<link rel="stylesheet" href="../../components/rio-components.css">
-<link rel="stylesheet" href="../../components/prefs.css">
+<link rel="stylesheet" href="../../tokens/tokens.css?v=1017">
+<link rel="stylesheet" href="../../components/layout.css?v=1017">
+<link rel="stylesheet" href="../../components/rio-components.css?v=1017">
+<link rel="stylesheet" href="../../components/prefs.css?v=1017">
 </head>
 <body data-design="1">
 <div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
@@ -24,7 +24,7 @@
     <div id="bar"></div>
   </div>
 </div>
-<script src="../../components/rio-components.js"></script>
+<script src="../../components/rio-components.js?v=1017"></script>
 <script>
 const {QuestionShell,OptionTile,OptionGroup,ActionBar}=window.RIO;
 const WORKSPACE='../improved-step/index.html#workspace';
@@ -66,6 +66,6 @@ function renderResult(){
 function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
 render();
 </script>
-<script src="../../components/prefs.js"></script>
+<script src="../../components/prefs.js?v=1017"></script>
 </body>
 </html>
