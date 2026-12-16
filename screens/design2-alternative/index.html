@@ -147,6 +147,7 @@
   .phone input:focus,.phone select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,110,255,.16)}
   .privacy{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:12.5px;color:var(--ink-2)}
   .privacy svg{width:13px;height:13px;flex:none}
+  .privacy.safe{justify-content:center;text-align:center;margin:40px 0 8px}
 
   /* ---------- RIGHT PANE: marketing feature panel (v3) ---------- */
   .right{width:44%;position:relative;overflow:hidden;background:#06010E;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -531,7 +532,7 @@
     return '<div class="other-wrap"><input class="other-input" id="other-' + key + '" type="text" maxlength="80" data-other="' + key + '" placeholder="Please specify" aria-label="Please specify" autocomplete="off" value="' + esc(state.other[key]) + '"></div>';
   }
   function industryGroup(){
-    return '<div class="grp">' + groupHead("What's your industry?") +
+    return '<div class="grp">' + groupHead("What's your industry?", false, true) +
       '<div class="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>' +
       '<input id="indSearch" type="text" placeholder="Search industries" aria-label="Search industries" autocomplete="off" value="' + esc(state.filter) + '"></div>' +
       '<div id="indList">' + industryChips() + '</div>' + otherInput('industry') + '</div>';
@@ -555,23 +556,23 @@
           '<div class="field"><label for="website">Company website<span class="opt-tag">Optional</span></label>' +
             '<input id="website" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" value="' + esc(state.website) + '"></div>' +
         '</div>' +
-        '<label class="consent"><input id="consent" type="checkbox"' + (state.consent ? ' checked' : '') + '><span>I agree that respond.io can use my answers to set up my workspace. <a href="https://respond.io/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://respond.io/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></span></label>' +
         industryGroup() +
-        '<div class="grp">' + groupHead("How many people work at your organization?") + chips('size', SIZE, 'single') + '</div>';
+        '<div class="grp">' + groupHead("How many people work at your organization?", false, true) + chips('size', SIZE, 'single') + '</div>';
     } else if (state.step === 2){
       main.classList.add("multi");
-      h = '<h1>Help us get to know your organization</h1><p class="sub">We ask so we can suggest templates and workflows that fit you. You can skip this step.</p>' +
-        '<div class="grp">' + groupHead("Who are your main customers?") + chips('customers', CUSTOMERS, 'single') + '</div>' +
-        '<div class="grp">' + groupHead("Why do you chat with customers?") + '<p class="why">Pick all that apply.</p>' + chips('goals', GOALS, 'multi') + otherInput('goals') + '</div>';
+      h = '<h1>Help us get to know your organization</h1><p class="sub">We ask so we can suggest templates and workflows that fit you.</p>' +
+        '<div class="grp">' + groupHead("Who are your main customers?", false, true) + chips('customers', CUSTOMERS, 'single') + '</div>' +
+        '<div class="grp">' + groupHead("Why do you chat with customers?", false, true) + '<p class="why">Pick all that apply.</p>' + chips('goals', GOALS, 'multi') + otherInput('goals') + '</div>';
     } else if (state.step === 3){
       main.classList.add("multi");
-      h = '<h1>Almost done</h1><p class="sub">All optional. You can add them later.</p>' +
-        '<div class="grp">' + groupHead("What is your role at your organization?") + chips('role', ROLE, 'single') + otherInput('role') + '</div>' +
+      h = '<h1>Almost done</h1><p class="sub">So we can suggest the right next steps for you.</p>' +
+        '<div class="grp">' + groupHead("What is your role at your organization?", false, true) + chips('role', ROLE, 'single') + otherInput('role') + '</div>' +
         '<div class="grp">' + groupHead("What is your phone number?", true) +
           '<div class="phone"><select id="cc" aria-label="Country code">' + CC.map(function(c){ return '<option value="' + c[1] + '"' + (state.cc === c[1] ? ' selected' : '') + '>' + c[0] + '</option>'; }).join("") + '</select>' +
           '<input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Phone number" placeholder="12 345 6789" value="' + esc(state.phone) + '"></div>' +
           '<p class="privacy">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>We won\'t share your phone number with anyone.</span></p></div>' +
-        '<div class="grp">' + groupHead("How did you hear about us?", true) + '<p class="why">It helps us understand what works, and it never blocks you.</p>' + chips('source', SOURCE, 'single') + otherInput('source') + '</div>';
+        '<div class="grp">' + groupHead("How did you hear about us?", false, true) + '<p class="why">It helps us understand how people find us.</p>' + chips('source', SOURCE, 'single') + otherInput('source') + '</div>' +
+        '<label class="consent"><input id="consent" type="checkbox"' + (state.consent ? ' checked' : '') + '><span>I know why I was asked, and I agree respond.io can use my answers to improve my experience. <a href="https://respond.io/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://respond.io/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></span></label>';
     } else if (view === 'ws') {
       h = '<div class="done ws">' +
           '<h1>Welcome' + (state.org.trim() ? ', <span class="who">' + esc(wsName()) + '</span>' : '') + '</h1><p class="sub">Your workspace is ready for your first customer chat.</p><p class="sub proto">Prototype: this is where the respond.io homepage opens.</p>' +
@@ -587,6 +588,7 @@
           '<span class="done-sep" aria-hidden="true"></span>' +
           '<button type="button" class="done-link is-primary" id="doneOpen">Open workspace now →</button></div></div>';
     }
+    if (view !== 'ws' && (state.step === 1 || state.step === 2 || state.step === 3)) h += '<p class="privacy safe">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>Your answers are safe. We only use them to improve your experience.</span></p>';
     main.innerHTML = h;
     bindStep();
   }
@@ -600,7 +602,7 @@
       var s = state.step, dots = "";
       for (var i=1;i<=3;i++) dots += '<i class="dot' + (i<s ? " done" : i===s ? " active" : "") + '"></i>';
       var right = s === 2
-        ? '<button type="button" class="btn-link" id="skipStep">Skip</button><button type="button" class="btn btn-primary" id="next">Next →</button>'
+        ? '<button type="button" class="btn btn-primary" id="next">Next →</button>'
         : s === 3
         ? '<button type="button" class="btn btn-primary" id="next">Get started →</button>'
         : '<button type="button" class="btn btn-primary" id="next">Next →</button>';
@@ -613,22 +615,27 @@
     if (back) back.onclick = function(){ go(state.step === "done" ? 3 : state.step - 1); };
     var next = document.getElementById("next");
     if (next) next.onclick = function(){ advance(); };
-    var sk = document.getElementById("skipStep");
-    if (sk) sk.onclick = function(){ go(3); };
   }
   function advance(){
-    if (state.step === 1 && state.org.trim() && !state.consent){ var t = document.getElementById("consent"); if (t) t.focus(); return; }
     if (state.step === 1 && !state.org.trim()){
       var f = document.getElementById("fOrg"); if (f) f.classList.add("is-error");
       var i = document.getElementById("org"); if (i) i.focus();
       return;
     }
+    if (!ready()) return;
     if (state.step === 3) go("done"); else go(state.step + 1);
   }
   function updateNext(){
     var next = document.getElementById("next");
     if (!next) return;
-    next.disabled = state.step === 1 && (!state.org.trim() || !state.consent);
+    next.disabled = !ready();
+  }
+  /* Same required questions as respond.io today. Website and phone stay optional. */
+  function ready(){
+    if (state.step === 1) return !!(state.org.trim() && state.industry && state.size);
+    if (state.step === 2) return !!(state.customers && state.goals.length);
+    if (state.step === 3) return !!(state.role && state.source && state.consent);
+    return true;
   }
 
   function bindChips(scope){
@@ -644,6 +651,7 @@
           o.setAttribute("aria-checked", (kind === 'multi' ? state[key].indexOf(v) > -1 : state[key] === v) ? "true" : "false");
         });
         if (OTHER_LABEL[key]) syncOther(key, val === OTHER_LABEL[key] && otherPicked(key));
+        updateNext();
         c.focus({ preventScroll: true });
       };
     });

@@ -10,8 +10,8 @@
 .rio-question-shell__helper{font:var(--rio-type-body);color:var(--rio-text-2);margin-bottom:var(--rio-space-7)}
 .rio-question-shell__badge{display:inline-block;margin-left:var(--rio-space-2);padding:2px var(--rio-space-2);white-space:nowrap;border-radius:var(--rio-pill);background:var(--rio-fill-10);color:var(--rio-text-2);font:var(--rio-type-badge);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
 .rio-question-shell__body{text-align:left}
-.rio-question-shell__body .rio-text-field+.rio-option-grid{margin-top:var(--rio-space-4)}
-.rio-question-shell__note{font:var(--rio-type-caption);color:var(--rio-text-2);margin-top:var(--rio-space-4)}
+.rio-question-shell__body .rio-option-grid.rio-consent{margin-top:var(--rio-space-5)}
+.rio-question-shell__note{font:var(--rio-type-caption);line-height:2;color:var(--rio-text-2);margin-top:calc(var(--rio-space-7) * 2)}
 .rio-question-shell__note a{color:var(--rio-link);text-decoration:underline}
 
 .rio-question-shell__title:has(.rio-question-shell__badge){text-wrap:balance}

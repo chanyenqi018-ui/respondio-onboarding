@@ -74,23 +74,24 @@ const TOTAL=9;
 const Q=[
  {key:'org',title:"What's your organization name?",helper:"We use it to name your workspace. You can change it later.",type:'text',required:true},
  {key:'website',title:"What's your company website?",helper:"Optional. Helps us tailor your workspace.",type:'website',optional:true},
- {key:'industry',title:"What's your industry?",helper:"So we can show examples and templates that match your business.",type:'search',
+ {key:'industry',title:"What's your industry?",helper:"So we can show examples and templates that match your business.",type:'search',required:true,
   options:['E-commerce & Retail','SaaS & Technology','Healthcare','Education','Financial Services','Travel & Hospitality','Real Estate','Agency / Consulting','Other']},
- {key:'size',title:"How many people work at your organization?",helper:"This helps us suggest the right team and inbox setup.",type:'single',cols:2,
+ {key:'size',title:"How many people work at your organization?",helper:"This helps us suggest the right team and inbox setup.",type:'single',required:true,cols:2,
   options:['1–10','11–50','51–250','251–500','501–1,000','More than 1,000']},
- {key:'customers',title:"Who are your main customers?",helper:"Consumers and businesses chat differently, so we adjust your starter workflows.",type:'single',
+ {key:'customers',title:"Who are your main customers?",helper:"Consumers and businesses chat differently, so we adjust your starter workflows.",type:'single',required:true,
   options:['Consumers (B2C)','Businesses (B2B)','Both B2C & B2B']},
- {key:'goals',title:"Why do you chat with customers?",helper:"Pick all that apply — we'll tailor your workspace shortcuts.",type:'multi',cols:2,
+ {key:'goals',title:"Why do you chat with customers?",helper:"Pick all that apply — we'll tailor your workspace shortcuts.",type:'multi',required:true,cols:2,
   options:['Assist with online checkout','Booking appointments','Sending quotations','Booking a free or trial class','Customer support','Receive payment','Sending bulk broadcasts','Others']},
- {key:'role',title:"What is your role at your organization?",helper:"So we can suggest the right permissions and next steps.",type:'single',cols:2,
+ {key:'role',title:"What is your role at your organization?",helper:"So we can suggest the right permissions and next steps.",type:'single',required:true,cols:2,
   options:['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor','Other']},
  {key:'phone',title:"What is your phone number?",helper:"Optional. You can add it later.",type:'phone',optional:true},
- {key:'source',title:"How did you hear about us?",helper:"Optional. It helps us understand what works, and it never blocks you.",type:'single',optional:true,cols:2,
+ {key:'source',title:"How did you hear about us?",helper:"It helps us understand how people find us.",type:'single',required:true,cols:2,
   options:['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague','Other']},
 ];
 const LABEL={org:'Organization',website:'Website',industry:'Industry',size:'Team size',customers:'Customers',goals:'Chat goals',role:'Role',phone:'Phone number',source:'Heard about us'};
 const COUNTRY_CODES=[['🇲🇾 +60','+60','Malaysia'],['🇸🇬 +65','+65','Singapore'],['🇺🇸 +1','+1','United States'],['🇬🇧 +44','+44','United Kingdom'],['🇮🇩 +62','+62','Indonesia'],['🇵🇭 +63','+63','Philippines']];
-const CONSENT='I agree that respond.io can use my answers to set up my workspace.';
+const CONSENT='I know why I was asked, and I agree respond.io can use my answers to improve my experience.';
+const SAFE='Your answers are safe. We only use them to improve your experience.';
 const blank=()=>({consent:false,org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:'',other:{industry:'',goals:'',role:'',source:''}});
 // "Other + free text": Other reveals a type-your-own field. Our addition, not in respond.io's current survey.
 const OTHER_LABEL={industry:'Other',goals:'Others',role:'Other',source:'Other'};
@@ -122,16 +123,14 @@ function render(){
   if(done)return renderDone();
   const q=Q[step-1], n=step;
   const eyebrow='Question '+n+' of '+TOTAL;
-  const ready=()=>hasAnswer(q)&&(q.key!=='org'||ans.consent); // screen 1 also needs the consent tick
+  const ready=()=>hasAnswer(q)&&(n!==TOTAL||ans.consent); // the last screen also needs the consent tick
   let body, canAdvance=ready();
 
   if(q.type==='text'){
     const tf=TextField({id:'org',label:'Organization name',placeholder:'e.g. Acme Support',value:ans.org,required:true,
       error:'Enter your organization name to continue.',autofocus:true,
       onInput:v=>{ans.org=v;setNext();},onEnter:()=>goNext()});
-    const tick=OptionTile({label:CONSENT,kind:'multi',wide:true,selected:ans.consent,
-      onSelect:()=>{ans.consent=!ans.consent;tick.setAttribute('aria-checked',String(ans.consent));setNext();}});
-    body=h('div',{},tf,OptionGroup({kind:'multi',ariaLabel:'Consent',children:[tick]})); window.__tf=tf;
+    body=tf; window.__tf=tf;
   } else if(q.type==='website'){
     const tf=TextField({id:'website',label:'Company website',placeholder:'https://example.com',value:ans.website,autofocus:true,
       onInput:v=>{ans.website=v;setNext();},onEnter:()=>goNext()});
@@ -170,8 +169,14 @@ function render(){
     const of=OTHER_LABEL[q.key]&&otherField(q.key);
     if(of)body=h('div',{},body,of);
   }
+  if(n===TOTAL){ // last screen: one tick to say you know why you were asked
+    const tick=OptionTile({label:CONSENT,kind:'multi',wide:true,selected:ans.consent,
+      onSelect:()=>{ans.consent=!ans.consent;tick.setAttribute('aria-checked',String(ans.consent));setNext();}});
+    const group=OptionGroup({kind:'multi',ariaLabel:'Consent',children:[tick]}); group.classList.add('rio-consent');
+    body=h('div',{},body,group);
+  }
   main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body,
-    note:q.key==='org'?h('span',null,'Read the ',h('a',{href:'https://respond.io/privacy-policy',target:'_blank',rel:'noopener'},'Privacy Policy'),' and ',h('a',{href:'https://respond.io/terms-of-service',target:'_blank',rel:'noopener'},'Terms of Service'),'.'):null}));
+    note:q.key==='phone'?null:h('span',null,'🔒 '+SAFE,n===TOTAL?[h('br'),'Read the ',h('a',{href:'https://respond.io/privacy-policy',target:'_blank',rel:'noopener'},'Privacy Policy'),' and ',h('a',{href:'https://respond.io/terms-of-service',target:'_blank',rel:'noopener'},'Terms of Service'),'.']:null)}));
   // Same step re-rendered (e.g. an option was clicked): don't replay the entry animation.
   if(step===lastAnimatedStep)main.querySelector('.rio-question-shell').style.animation='none'; else lastAnimatedStep=step;
   drawBar();
@@ -179,9 +184,9 @@ function render(){
   function drawBar(){
     const last=n===TOTAL;
     let right;
-    if(last) right=[{label:'Get started →',variant:'primary',onClick:finish}];
-    else if(q.required&&!canAdvance) right=[{label:'Next →',variant:'primary',disabled:true,onClick:goNext}];
-    else right=canAdvance?[{label:'Next →',variant:'primary',onClick:goNext}]:[{label:'Skip',variant:'secondary',onClick:goNext}];
+    const blocked=q.required&&!canAdvance;
+    if(last) right=[{label:'Get started →',variant:'primary',disabled:blocked,onClick:goNext}];
+    else right=[{label:'Next →',variant:'primary',disabled:blocked,onClick:goNext}];
     bar.replaceChildren(ActionBar({back:n>1?{label:'← Back',onClick:()=>{step--;render();}}:null,progress:{current:n,total:TOTAL},right}));
   }
   function setNext(){canAdvance=ready();drawBar();}
@@ -190,8 +195,8 @@ function render(){
 function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
 function goNext(){
   const q=Q[step-1];
-  if(q.required&&!hasAnswer(q)){window.__tf&&window.__tf.setError('Enter your organization name to continue.');window.__tf&&window.__tf.input.focus();return;}
-  if(q.key==='org'&&!ans.consent){toast('Tick the box to continue.');setTimeout(()=>focusTile(CONSENT),0);return;} // later, so the same Enter press cannot tick it
+  if(q.required&&!hasAnswer(q)){if(q.key!=='org'){toast('Choose an answer to continue.');return;} window.__tf&&window.__tf.setError('Enter your organization name to continue.');window.__tf&&window.__tf.input.focus();return;}
+  if(step===TOTAL&&!ans.consent){toast('Tick the box to continue.');setTimeout(()=>focusTile(CONSENT),0);return;}
   if(step<TOTAL){step++;filter='';render();} else finish();
 }
 function finish(){done=true;doneAuto=true;donePaused=false;render();}

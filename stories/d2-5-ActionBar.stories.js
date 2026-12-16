@@ -16,13 +16,13 @@ export const Step1Empty = {
   parameters: { docs: { source: { code: code('<button type="button" class="btn btn-ghost hidden">← Back</button>', '<div class="progress">…Step 1 of 3…</div>', '<button type="button" class="btn btn-primary" disabled>Next →</button>') } } },
 };
 export const Step2 = {
-  name: 'Step 2 (Skip + Next)',
+  name: 'Step 2 (Back + Next)',
   render: () => light(live(actionbar({ step: 2 })), { bar: true }),
-  parameters: { docs: { source: { code: code(back, '<div class="progress">…Step 2 of 3…</div>', '<button type="button" class="btn-link">Skip</button>\n    <button type="button" class="btn btn-primary">Next →</button>') } } },
+  parameters: { docs: { source: { code: code(back, '<div class="progress">…Step 2 of 3…</div>', '<button type="button" class="btn btn-primary">Next →</button>') } } },
 };
 export const Hover = {
-  render: () => state(light(live(actionbar({ step: 2 })), { bar: true }), '.btn, .btn-link', 'is-hover'),
-  parameters: { docs: { source: { code: '.btn-primary:hover {\n  background: var(--blue-hover);\n}\n.btn-ghost:hover {\n  background: #F4F6F9;\n}\n.btn-link:hover {\n  text-decoration: underline;\n}' } } },
+  render: () => state(light(live(actionbar({ step: 2 })), { bar: true }), '.btn', 'is-hover'),
+  parameters: { docs: { source: { code: '.btn-primary:hover {\n  background: var(--blue-hover);\n}\n.btn-ghost:hover {\n  background: #F4F6F9;\n}' } } },
 };
 export const Step3 = {
   name: 'Step 3 (Get started)',

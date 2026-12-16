@@ -29,7 +29,7 @@ export const Hover = {
   parameters: { docs: { source: { code: '.rio-btn--primary:hover {\n  background: var(--rio-primary-hover);\n}\n.rio-btn--ghost:hover {\n  background: var(--rio-fill-08);\n}' } } },
 };
 export const Skip = {
-  name: 'Skip (optional and empty)',
+  name: 'Skip (optional action)',
   render: () => bar({ back: { label: '← Back', onClick: flash }, progress: { current: 2, total: 9 }, right: [{ label: 'Skip', variant: 'secondary', onClick: flash }] }),
   parameters: { docs: { source: { code: code(back, '<button class="rio-btn rio-btn--secondary">Skip</button>') } } },
 };

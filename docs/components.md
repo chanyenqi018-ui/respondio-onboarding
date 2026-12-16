@@ -34,7 +34,7 @@ For the theme and language controls, add `data-design="1"` to `<body>`, link `co
 2. Never hard-code a value. Use the `--rio-*` tokens.
 3. One question per screen, centred in QuestionShell.
 4. Say why you ask, in one line of helper text.
-5. Anything optional can be skipped. Show the "Optional" badge.
+5. Optional questions never block Next. Show the "Optional" badge.
 6. The bottom bar is always ActionBar: Back on the left, StepProgress in the middle, the main action on the right. On a single screen with no flow, leave StepProgress out.
 7. Keep copy honest. No invented numbers or promises.
 8. Keyboard works: wrap tiles in OptionGroup, and keep a label on every field.
@@ -81,7 +81,7 @@ One choice in a list. Single choice (radio) or multiple (checkbox).
 - For more than about 12 options, put a search TextField above, like the industry step.
 - States: default, hover, focus, selected, disabled.
 - Don't use it for actions or navigation (use ActionBar buttons) or for free text.
-- Consent tick: use one `multi`, `wide` tile (screen 1 of the Immersive design). Keep Next disabled until it is ticked.
+- Consent tick: use one `multi`, `wide` tile (last screen of the Immersive design). Keep Next disabled until it is ticked.
 
 ```js
 OptionGroup({ kind: 'single', cols: 2, ariaLabel: 'Team size', children:
@@ -107,7 +107,7 @@ TextField({ id: 'website', label: 'Company website', placeholder: 'https://examp
 The bottom bar of every flow screen: Back, progress, main action.
 
 - Props: `back` (`{label, onClick}` or null on step 1), `progress` (StepProgress props or null), `right` (up to 2 buttons: `{label, variant, disabled, loading, onClick}`).
-- The right button reads **Next →** with an answer, **Skip** when an optional question is empty, and **Get started →** on the last step.
+- The right button reads **Next →**, and **Get started →** on the last step. It stays disabled until a required question has an answer and, on the last step, until the consent tick.
 - For an optional action (for example connecting a channel), show **Skip**, and add the action button once a choice is made.
 - For a result or confirmation state, reuse QuestionShell with a title and helper.
 - States of its buttons: default, hover, focus, disabled, loading.
@@ -125,6 +125,6 @@ bar.replaceChildren(ActionBar({
 
 - [ ] Only these 5 components, plus `layout.css`.
 - [ ] No `<style>` block, no new class, no raw colour or px values.
-- [ ] Every optional question can be skipped.
+- [ ] Every optional question lets you continue with no answer.
 - [ ] Keyboard works (Tab, arrows, Space/Enter).
 - [ ] Works at 390px and 1440px wide.

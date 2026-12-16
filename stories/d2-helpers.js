@@ -41,7 +41,7 @@ export const progress = (step, done = false) => {
 export const actionbar = ({ step = 1, done = false, nextDisabled = false }) => {
   if (done) return html('<footer class="actionbar"><div class="ab-left"><button type="button" class="btn btn-ghost">← Back</button></div>' + progress(3, true) + '<div class="ab-right"></div></footer>');
   const right = step === 2
-    ? '<button type="button" class="btn-link">Skip</button><button type="button" class="btn btn-primary">Next →</button>'
+    ? '<button type="button" class="btn btn-primary">Next →</button>'
     : step === 3
     ? '<button type="button" class="btn btn-primary">Get started →</button>'
     : '<button type="button" class="btn btn-primary"' + (nextDisabled ? ' disabled' : '') + '>Next →</button>';
