@@ -1,0 +1,15 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './f4-Motion.stories.js';
+
+<Meta of={S} name="Docs" tags={["dev"]} />
+
+<span className="doc-design">Foundations</span>
+
+# Motion
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+### Easing and duration
+
+<Canvas of={S.EasingAndDuration} sourceState="hidden" />
+

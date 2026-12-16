@@ -64,3 +64,51 @@
 .sb-panel .right{width:100%;min-height:680px;border-radius:8px;box-sizing:border-box}
 .sb-panel .mk-replay{margin-top:18px;height:32px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:500 13px/1 Inter,sans-serif;cursor:pointer}
 .sb-panel .mk-replay:hover{background:rgba(255,255,255,.14)}
+/* Missing panel rules (card positions, icons, caption, dots), copied from the prototype */
+@keyframes mkIn{from{opacity:0}to{opacity:1}}
+@keyframes mkFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+
+/* Step 1 cards */
+.sb-panel .c-wa{left:6px;top:150px;width:214px;transform:translateZ(90px) rotateY(14deg) rotateZ(-2deg)}
+.sb-panel .c-ig{right:0;top:62px;width:206px;transform:translateZ(70px) rotateY(-14deg) rotateZ(2deg)}
+.sb-panel .c-ch{left:50%;bottom:22px;margin-left:-128px;width:256px;align-items:center;transform:translateZ(120px) rotateX(8deg)}
+.sb-panel .ch-icons{display:flex;gap:7px}
+.sb-panel .ch-icons span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.sb-panel .ch-icons svg{width:16px;height:16px;display:block}
+
+/* Step 2 cards */
+.sb-panel .c-as{left:0;top:96px;width:206px;align-items:center;transform:translateZ(90px) rotateY(14deg) rotateZ(-2deg)}
+.sb-panel .c-note{right:0;top:214px;width:214px;transform:translateZ(100px) rotateY(-14deg) rotateZ(2deg)}
+.sb-panel .c-team{left:50%;bottom:22px;margin-left:-118px;width:236px;align-items:center;transform:translateZ(120px) rotateX(8deg)}
+.sb-panel .avs{display:flex}
+.sb-panel .avs i{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;display:flex;align-items:center;justify-content:center;
+  font-style:normal;font-size:11px;font-weight:600;color:#fff}
+.sb-panel .avs i:first-child{margin-left:0}
+.sb-panel .av-one{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;background:#1B70FF}
+
+/* Step 3 cards */
+.sb-panel .c-ai{left:0;top:120px;width:220px;transform:translateZ(100px) rotateY(14deg) rotateZ(-2deg)}
+.sb-panel .c-wf{right:0;top:70px;width:206px;transform:translateZ(80px) rotateY(-14deg) rotateZ(2deg)}
+.sb-panel .c-flow{left:50%;bottom:22px;margin-left:-132px;width:264px;align-items:center;transform:translateZ(120px) rotateX(8deg)}
+.sb-panel .flow{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#3B4250}
+.sb-panel .flow span{padding:4px 8px;border-radius:99px;background:#EEF3FF;color:#0F4FC4;white-space:nowrap}
+.sb-panel .flow b{color:#9AA3B2;font-weight:500}
+.sb-panel .ai-tag{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#1B70FF;background:#EAF1FF;border-radius:99px;padding:2px 7px;margin-top:6px}
+
+.sb-panel .mk-copy{margin-top:6px;text-align:center;min-height:92px;position:relative;width:100%}
+.sb-panel .mk-text{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .5s var(--ease)}
+.sb-panel .mk-text.is-active{opacity:1}
+.sb-panel .mk-text h2{margin:0 0 8px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:#fff}
+.sb-panel .mk-text p{margin:0 auto;max-width:380px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.70)}
+.sb-panel .mk-dots{display:flex;gap:7px;margin-top:18px}
+.sb-panel .mk-dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:width .25s var(--ease),background .25s var(--ease)}
+.sb-panel .mk-dots i.on{width:22px;background:#1B70FF}
+.sb-panel .btn{transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease),scale .12s var(--ease)}
+.sb-panel .btn:active:not(:disabled){scale:.97}
+.sb-panel .dot{transition:width .3s var(--ease),background .3s var(--ease)}
+.sb-panel .mk-dots i{transition:width .3s var(--ease),background .3s var(--ease)}
+
+/* Undo Storybook docs heading styles inside the panel */
+.sbdocs .sb-panel .mk-text h2{font-family:Inter,sans-serif!important;font-size:24px!important;line-height:1.25!important;font-weight:600!important;color:#fff!important;border:0!important;padding:0!important;margin:0 0 8px!important;letter-spacing:-.015em}
+.sbdocs .sb-panel .mk-text p{margin:0 auto!important;color:rgba(255,255,255,.70)!important}
+.sb-panel .mk{position:relative;z-index:1;width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center}

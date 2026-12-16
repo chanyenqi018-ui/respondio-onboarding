@@ -1,0 +1,19 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './f3-SpacingAndRadius.stories.js';
+
+<Meta of={S} name="Docs" tags={["dev"]} />
+
+<span className="doc-design">Foundations</span>
+
+# Spacing & radius
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+### Spacing
+
+<Canvas of={S.Spacing} sourceState="hidden" />
+
+### Radius
+
+<Canvas of={S.Radius} sourceState="hidden" />
+

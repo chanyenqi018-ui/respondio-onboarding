@@ -1,0 +1,6 @@
+import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{n,r}from"./foundations-BFcIOyWE.js";var i=t({EasingAndDuration:()=>o,__namedExportsOrder:()=>s,default:()=>a}),a,o,s;function c(){return(c=e((()=>{n(),a={tags:[`!dev`],title:`Foundations/Motion`,parameters:{docs:{description:{component:`Easing and durations.`}}}},o={name:`Easing and duration`,render:()=>r([{name:`Easing · both designs`,token:`--rio-ease`,value:`cubic-bezier(.4,0,.2,1)`},{name:`Easing · Storytelling`,token:`--d2-ease`,value:`cubic-bezier(.4, 0, .2, 1)`},{name:`Fast`,token:`--rio-fast`,value:`.15s`},{name:`Medium`,token:`--rio-medium`,value:`.25s`}])},s=[`EasingAndDuration`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{ name: 'Easing and duration', render: () => tokenTable([
+  { name: 'Easing · both designs', token: '--rio-ease', value: 'cubic-bezier(.4,0,.2,1)' },
+  { name: 'Easing · Storytelling', token: '--d2-ease', value: 'cubic-bezier(.4, 0, .2, 1)' },
+  { name: 'Fast', token: '--rio-fast', value: '.15s' },
+  { name: 'Medium', token: '--rio-medium', value: '.25s' },
+]) }`,...o.parameters?.docs?.source}}}})))()}export{c as i,a as n,i as r,o as t};

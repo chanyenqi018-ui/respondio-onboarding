@@ -50,3 +50,20 @@ body{background:#fff;color:var(--doc-ink);font-family:Inter,-apple-system,BlinkM
 .sbdocs table.doc-props td:first-child{width:180px;white-space:nowrap}
 .sbdocs .sbdocs-preview-actions{margin-top:0!important;padding:4px 8px;border:1px solid var(--doc-line);border-top:0;border-radius:0 0 8px 8px;background:#fff}
 .sbdocs .sbdocs-preview{border-radius:8px 8px 0 0!important}
+
+/* Foundations pages */
+.fnd{font-family:Inter,sans-serif;color:var(--doc-ink)}
+.fnd-h{margin:24px 0 10px!important;font-size:15px!important}
+.fnd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fnd-swatch{display:flex;align-items:center;gap:12px;border:1px solid var(--doc-line);border-radius:8px;padding:10px 12px;background:#fff}
+.fnd-chip{width:40px;height:40px;flex:none;border-radius:8px;border:1px solid var(--doc-line)}
+.fnd-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.fnd-name{font-size:13px;font-weight:600}
+.fnd-token{font-size:11px;color:var(--doc-muted);background:none!important;padding:0!important}
+.fnd-value{font-size:12px;background:none!important;padding:0!important}
+.fnd-copy{flex:none;height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--doc-line);background:#fff;color:var(--doc-blue);font:500 12px Inter,sans-serif;cursor:pointer}
+.fnd-copy:hover{background:#F6F8FB}
+.sbdocs table.fnd-table{width:100%}
+.sbdocs table.fnd-table td code{background:none;padding:0;color:var(--doc-ink)}
+html[data-theme="dark"] .fnd-swatch,html[data-theme="dark"] .fnd-copy{background:#06010E}
+html[data-theme="dark"] .fnd-copy:hover{background:#14101c}

@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,M as n,N as r,n as i,o as a,s as o}from"./blocks-wgVPVgBj.js";import{a as s,c,i as l,l as u,n as d,o as f,r as p,s as m,t as h,u as g}from"./d1-3-OptionTile.stories-DlMmgtTU.js";function _(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...r(),...e.components};return(0,y.jsxs)(y.Fragment,{children:[(0,y.jsx)(a,{of:u,name:`Docs`,tags:[`dev`]}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,M as n,N as r,n as i,o as a,s as o}from"./blocks-BnzqLqTi.js";import{a as s,c,i as l,l as u,n as d,o as f,r as p,s as m,t as h,u as g}from"./d1-3-OptionTile.stories-DlMmgtTU.js";function _(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...r(),...e.components};return(0,y.jsxs)(y.Fragment,{children:[(0,y.jsx)(a,{of:u,name:`Docs`,tags:[`dev`]}),`
 `,(0,y.jsx)(`span`,{className:`doc-design`,children:`Immersive design`}),`
 `,(0,y.jsx)(t.h1,{id:`optiontile`,children:`OptionTile`}),`
 `,(0,y.jsx)(`div`,{className:`doc-lead`,children:c.parameters.docs.description.component}),`

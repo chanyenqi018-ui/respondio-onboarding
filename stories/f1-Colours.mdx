@@ -1,0 +1,19 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as S from './f1-Colours.stories.js';
+
+<Meta of={S} name="Docs" tags={["dev"]} />
+
+<span className="doc-design">Foundations</span>
+
+# Colours
+
+<div className="doc-lead">{S.default.parameters.docs.description.component}</div>
+
+### Immersive design
+
+<Canvas of={S.Immersive} sourceState="hidden" />
+
+### Storytelling design
+
+<Canvas of={S.Storytelling} sourceState="hidden" />
+
