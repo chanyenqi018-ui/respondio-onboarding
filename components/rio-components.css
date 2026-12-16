@@ -11,7 +11,7 @@
 .rio-question-shell__badge{display:inline-block;margin-left:var(--rio-space-2);padding:2px var(--rio-space-2);white-space:nowrap;border-radius:var(--rio-pill);background:rgba(255,255,255,.1);color:var(--rio-text-2);font:var(--rio-type-badge);letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
 .rio-question-shell__body{text-align:left}
 
-.rio-question-shell__title:has(.rio-question-shell__badge){white-space:nowrap}
+.rio-question-shell__title:has(.rio-question-shell__badge){text-wrap:balance}
 
 /* ===== 2. StepProgress ===== */
 .rio-step-progress{display:flex;flex-direction:column;align-items:center;gap:var(--rio-space-2)}

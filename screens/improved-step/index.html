@@ -192,6 +192,7 @@ function finish(){done=true;doneAuto=true;donePaused=false;render();}
 
 function renderDone(){
   const name=ans.org.trim()||'Your workspace';
+  sessionStorage.setItem('rio-org',ans.org.trim()); // the workspace screen still knows the name after a reload
   const NS='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 52 52'); svg.setAttribute('aria-hidden','true');
   const ring=document.createElementNS(NS,'circle'); ring.setAttribute('cx','26'); ring.setAttribute('cy','26'); ring.setAttribute('r','24');
@@ -233,7 +234,7 @@ function replay(){clearDoneTimer();ans=blank();filter='';step=1;done=false;doneA
 
 /* deep links: #task2-step1 … #task2-step9, #task2-done, #workspace */
 (function init(){const m=location.hash.match(/task2-step(\d+)/);
-  if(location.hash==='#workspace'){view='ws';} else if(location.hash==='#task2-done'){done=true;doneAuto=false;} else if(m)step=Math.min(TOTAL,Math.max(1,+m[1]));
+  if(location.hash==='#workspace'){view='ws';ans.org=sessionStorage.getItem('rio-org')||'';} else if(location.hash==='#task2-done'){done=true;doneAuto=false;} else if(m)step=Math.min(TOTAL,Math.max(1,+m[1]));
   render();})();
 
 </script>

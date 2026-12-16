@@ -1,44 +1,51 @@
 # Task 3 · the prompt for the second screen
 
-**Tool:** [ASK CHRIS: tool and model]
-**Date:** [ASK CHRIS]
+**Tool:** Claude Code (Claude Sonnet 5.5), a fresh agent with no earlier knowledge of the project.
+**Date:** 16 December 2026
+**What it could see:** only `tokens/`, `components/`, `docs/components.md` and the first flow in `screens/improved-step/`.
 
-## Prompt
+## The exact prompt
 
-> [ASK CHRIS] Paste the exact prompt you gave the AI tool. The text below is a draft, not the real prompt.
+The first line named its working folder; I removed the local path here.
 
 ```text
-Read docs/components.md first. Then read tokens/tokens.css, components/rio-components.css,
-components/rio-components.js and components/layout.css.
+Work only inside [the project folder] and do not read anything outside it.
 
-Build a new onboarding screen at screens/second-screen/index.html.
-It comes right after the workspace is created.
+Read docs/components.md first and follow every rule in it. The tokens are in tokens/, the components are in components/, and screens/improved-step/ is the existing onboarding flow.
+
+Build a second onboarding screen at screens/second-screen/index.html. It comes right after the workspace is created.
+
 Question: "Which channel do you want to connect first?"
-Helper: "Pick one to start. Setup times are honest estimates. You can add more channels later."
-Eyebrow: "First channel · Optional"
+Options (pick one): Website Live Chat, Telegram, WhatsApp Business. Under each, one short line on what the user needs before starting. Do not invent setup times or any other numbers.
+The step is optional: the user can go back (to ../improved-step/index.html#workspace), skip it, or connect the chosen channel. This is a prototype, so connecting is not real: say so honestly.
 
-Options (single choice, wide tiles with a meta line):
-- Website Live Chat — "~2 min · Paste 1 script"
-- Telegram — "~5 min · Needs BotFather token"
-- WhatsApp Business — "Connect ~5 min · Free Meta test number available · Meta verification: 10 min–14 working days, optional to start"
+Use only the existing components and tokens. No new styles.
 
-Bottom bar: Back (goes to ../improved-step/index.html#workspace), progress "Step 1 of 1 · First channel",
-and on the right "Skip for now" (secondary) and "Connect <channel> →" (primary, disabled until a channel is picked).
-
-Rules:
-- Use only the components in window.RIO and the page frame in components/layout.css.
-- Do not add a <style> block, new CSS classes, or any hard-coded colour or px value.
-- Follow every rule in docs/components.md.
-- Link the CSS and JS with relative paths so it works on GitHub Pages and from a local file.
+When you are done, reply with: what you built, and anything in the docs that was unclear, missing or wrong. Keep the reply short.
 ```
 
 ## What the tool got right
-[ASK CHRIS]
+
+- Built the screen from QuestionShell, OptionTile, OptionGroup and ActionBar, with no new styles or classes.
+- Marked the step optional, kept Back and Skip, and added Connect only after a choice.
+- Added no numbers, and said plainly that nothing gets connected.
+- Reported where the docs contradicted themselves or said nothing.
 
 ## What I had to correct afterwards
-[ASK CHRIS]
+
+1. **Long titles:** it forced a line break because a title with the Optional badge could not wrap. I fixed the component CSS and removed the break.
+2. **Copy:** the result title "Telegram is not connected" read like an error. It is now "Telegram setup opens here", with the prototype note under it.
+3. **Eyebrow:** "Prototype: connecting is not real" greeted the user with a warning. It is now "First channel"; the note stays on the result screen.
+4. **Logo path:** `prefs.css` pointed outside `components/` for the light-theme logo, so it broke when only the listed folders were copied. Fixed.
+5. **Lost name:** going back to the workspace screen dropped the organization name. The first flow now remembers it.
+
+The three "what you need" lines come from the tool's general knowledge, not from project files. I would check them against respond.io's setup screens before shipping.
 
 ## What I changed in docs/components.md because of it
-[ASK CHRIS]
 
-The result is [`screens/second-screen/`](../screens/second-screen/index.html). It uses only the components and has no `<style>` block.
+- Leave StepProgress out on a single screen (two rules disagreed).
+- How to label an optional action, and how to show a result state.
+- The page frame, and how to add the theme and language controls.
+- Copy the second screen as the starting point, not the first flow.
+
+The result is [`screens/second-screen/`](../screens/second-screen/index.html). It has no `<style>` block.

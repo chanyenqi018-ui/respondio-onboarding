@@ -11,7 +11,6 @@
 <link rel="stylesheet" href="../../tokens/tokens.css">
 <link rel="stylesheet" href="../../components/layout.css">
 <link rel="stylesheet" href="../../components/rio-components.css">
-
 <link rel="stylesheet" href="../../components/prefs.css">
 </head>
 <body data-design="1">
@@ -25,43 +24,47 @@
     <div id="bar"></div>
   </div>
 </div>
-<div class="toast" id="toast" role="status"></div>
 <script src="../../components/rio-components.js"></script>
 <script>
-/* Task 3 second screen: built only from the 5 components + tokens. No <style> on this page. */
-const {h,QuestionShell,StepProgress,OptionTile,OptionGroup,TextField,ActionBar}=window.RIO;
-const main=document.getElementById('main'), bar=document.getElementById('bar'), toastEl=document.getElementById('toast');
-function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),2400);}
-function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
-let channel='';
-let entered=false; // entry animation plays once, not on every option click
-function render(){renderTask3();}
-/* =====================================================================
-   Task 3: "Connect your first channel". Same components, no new CSS.
-   ===================================================================== */
+const {QuestionShell,OptionTile,OptionGroup,ActionBar}=window.RIO;
+const WORKSPACE='../improved-step/index.html#workspace';
 const CHANNELS=[
- {label:'Website Live Chat',meta:'~2 min · Paste 1 script'},
- {label:'Telegram',meta:'~5 min · Needs BotFather token'},
- {label:'WhatsApp Business',meta:'Connect ~5 min · Free Meta test number available · Meta verification: 10 min–14 working days, optional to start'},
+  {label:'Website Live Chat',meta:'You need access to your website to add the chat widget.'},
+  {label:'Telegram',meta:'You need a Telegram bot and its token from @BotFather.'},
+  {label:'WhatsApp Business',meta:'You need a business phone number and a Meta business account.'}
 ];
-function renderTask3(){
-  const g=OptionGroup({kind:'single',ariaLabel:'Channel',children:CHANNELS.map(c=>OptionTile({label:c.label,meta:c.meta,kind:'single',wide:true,selected:channel===c.label,
-    onSelect:v=>{channel=v;renderTask3Keep(v);}}))});
-  main.replaceChildren(QuestionShell({eyebrow:'First channel · Optional',title:'Which channel do you want to connect first?',
-    helper:'Pick one to start. Setup times are honest estimates. You can add more channels later.',children:g}));
-  if(entered)main.querySelector('.rio-question-shell').style.animation='none'; entered=true;
-  drawT3Bar();
-}
-function renderTask3Keep(v){render();focusTile(v);}
-function drawT3Bar(){
-  bar.replaceChildren(ActionBar({back:{label:'← Back',onClick:()=>{location.href='../improved-step/index.html#workspace';}},
-    progress:{current:1,total:1,label:'Step 1 of 1 · First channel'},
-    right:[{label:'Skip for now',variant:'secondary',onClick:()=>toast('Skipped. Nothing is blocked. You land in the workspace.')},
-           {label:channel?'Connect '+channel+' →':'Connect →',variant:'primary',disabled:!channel,onClick:()=>{if(channel)toast('Prototype: would start '+channel+' setup.')}}]}));
+let channel='', tried=false;
+const main=document.getElementById('main'), bar=document.getElementById('bar');
+const goWorkspace=()=>{location.href=WORKSPACE;};
+
+function render(){
+  if(tried)return renderResult();
+  const group=OptionGroup({kind:'single',ariaLabel:'Channel to connect first',children:CHANNELS.map(c=>OptionTile({
+    label:c.label,meta:c.meta,wide:true,selected:channel===c.label,
+    onSelect:v=>{channel=channel===v?'':v;render();focusTile(v);}}))});
+  main.replaceChildren(QuestionShell({
+    eyebrow:'First channel',
+    title:'Which channel do you want to connect first?',
+    helper:'We ask so we can open the right channel setup.',
+    optional:true,
+    children:group}));
+  const right=[{label:'Skip',variant:'secondary',onClick:goWorkspace}];
+  if(channel)right.push({label:'Connect →',variant:'primary',onClick:()=>{tried=true;render();}});
+  bar.replaceChildren(ActionBar({back:{label:'← Back',onClick:goWorkspace},right}));
 }
 
+function renderResult(){
+  main.replaceChildren(QuestionShell({
+    eyebrow:'Prototype',
+    title:channel+' setup opens here',
+    helper:'This is a prototype, so nothing was set up or sent.'}));
+  bar.replaceChildren(ActionBar({
+    back:{label:'← Back',onClick:()=>{tried=false;render();focusTile(channel);}},
+    right:[{label:'Go to workspace →',variant:'primary',onClick:goWorkspace}]}));
+}
+
+function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
 render();
-
 </script>
 <script src="../../components/prefs.js"></script>
 </body>

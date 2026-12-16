@@ -36,7 +36,7 @@ html[data-theme="light"] body[data-design="1"] .rio-action-bar{background:rgba(2
 html[data-theme="light"] body[data-design="1"] .rio-btn--primary{color:#fff}
 html[data-theme="light"] body[data-design="1"] .rio-option-tile[aria-checked="true"] .rio-option-tile__mark::after,
 html[data-theme="light"] body[data-design="1"] .rio-option-tile .rio-option-tile__mark svg{color:#fff}
-html[data-theme="light"] body[data-design="1"] .logo img{content:url("../brand-system/assets/respond-io-logo-dark.svg")}
+html[data-theme="light"] body[data-design="1"] .logo img{content:url("assets/respond-io-logo-dark.svg")}
 html[data-theme="light"] body[data-design="1"] .rio-step-progress__dot{background:rgba(28,29,33,.18)}
 html[data-theme="light"] body[data-design="1"] .rio-select option{background:#fff}
 html[data-theme="light"] body[data-design="1"] .rio-text-field.is-filled .rio-text-field__input{border-color:#B7C2D0}

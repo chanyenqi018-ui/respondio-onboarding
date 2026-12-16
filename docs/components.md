@@ -22,6 +22,12 @@ const {QuestionShell, StepProgress, OptionTile, OptionGroup, TextField, ActionBa
 
 Each component is a function. It takes one options object and returns a DOM node.
 
+## Page frame
+
+Copy [screens/second-screen/index.html](../screens/second-screen/index.html): a top bar with the logo, `<main class="stage-main" id="main">` for QuestionShell, and `<div id="bar">` for ActionBar. Copy the second screen, not the first flow, which has extra page styles of its own.
+
+For the theme and language controls, add `data-design="1"` to `<body>`, link `components/prefs.css`, and load `components/prefs.js` at the end of the page. They are page controls, not components.
+
 ## Rules for a new screen
 
 1. Use only these components and tokens. No `<style>` block, no new CSS class.
@@ -29,7 +35,7 @@ Each component is a function. It takes one options object and returns a DOM node
 3. One question per screen, centred in QuestionShell.
 4. Say why you ask, in one line of helper text.
 5. Anything optional can be skipped. Show the "Optional" badge.
-6. The bottom bar is always ActionBar: Back on the left, StepProgress in the middle, the main action on the right.
+6. The bottom bar is always ActionBar: Back on the left, StepProgress in the middle, the main action on the right. On a single screen with no flow, leave StepProgress out.
 7. Keep copy honest. No invented numbers or promises.
 8. Keyboard works: wrap tiles in OptionGroup, and keep a label on every field.
 9. Tokens: space with `--rio-space-1` to `--rio-space-8`. Text is `--rio-text`, helper text `--rio-text-2`, the main action and selected state `--rio-primary`, success `--rio-success` (finished states only), errors `--rio-danger`. Corners are `--rio-radius`.
@@ -100,6 +106,8 @@ The bottom bar of every flow screen: Back, progress, main action.
 
 - Props: `back` (`{label, onClick}` or null on step 1), `progress` (StepProgress props or null), `right` (up to 2 buttons: `{label, variant, disabled, loading, onClick}`).
 - The right button reads **Next →** with an answer, **Skip** when an optional question is empty, and **Get started →** on the last step.
+- For an optional action (for example connecting a channel), show **Skip**, and add the action button once a choice is made.
+- For a result or confirmation state, reuse QuestionShell with a title and helper.
 - States of its buttons: default, hover, focus, disabled, loading.
 - Don't use it inside a card or as navigation between product areas. It holds at most 2 buttons on the right.
 
