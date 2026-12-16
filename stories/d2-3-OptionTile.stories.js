@@ -1,4 +1,5 @@
 import { light, chipGroup, bindChips, chip } from './d2-helpers.js';
+import { state } from './demo.js';
 
 export default {
   tags: ['!dev'],
@@ -12,8 +13,12 @@ export const Default = {
   parameters: { docs: { source: { code: chip('1–10') } } },
 };
 export const Hover = {
-  render: () => light(bindChips(chipGroup(SIZES)), { width: 'md' }),
+  render: () => state(light(bindChips(chipGroup(SIZES)), { width: 'md' }), '.chip:nth-child(2)', 'is-hover'),
   parameters: { docs: { source: { code: '.chip:hover {\n  border-color: #9FABB9;\n  background: #F1F4F8;\n}' } } },
+};
+export const Focus = {
+  render: () => state(light(bindChips(chipGroup(SIZES)), { width: 'md' }), '.chip:nth-child(2)', 'is-focus'),
+  parameters: { docs: { source: { code: '.d2 :focus-visible {\n  outline: 2px solid var(--blue);\n  outline-offset: 2px;\n}' } } },
 };
 export const Selected = {
   render: () => light(bindChips(chipGroup(SIZES, { selected: ['11–50'] })), { width: 'md' }),

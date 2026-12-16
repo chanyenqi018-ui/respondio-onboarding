@@ -228,3 +228,12 @@ html[data-theme="dark"] body[data-design="1"] .rio-text-field__input::placeholde
   body[data-design="2"] .actionbar{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #E3E8EF;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   html[data-theme="dark"] body[data-design="2"] .actionbar{background:#0B0812;border-top-color:#2A2D36}
 }
+
+/* Text field hover in every theme: the theme rules above would otherwise hide it */
+html body[data-design="1"] .rio-text-field:not(.is-error) .rio-text-field__input:hover:not(:focus):not(:disabled),
+html[data-theme] body[data-design="1"] .rio-text-field:not(.is-error) .rio-text-field__input:hover:not(:focus):not(:disabled),
+html[data-theme] .sb-demo--dark .rio-text-field:not(.is-error) .rio-text-field__input:hover:not(:focus):not(:disabled){border-color:var(--rio-border-hover)}
+html[data-theme="light"] body[data-design="2"] .field:not(.is-error) input:hover:not(:focus),
+html[data-theme="light"] .sb-demo--light .d2 .field:not(.is-error) input:hover:not(:focus){border-color:#3F4C5C}
+html[data-theme="dark"] body[data-design="2"] .field:not(.is-error) input:hover:not(:focus),
+html[data-theme="dark"] .sb-demo--light .d2 .field:not(.is-error) input:hover:not(:focus){border-color:#6B7386}

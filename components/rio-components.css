@@ -90,6 +90,7 @@
 .rio-btn--secondary:hover{background:var(--rio-fill-08)}
 .rio-btn--ghost{background:transparent;color:var(--rio-text-2)}
 .rio-btn--ghost:hover{background:var(--rio-fill-08);color:var(--rio-text)}
+.rio-btn--secondary[aria-disabled="true"],.rio-btn--ghost[aria-disabled="true"]{opacity:.45;cursor:not-allowed;background:transparent}
 .rio-btn--large{height:44px;padding:0 22px;font-size:15px}
 
 

@@ -23,3 +23,25 @@ export const html = (markup) => { const d = el('div'); d.innerHTML = markup.trim
 /* Short props table (markdown), added under the component description. */
 const TICK = String.fromCharCode(96);
 export const propsTable = (rows) => ['', '| Prop | What it does |', '|---|---|', ...rows.map(([p, d]) => '| ' + TICK + p + TICK + ' | ' + d + ' |')].join('\n');
+
+/* Shows hover or focus without a mouse: copies the real :hover / :focus CSS rules into .is-hover / .is-focus. */
+function copyStateRules() {
+  if (document.getElementById('sb-states')) return;
+  const out = [];
+  [...document.styleSheets].forEach((sheet) => {
+    let rules = [];
+    try { rules = [...sheet.cssRules]; } catch (e) { return; /* cross-origin font sheet */ }
+    rules.forEach((r) => {
+      const sel = r.selectorText || '';
+      if (/rio-|\.d2/.test(sel) && /:(hover|focus)/.test(sel)) out.push(sel.replace(/:(hover|focus)(-visible)?(?![-\w])/g, '.is-$1') + '{' + r.style.cssText + '}');
+    });
+  });
+  const style = el('style', { id: 'sb-states' });
+  style.textContent = out.join('\n');
+  document.head.append(style);
+}
+export const state = (node, selector, cls) => {
+  copyStateRules();
+  [node, ...node.querySelectorAll('*')].filter((n) => n.matches(selector)).forEach((n) => n.classList.add(cls));
+  return node;
+};

@@ -1,4 +1,5 @@
 import { light, field, search, html } from './d2-helpers.js';
+import { state } from './demo.js';
 
 export default {
   tags: ['!dev'],
@@ -9,7 +10,8 @@ const f = (o) => light(html(field(o)), { width: 'sm' });
 
 export const Default = { render: () => f({ id: 'd2-tf-1', label: 'Organization name', placeholder: 'e.g. Acme Support' }), parameters: { docs: { source: { code: field({ id: 'org', label: 'Organization name', placeholder: 'e.g. Acme Support' }) } } } };
 export const Filled = { render: () => f({ id: 'd2-tf-2', label: 'Organization name', value: 'Kopi Kita Cafe' }), parameters: { docs: { source: { code: field({ id: 'org', label: 'Organization name', value: 'Kopi Kita Cafe' }) } } } };
-export const Focus = { render: () => f({ id: 'd2-tf-3', label: 'Organization name', placeholder: 'e.g. Acme Support' }), play: async ({ canvasElement }) => canvasElement.querySelector('input').focus({ preventScroll: true }), parameters: { docs: { source: { code: '.field input:focus {\n  border-color: var(--blue);\n  box-shadow: 0 0 0 3px rgba(26, 110, 255, .16);\n}' } } } };
+export const Hover = { render: () => state(f({ id: 'd2-tf-7', label: 'Organization name', placeholder: 'e.g. Acme Support' }), 'input', 'is-hover'), parameters: { docs: { source: { code: '.field input:hover {\n  border-color: #A9B5C3;\n}' } } } };
+export const Focus = { render: () => state(f({ id: 'd2-tf-3', label: 'Organization name', placeholder: 'e.g. Acme Support' }), 'input', 'is-focus'), parameters: { docs: { source: { code: '.field input:focus {\n  border-color: var(--blue);\n  box-shadow: 0 0 0 3px rgba(26, 110, 255, .16);\n}' } } } };
 export const Optional = { name: 'Optional', render: () => f({ id: 'd2-tf-4', label: 'Company website', placeholder: 'https://example.com', optional: true }), parameters: { docs: { source: { code: field({ id: 'website', label: 'Company website', placeholder: 'https://example.com', optional: true }) } } } };
 export const Error = { render: () => f({ id: 'd2-tf-5', label: 'Organization name', placeholder: 'e.g. Acme Support', error: 'Enter your organization name to continue.' }), parameters: { docs: { source: { code: field({ id: 'org', label: 'Organization name', placeholder: 'e.g. Acme Support', error: 'Enter your organization name to continue.' }).replace('class="field"', 'class="field is-error"') } } } };
 export const Search = { render: () => light(html(search('d2-tf-6')), { width: 'sm' }), parameters: { docs: { source: { code: search('indSearch') } } } };

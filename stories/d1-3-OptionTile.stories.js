@@ -1,4 +1,4 @@
-import { box } from './demo.js';
+import { box, state } from './demo.js';
 const { OptionTile, OptionGroup } = window.RIO;
 
 export default {
@@ -54,12 +54,11 @@ export const MultiSelect = {
   parameters: { docs: { source: { code: tileCode('Booking appointments', 'multi', true) } } },
 };
 export const Hover = {
-  render: () => box('dark', singleGroup(OPTS, ''), { width: 'md' }),
+  render: () => state(box('dark', singleGroup(OPTS, ''), { width: 'md' }), '.rio-option-tile:nth-child(2)', 'is-hover'),
   parameters: { docs: { source: { code: ['.rio-option-tile:hover {', '  background: var(--rio-surface-hover);', '  border-color: var(--rio-border-hover);', '}'].join('\n') } } },
 };
 export const Focus = {
-  render: () => box('dark', OptionTile({ label: 'Customer support', kind: 'single' }), { width: 'md' }),
-  play: async ({ canvasElement }) => { const t = canvasElement.querySelector('.rio-option-tile'); t.tabIndex = 0; t.focus({ preventScroll: true }); },
+  render: () => state(box('dark', OptionTile({ label: 'Customer support', kind: 'single' }), { width: 'md' }), '.rio-option-tile', 'is-focus'),
   parameters: { docs: { source: { code: '/* Keyboard focus shows the focus ring. Arrow keys move between tiles inside an OptionGroup. */' } } },
 };
 export const Disabled = {

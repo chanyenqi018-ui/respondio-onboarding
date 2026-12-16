@@ -1,4 +1,4 @@
-import { box } from './demo.js';
+import { box, state } from './demo.js';
 const { ActionBar } = window.RIO;
 
 export default {
@@ -23,6 +23,10 @@ export const FirstStep = {
 export const Next = {
   render: () => bar({ back: { label: '← Back', onClick: flash }, progress: { current: 4, total: 9 }, right: [{ label: 'Next →', variant: 'primary', onClick: flash }] }),
   parameters: { docs: { source: { code: code(back, '<button class="rio-btn rio-btn--primary">Next →</button>') } } },
+};
+export const Hover = {
+  render: () => state(bar({ back: { label: '← Back', onClick: flash }, progress: { current: 4, total: 9 }, right: [{ label: 'Next →', variant: 'primary', onClick: flash }] }), '.rio-btn', 'is-hover'),
+  parameters: { docs: { source: { code: '.rio-btn--primary:hover {\n  background: var(--rio-primary-hover);\n}\n.rio-btn--ghost:hover {\n  background: var(--rio-fill-08);\n}' } } },
 };
 export const Skip = {
   name: 'Skip (optional and empty)',
