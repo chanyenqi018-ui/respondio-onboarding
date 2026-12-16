@@ -31,12 +31,18 @@ I made two designs: **[▶ Storytelling design](https://chanyenqi018-ui.github.i
 
 ![Before: required, no Skip, no reason given. After: one question, why we ask, Skip](docs/screenshots/before-after.png)
 
-- All 9 real questions stay, asked one per screen.
+- All 9 real questions stay: 3 grouped steps in Storytelling, one per screen in Immersive.
 - Each question says in one line why we ask it.
 - Org name is the only required question; everything after it can be skipped.
-- respond.io's dark brand stays. This is a refreshed onboarding layer, not a new design system.
+- respond.io's brand stays. This is a refreshed onboarding layer, not a new design system.
 - "Other + free text" on industry, chat goals, role and "How did you hear about us?" is my addition. It is not in respond.io's current survey.
 - Both designs have a light/dark theme toggle and a language picker (English, Bahasa Melayu, 简体中文), like respond.io's own survey.
+
+## Why I designed it this way
+- **Keep the questions, remove the pressure.** respond.io still needs the 9 answers, so I kept them all. Only the org name is required, and each question says why we ask.
+- **Two designs, two bets.** Storytelling bets that showing the product while you answer keeps people going. Immersive bets that one calm question at a time feels lighter.
+- **Group by topic.** Storytelling puts the 9 questions into 3 steps: your organization, your customers, then you.
+- **Reuse, don't replace.** It keeps respond.io's brand and tokens, so it can ship without a new design system.
 
 [Try the Storytelling design →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/) · [Try the Immersive design →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)
 
