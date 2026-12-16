@@ -411,6 +411,14 @@
   /* Same place as respond.io today: under the step counter, first page only */
   .actionbar .signin{grid-column:2;justify-self:center;margin:-4px 0 0;font-size:13px;color:var(--ink-2);white-space:nowrap}
   .actionbar .signin a{color:var(--blue);font-weight:600}
+  /* More white space between questions; the safety line sits lower */
+  .grp{margin:0 0 36px}
+  .grp-h{margin:0 0 12px}
+  .grp.stack{gap:20px}
+  .privacy.safe{margin-top:56px}
+  @media (min-height:1000px){.privacy.safe{margin-top:88px}}
+  @media (min-width:901px) and (max-width:1100px){.grp{margin-bottom:28px}.privacy.safe{margin-top:28px}}
+  @media (max-width:900px){.grp{margin-bottom:28px}.privacy.safe{margin-top:36px}}
 </style>
 <link rel="stylesheet" href="../../components/prefs.css">
 </head>
@@ -512,11 +520,9 @@
   var ROLE = ['Owner','Founder / Executive','Director / VP','Manager','Team lead','Operations / Admin','Individual contributor','Other'];
   var SOURCE = ['Google Search','ChatGPT','Claude','Facebook','Instagram','YouTube','Friend or colleague','Other'];
   var CC = [['🇲🇾 +60','+60'],['🇸🇬 +65','+65'],['🇺🇸 +1','+1'],['🇬🇧 +44','+44'],['🇮🇩 +62','+62'],['🇵🇭 +63','+63']];
-  /* Grouping follows the real 3-screen onboarding as described in README Task 1:
-     step 1 = org details, step 2 = survey (industry, team size, customers, goals, role), step 3 = phone + attribution. */
-  /* Regrouped to match the real respond.io 3-screen survey: step 1 = org name, website, industry, team size;
-     step 2 = main customers, why you chat; step 3 = role, phone, how did you hear. All 9 questions kept. */
-  var STEPS = { 1: ['org','website','industry','size'], 2: ['customers','goals'], 3: ['role','phone','source'] };
+  /* Same 3 screens as respond.io, balanced to 3 questions each: step 1 = org name, website, industry;
+     step 2 = team size, main customers, why you chat; step 3 = role, phone, how did you hear. All 9 questions kept. */
+  var STEPS = { 1: ['org','website','industry'], 2: ['size','customers','goals'], 3: ['role','phone','source'] };
   var OTHER_LABEL = { industry: 'Other', goals: 'Others', role: 'Other', source: 'Other' };
   var view = 'steps';
   var doneTimer = null;
@@ -571,11 +577,11 @@
           '<div class="field" id="fWeb"><label for="website">Company website<span class="opt-tag">Optional</span></label>' +
             '<input id="website" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com" value="' + esc(state.website) + '"><p class="err"></p></div>' +
         '</div>' +
-        industryGroup() +
-        '<div class="grp">' + groupHead("How many people work at your organization?", false, true) + chips('size', SIZE, 'single') + '</div>';
+        industryGroup();
     } else if (state.step === 2){
       main.classList.add("multi");
       h = '<h1>Help us get to know your organization</h1><p class="sub">We ask so we can suggest templates and workflows that fit you.</p>' +
+        '<div class="grp">' + groupHead("How many people work at your organization?", false, true) + chips('size', SIZE, 'single') + '</div>' +
         '<div class="grp">' + groupHead("Who are your main customers?", false, true) + chips('customers', CUSTOMERS, 'single') + '</div>' +
         '<div class="grp">' + groupHead("Why do you chat with customers?", false, true) + '<p class="why">Pick all that apply.</p>' + chips('goals', GOALS, 'multi') + otherInput('goals') + '</div>';
     } else if (state.step === 3){
@@ -665,8 +671,8 @@
   }
   /* Same required questions as respond.io today. Website and phone stay optional. */
   function ready(){
-    if (state.step === 1) return !!(state.org.trim() && state.industry && state.size);
-    if (state.step === 2) return !!(state.customers && state.goals.length);
+    if (state.step === 1) return !!(state.org.trim() && state.industry);
+    if (state.step === 2) return !!(state.size && state.customers && state.goals.length);
     if (state.step === 3) return !!(state.role && state.source && state.consent);
     return true;
   }
