@@ -477,6 +477,8 @@
   }
 
   function renderStep(){
+    // "Skip to workspace" only past the org name screen, once the org name exists; never on the done view.
+    document.getElementById("skipWs").hidden = !(state.org.trim() && (state.step === 2 || state.step === 3));
     var h = "";
     main.classList.remove("multi");
     if (state.step === 1){
@@ -644,7 +646,7 @@
   }
 
   window.addEventListener("hashchange", function(){ var s = stepFromHash(); if (s !== state.step){ state.step = s; renderStep(); renderBar(); updatePreview(); } });
-  document.getElementById("skipWs").addEventListener("click", function(e){ e.preventDefault(); go("done"); });
+  document.getElementById("skipWs").addEventListener("click", function(e){ e.preventDefault(); if (!state.org.trim()) return; go("done"); });
 
   state.step = stepFromHash();
   if (!location.hash) history.replaceState(null, "", "#step1");
