@@ -140,9 +140,6 @@
   .picked{font-size:12.5px;color:var(--ink-2);margin:8px 0 0}
   .picked b{color:var(--ink);font-weight:600}
 
-  .consent{display:flex;gap:10px;align-items:flex-start;margin:14px 0 16px;font-size:13.5px;line-height:1.45;color:var(--ink-2);cursor:pointer}
-  .consent input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue)}
-  .consent a{color:var(--blue)}
   .phone{display:flex;gap:8px}
   .phone select{flex:0 0 auto;height:44px;padding:0 30px 0 12px;font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--radius);
     background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23626F7F' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center;appearance:none;-webkit-appearance:none}
@@ -516,7 +513,7 @@
 <script>
 (function(){
   "use strict";
-  var state = { step: 1, consent: false, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
+  var state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
 
   /* All 9 real respond.io onboarding questions. Options copied from the Immersive design (respondio-onboarding-preview.html). */
   var INDUSTRY = ['E-commerce & Retail','SaaS & Technology','Healthcare','Education','Financial Services','Travel & Hospitality','Real Estate','Agency / Consulting','Other'];
@@ -599,8 +596,7 @@
           '<input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Phone number" placeholder="12 345 6789" value="' + esc(state.phone) + '"></div>' +
           '<p class="err"></p>' +
           '<p class="privacy">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>We won\'t share your phone number with anyone.</span></p></div>' +
-        '<div class="grp">' + groupHead("How did you hear about us?", false, true) + '<p class="why">It helps us understand how people find us.</p>' + chips('source', SOURCE, 'single') + otherInput('source') + '</div>' +
-        '<label class="consent"><input id="consent" type="checkbox"' + (state.consent ? ' checked' : '') + '><span>I know why I was asked, and I agree respond.io can use my answers to improve my experience. <a href="https://respond.io/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="https://respond.io/terms-of-service" target="_blank" rel="noopener">Terms of Service</a></span></label>';
+        '<div class="grp">' + groupHead("How did you hear about us?", false, true) + '<p class="why">It helps us understand how people find us.</p>' + chips('source', SOURCE, 'single') + otherInput('source') + '</div>';
     } else if (view === 'ws') {
       h = '<div class="done ws">' +
           '<h1>Welcome' + (state.org.trim() ? ', <span class="who">' + esc(wsName()) + '</span>' : '') + '</h1><p class="sub">Your workspace is ready for your first customer chat.</p><p class="sub proto">Prototype: this is where the respond.io homepage opens.</p>' +
@@ -679,7 +675,7 @@
   function ready(){
     if (state.step === 1) return !!(state.org.trim() && state.industry);
     if (state.step === 2) return !!(state.size && state.customers && state.goals.length);
-    if (state.step === 3) return !!(state.role && state.source && state.consent);
+    if (state.step === 3) return !!(state.role && state.source);
     return true;
   }
 
@@ -724,8 +720,6 @@
   }
 
   function bindStep(){
-    var tick = document.getElementById("consent");
-    if (tick) tick.addEventListener("change", function(){ state.consent = tick.checked; updateNext(); });
     var org = document.getElementById("org");
     if (org){
       org.addEventListener("input", function(){ state.org = org.value; document.getElementById("fOrg").classList.remove("is-error"); updateNext(); });
@@ -764,7 +758,7 @@
     var replay = document.getElementById("replay");
     if (replay) replay.onclick = function(){
       view = 'steps'; doneAuto = false; donePaused = false;
-      state = { step: 1, consent: false, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
+      state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
       go(1);
     };
   }

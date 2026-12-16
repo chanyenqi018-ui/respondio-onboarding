@@ -114,9 +114,6 @@
 .d2 .field.is-error .phone input{border-color:#D14343;box-shadow:0 0 0 3px rgba(209,67,67,.14)}
 .d2 .actionbar .signin{grid-column:2;justify-self:center;margin:-4px 0 0;font-size:13px;color:var(--ink-2);white-space:nowrap}
 .d2 .actionbar .signin a{color:var(--blue);font-weight:600}
-.d2 .consent{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-2);cursor:pointer;text-align:left}
-.d2 .consent input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:var(--blue)}
-.d2 .consent a{color:var(--blue)}
 .d2 .other-wrap{margin-top:10px;max-width:360px}
 .d2 .other-input{width:100%;box-sizing:border-box;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:14px;color:var(--ink);background:#fff}
 .d2 .other-input:focus{outline:none;border-color:#1B70FF;box-shadow:0 0 0 3px rgba(27,112,255,.15)}

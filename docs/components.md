@@ -81,7 +81,6 @@ One choice in a list. Single choice (radio) or multiple (checkbox).
 - For more than about 12 options, put a search TextField above, like the industry step.
 - States: default, hover, focus, selected, disabled.
 - Don't use it for actions or navigation (use ActionBar buttons) or for free text.
-- Consent tick: use one `multi`, `wide` tile (last screen of the Immersive design). Keep Next disabled until it is ticked; a click anyway says "Tick the box to continue."
 - No answer: on a required question, a click on Next says "Choose an answer to continue." and stays put.
 - Other: picking Other opens a TextField (class `other-wrap`, placeholder "Please specify") under the options.
 
@@ -110,7 +109,7 @@ TextField({ id: 'website', label: 'Company website', placeholder: 'https://examp
 The bottom bar of every flow screen: Back, progress, main action.
 
 - Props: `back` (`{label, onClick}` or null on step 1), `progress` (StepProgress props or null), `right` (up to 2 buttons: `{label, variant, disabled, loading, onClick}`).
-- The right button reads **Next →**, and **Get started →** on the last step. It stays disabled until a required question has an answer and, on the last step, until the consent tick.
+- The right button reads **Next →**, and **Get started →** on the last step. It stays disabled until a required question has an answer.
 - Survey questions have no Skip. An optional question just shows **Next →**.
 - For an optional action (for example connecting a channel on the second screen), show **Skip for now**, and add the action button once a choice is made.
 - On the first screen, put "Have an account? Sign in" under the progress (`p.signin` inside the bar), as respond.io has it today.

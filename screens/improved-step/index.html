@@ -91,10 +91,9 @@ const Q=[
 ];
 const LABEL={org:'Organization',website:'Website',industry:'Industry',size:'Team size',customers:'Customers',goals:'Chat goals',role:'Role',phone:'Phone number',source:'Heard about us'};
 const COUNTRY_CODES=[['🇲🇾 +60','+60','Malaysia'],['🇸🇬 +65','+65','Singapore'],['🇺🇸 +1','+1','United States'],['🇬🇧 +44','+44','United Kingdom'],['🇮🇩 +62','+62','Indonesia'],['🇵🇭 +63','+63','Philippines']];
-const CONSENT='I know why I was asked, and I agree respond.io can use my answers to improve my experience.';
 const lockIcon=()=>{const t=document.createElement('template');t.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:6px"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';return t.content.firstChild;};
 const SAFE='Your answers are safe. We use them to improve your experience.';
-const blank=()=>({consent:false,org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:'',other:{industry:'',goals:'',role:'',source:''}});
+const blank=()=>({org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:'',other:{industry:'',goals:'',role:'',source:''}});
 // "Other + free text": Other reveals a type-your-own field. Our addition, not in respond.io's current survey.
 const OTHER_LABEL={industry:'Other',goals:'Others',role:'Other',source:'Other'};
 const otherPicked=key=>key==='goals'?ans.goals.includes(OTHER_LABEL[key]):ans[key]===OTHER_LABEL[key];
@@ -128,7 +127,7 @@ function render(){
   if(done)return renderDone();
   const q=Q[step-1], n=step;
   const eyebrow='Question '+n+' of '+TOTAL;
-  const ready=()=>hasAnswer(q)&&(n!==TOTAL||ans.consent); // the last screen also needs the consent tick
+  const ready=()=>hasAnswer(q);
   let body, canAdvance=ready();
 
   if(q.type==='text'){
@@ -176,12 +175,6 @@ function render(){
     const of=OTHER_LABEL[q.key]&&otherField(q.key);
     if(of)body=h('div',{},body,of);
   }
-  if(n===TOTAL){ // last screen: one tick to say you know why you were asked
-    const tick=OptionTile({label:CONSENT,kind:'multi',wide:true,selected:ans.consent,
-      onSelect:()=>{ans.consent=!ans.consent;tick.setAttribute('aria-checked',String(ans.consent));setNext();}});
-    const group=OptionGroup({kind:'multi',ariaLabel:'Consent',children:[tick]}); group.classList.add('rio-consent');
-    body=h('div',{},body,group);
-  }
   main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body,
     note:n===1?h('span',null,lockIcon(),SAFE,h('br'),'Read the ',h('a',{href:'https://respond.io/privacy-policy',target:'_blank',rel:'noopener'},'Privacy Policy'),' and ',h('a',{href:'https://respond.io/terms-of-service',target:'_blank',rel:'noopener'},'Terms of Service'),'.'):null}));
   // Same step re-rendered (e.g. an option was clicked): don't replay the entry animation.
@@ -206,7 +199,6 @@ function goNext(){
   if(q.required&&!hasAnswer(q)){if(q.key!=='org'){toast('Choose an answer to continue.');return;} window.__tf&&window.__tf.setError('Enter your organization name to continue.');window.__tf&&window.__tf.input.focus();return;}
   const wrong=q.type==='phone'?phoneError(ans.phone):q.type==='website'?webError(ans.website):'';
   if(wrong){window.__tf.setError(wrong);window.__tf.input.focus();return;}
-  if(step===TOTAL&&!ans.consent){toast('Tick the box to continue.');setTimeout(()=>focusTile(CONSENT),0);return;}
   if(step<TOTAL){step++;filter='';render();} else finish();
 }
 function finish(){done=true;doneAuto=true;donePaused=false;render();}

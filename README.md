@@ -40,14 +40,14 @@ I signed up for a free trial on 11 December and went from sign-up to the Inbox o
 
 ### The issue I chose: telling users why
 
-Trust comes before anything else in the product. It can be fixed with clear words and one tick, without changing what respond.io asks. The two designs also explore answers to issue 2.
+Trust comes before anything else in the product. It can be fixed with clear words, without changing what respond.io asks or adding a step. The two designs also explore answers to issue 2.
 
 ### How I would measure it (PostHog or Pendo)
 
-- **Funnel:** `signup_completed` → `onboarding_step_viewed` (step) → `consent_ticked` → `onboarding_completed` → `channel_connected` → `first_reply_sent`.
+- **Funnel:** `signup_completed` → `onboarding_step_viewed` (step) → `onboarding_completed` → `channel_connected` → `first_reply_sent`.
 - **Number I expect to change:** the share of new users who finish setup in their first session, and the share who also fill in the optional website and phone number. Sharing more is a sign of trust.
 - **It worked if:** in an A/B test against today's survey, both go up **and** channel connections do not drop. I have no respond.io analytics, so today's funnel gives the baseline.
-- **Guardrail:** drop-off on the last step, because the tick adds one action.
+- **Guardrail:** time to finish setup, so the extra words do not slow people down.
 
 ## 🧱 Task 2 · Build the improvement
 
@@ -57,8 +57,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 
 - The same questions, and the same required and optional fields as today.
 - Every step says why we ask.
-- One safety line on the first screen: "Your answers are safe. We use them to improve your experience."
-- One tick on the last step, so users confirm they know why they were asked. The first screen links respond.io's Privacy Policy and Terms of Service.
+- One safety line on the first screen: "Your answers are safe. We use them to improve your experience.", with links to respond.io's Privacy Policy and Terms of Service.
 - More design than a standard form: Storytelling shows the product beside the questions, and Immersive asks one question per screen.
 - Wrong input is caught: letters or too few digits in the phone number, or a website with no domain, show an error. Both fields can still be left empty.
 - respond.io's "Have an account? Sign in" stays on the first screen.
@@ -76,7 +75,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 | Storytelling design | Shows what respond.io can do while you answer; only 3 steps | More on screen, so heavier to build and maintain |
 | Immersive design | One calm question at a time | 9 screens, so it can feel longer |
 
-**The trade-off:** the tick comes after the questions, so the safety line on the first screen has to earn trust first. That line must also be true, so respond.io's legal team should confirm the wording before it ships.
+**The trade-off:** I chose a short safety line over a consent tick, so users have nothing extra to do, but trust rests on that one line. That line must also be true, so respond.io's legal team should confirm the wording before it ships.
 
 **What I would do next:** test both designs with 5 people who don't know respond.io and ask if they feel safe sharing, A/B test the stronger one, then look at the empty Inbox, where a new user can't try a reply before connecting a real channel.
 
