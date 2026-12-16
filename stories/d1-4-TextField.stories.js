@@ -2,7 +2,8 @@ import { box } from './demo.js';
 const { TextField } = window.RIO;
 
 export default {
-  title: 'Design 1 · Dark/TextField',
+  tags: ['!dev'],
+  title: 'Immersive design/TextField',
   parameters: { docs: { description: { component: 'A short text input for a name, website, phone number or search. Use it when the user types an answer. You can type in every demo.' } } },
 };
 let n = 0;

@@ -7,12 +7,11 @@
   var root = document.documentElement;
   var sb = /storybook/.test(location.pathname) || /viewMode=/.test(location.search);
   var design = sb ? 'sb' : document.body.getAttribute('data-design') === '2' ? '2' : '1';
-  var DEFAULT_THEME = design === '2' ? 'light' : design === 'sb' ? 'default' : 'dark';
+  var DEFAULT_THEME = design === '1' ? 'dark' : 'light';
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   /* ---------- translations: [English, Bahasa Melayu, 简体中文] ---------- */
   var T = [
-    ['Skip to workspace', 'Langkau ke ruang kerja', '跳过，进入工作区'],
     ["What's your organization name?", 'Apakah nama organisasi anda?', '您的组织名称是什么？'],
     ['We use it to name your workspace. You can change it later.', 'Kami menggunakannya untuk menamakan ruang kerja anda. Anda boleh menukarnya kemudian.', '我们将用它为您的工作区命名。之后可以更改。'],
     ['Organization name', 'Nama organisasi', '组织名称'],
@@ -147,6 +146,7 @@
   var lang = store.get('rio-lang') || 'en';
   if (!['en', 'ms', 'zh'].includes(lang)) lang = 'en';
   var theme = store.get('rio-theme-' + design) || DEFAULT_THEME;
+  if (sb && theme !== 'dark') theme = 'light';
 
   function translate(s) {
     if (lang === 'en') return null;
@@ -218,7 +218,7 @@
 
   function label(en) { var o = translate(en); return o === null ? en : o; }
   function paintControls() {
-    var dark = theme === 'dark' || (sb && theme !== 'inverted');
+    var dark = theme === 'dark';
     themeBtn.innerHTML = dark ? SUN : MOON; // show the icon of the theme you can switch to
     var tl = label(dark ? 'Switch to light theme' : 'Switch to dark theme');
     themeBtn.setAttribute('aria-label', tl); themeBtn.setAttribute('title', tl);
@@ -227,6 +227,7 @@
     langBtn.setAttribute('aria-label', label('Language'));
     menu.querySelectorAll('li').forEach(function (li) { li.setAttribute('aria-selected', li.dataset.lang === lang ? 'true' : 'false'); });
   }
+  function tellManager() { try { if (window.parent && window.parent !== window) window.parent.postMessage({ rioSbTheme: theme }, '*'); } catch (e) {} }
   function applyTheme() {
     if (theme === 'default') { root.removeAttribute('data-theme'); root.style.colorScheme = ''; return; }
     root.setAttribute('data-theme', theme);
@@ -239,8 +240,8 @@
     paintControls();
   }
   themeBtn.addEventListener('click', function () {
-    if (sb) { theme = theme === 'inverted' ? 'default' : 'inverted'; }
-    else theme = theme === 'dark' ? 'light' : 'dark'; store.set('rio-theme-' + design, theme); applyTheme(); paintControls(); });
+    if (sb) { theme = theme === 'dark' ? 'light' : 'dark'; store.set('rio-theme-sb', theme); applyTheme(); paintControls(); tellManager(); return; }
+    theme = theme === 'dark' ? 'light' : 'dark'; store.set('rio-theme-' + design, theme); applyTheme(); paintControls(); });
   function openMenu(open) { menu.hidden = !open; langBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var sel = menu.querySelector('[aria-selected="true"]') || menu.firstElementChild; sel.focus(); } }
   langBtn.addEventListener('click', function (e) { e.stopPropagation(); openMenu(menu.hidden); });
   menu.addEventListener('click', function (e) { var li = e.target.closest('li'); if (!li) return; setLang(li.dataset.lang); openMenu(false); langBtn.focus(); });
@@ -265,6 +266,7 @@
     right.appendChild(box);
   }
   applyTheme();
+  if (sb) tellManager();
   root.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : lang);
   paintControls();
   if (lang !== 'en') applyText(document.body);

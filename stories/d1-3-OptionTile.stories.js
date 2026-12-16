@@ -2,7 +2,8 @@ import { box } from './demo.js';
 const { OptionTile, OptionGroup } = window.RIO;
 
 export default {
-  title: 'Design 1 · Dark/OptionTile',
+  tags: ['!dev'],
+  title: 'Immersive design/OptionTile',
   parameters: { docs: { description: { component: 'One choice in a list, single (radio) or multiple (checkbox). Use it when the user picks from a fixed set of answers. Click a tile to select it.' } } },
 };
 
@@ -53,8 +54,7 @@ export const MultiSelect = {
   parameters: { docs: { source: { code: tileCode('Booking appointments', 'multi', true) } } },
 };
 export const Hover = {
-  render: () => box('dark', OptionTile({ label: 'Customer support', kind: 'single' }), { width: 'md' }),
-  play: async ({ canvasElement }) => { canvasElement.querySelector('.rio-option-tile').style.cssText = 'background:var(--rio-surface-hover);border-color:var(--rio-border-hover)'; },
+  render: () => box('dark', singleGroup(OPTS, ''), { width: 'md' }),
   parameters: { docs: { source: { code: ['.rio-option-tile:hover {', '  background: var(--rio-surface-hover);', '  border-color: var(--rio-border-hover);', '}'].join('\n') } } },
 };
 export const Focus = {

@@ -2,7 +2,15 @@
 
 **Chris Chan Yen Qi** · I fixed the one problem that stops new users before they see the product.
 
-I made two designs: **[▶ Design 1](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)** · **[▶ Design 2](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)** · [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/)
+I made two designs: **[▶ Storytelling design](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)** · **[▶ Immersive design](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)** · [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/)
+
+**Today's onboarding:** respond.io's current onboarding is a plain, tidy B2B SaaS setup form: clear and safe, but with little personality or guidance.
+
+| Design | Pro | Con |
+|---|---|---|
+| Today's respond.io | Straightforward, quick onboarding | A plain, tidy B2B SaaS setup form: clear and safe, but with little personality or guidance |
+| Storytelling design | Shows what respond.io can do while you answer; only 3 short steps | More on screen at once, so it's heavier to build and maintain |
+| Immersive design | One calm question at a time, with nothing to distract you | More screens (9 steps), so it can feel longer |
 
 ## The problem (Task 1)
 
@@ -26,12 +34,11 @@ I made two designs: **[▶ Design 1](https://chanyenqi018-ui.github.io/respondio
 - All 9 real questions stay, asked one per screen.
 - Each question says in one line why we ask it.
 - Org name is the only required question; everything after it can be skipped.
-- "Skip to workspace" appears only from step 2, once the org name is entered.
 - respond.io's dark brand stays. This is a refreshed onboarding layer, not a new design system.
 - "Other + free text" on industry, chat goals, role and "How did you hear about us?" is my addition. It is not in respond.io's current survey.
 - Both designs have a light/dark theme toggle and a language picker (English, Bahasa Melayu, 简体中文), like respond.io's own survey.
 
-[Try Design 1 →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/) · [Try Design 2 →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)
+[Try the Storytelling design →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/) · [Try the Immersive design →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)
 
 ## How we'd know it worked
 

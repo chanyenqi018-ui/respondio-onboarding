@@ -2,8 +2,9 @@ import { box } from './demo.js';
 const { QuestionShell, TextField } = window.RIO;
 
 export default {
-  title: 'Design 1 · Dark/QuestionShell',
-  parameters: { docs: { description: { component: 'The centred frame for one question: eyebrow, title, a one-line "why we ask", then the answer. Use it on every Design 1 question screen.' } } },
+  tags: ['!dev'],
+  title: 'Immersive design/QuestionShell',
+  parameters: { docs: { description: { component: 'The centred frame for one question: eyebrow, title, a one-line "why we ask", then the answer. Use it on every Immersive design question screen.' } } },
 };
 
 export const Default = {

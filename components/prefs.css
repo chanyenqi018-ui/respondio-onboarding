@@ -41,7 +41,7 @@ html[data-theme="light"] body[data-design="1"] .rio-step-progress__dot{backgroun
 html[data-theme="light"] body[data-design="1"] .rio-select option{background:#fff}
 html[data-theme="light"] body[data-design="1"] .rio-text-field.is-filled .rio-text-field__input{border-color:#B7C2D0}
 html[data-theme="light"] body[data-design="1"] .rio-btn--primary[aria-disabled="true"],
-html[data-theme="light"] body[data-design="1"] .rio-btn--primary:disabled{background:#E3E8EF;color:#8A94A3}
+html[data-theme="light"] body[data-design="1"] .rio-btn--primary:disabled{background:#E3E8EF;color:#4B5563}
 html[data-theme="light"] body[data-design="1"] .rio-btn--secondary:hover,
 html[data-theme="light"] body[data-design="1"] .rio-btn--ghost:hover{background:rgba(28,29,33,.06)}
 html[data-theme="light"] body[data-design="1"] .done-progress{background:rgba(28,29,33,.1)}
@@ -84,25 +84,117 @@ html[data-theme="dark"] body[data-design="2"] .done-link:hover{color:#fff}
 
 /* Storybook: controls float top-right of the preview; the toggle flips both designs to their opposite theme */
 .rio-prefs--sb{position:fixed;top:12px;right:56px;z-index:50;padding:4px;border-radius:10px;background:rgba(255,255,255,.92)}
-html[data-theme="light"] .sb-demo--dark, html[data-theme="inverted"] .sb-demo--dark{
+html[data-theme="light"] .sb-demo--dark{
   --rio-text:#1C1D21; --rio-text-2:#3B4250; --rio-text-3:#5B6472; --rio-text-4:#8A94A3;
   --rio-surface:#FFFFFF; --rio-surface-hover:#F1F5FB; --rio-surface-input:#FFFFFF;
   --rio-border:#D5DCE5; --rio-border-strong:#C3CDD9; --rio-link:#1B70FF; --rio-danger-text:#C62828;
   background-color:#F7F9FC;color:#1C1D21;
   background-image:radial-gradient(600px 300px at 15% 0%,rgba(84,23,115,.10),transparent 70%),radial-gradient(600px 320px at 100% 100%,rgba(0,57,153,.10),transparent 70%)}
-html[data-theme="inverted"] .sb-demo--dark .rio-step-progress__dot{background:rgba(28,29,33,.18)}
-html[data-theme="inverted"] .sb-demo--dark .rio-select option{background:#fff}
-html[data-theme="inverted"] .sb-demo--dark .rio-btn--primary{color:#fff}
-html[data-theme="inverted"] .sb-demo--dark .rio-btn--primary[aria-disabled="true"]{background:#E3E8EF;color:#8A94A3}
-html[data-theme="inverted"] .sb-demo--dark .rio-btn--secondary:hover,html[data-theme="inverted"] .sb-demo--dark .rio-btn--ghost:hover{background:rgba(28,29,33,.06)}
-html[data-theme="inverted"] .sb-demo--dark .rio-action-bar{background:rgba(255,255,255,.72);border-top-color:rgba(28,29,33,.08)}
-html[data-theme="inverted"] .sb-demo--light{background:#0B0812;border-color:#2A2D36}
-html[data-theme="inverted"] .sb-demo--light .d2{
+html[data-theme="light"] .sb-demo--dark .rio-step-progress__dot{background:rgba(28,29,33,.18)}
+html[data-theme="light"] .sb-demo--dark .rio-select option{background:#fff}
+html[data-theme="light"] .sb-demo--dark .rio-btn--primary{color:#fff}
+html[data-theme="light"] .sb-demo--dark .rio-btn--primary[aria-disabled="true"]{background:#E3E8EF;color:#4B5563}
+html[data-theme="light"] .sb-demo--dark .rio-btn--secondary:hover,html[data-theme="light"] .sb-demo--dark .rio-btn--ghost:hover{background:rgba(28,29,33,.06)}
+html[data-theme="light"] .sb-demo--dark .rio-action-bar{background:rgba(255,255,255,.72);border-top-color:rgba(28,29,33,.08)}
+html[data-theme="dark"] .sb-demo--light{background:#0B0812;border-color:#2A2D36}
+html[data-theme="dark"] .sb-demo--light .d2{
   --ink:#F2F3F5; --ink-2:#A9B1BC; --ink-3:#7E8794; --line:#2A2D36; --line-strong:#3D414C; --white:#0E0B16; background:#0B0812}
-html[data-theme="inverted"] .sb-demo--light .d2 .chip,
-html[data-theme="inverted"] .sb-demo--light .d2 .field input,
-html[data-theme="inverted"] .sb-demo--light .d2 .search input{background-color:#15121E;color:var(--ink);border-color:#3D414C}
-html[data-theme="inverted"] .sb-demo--light .d2 .chip .mk-dot{background:#15121E}
-html[data-theme="inverted"] .sb-demo--light .d2 .chip[aria-checked="true"]{background:rgba(27,112,255,.18);color:#8FBAFF}
-html[data-theme="inverted"] .sb-demo--light .d2 .chip[aria-checked="true"] .mk-dot{background:#1B70FF}
+html[data-theme="dark"] .sb-demo--light .d2 .chip,
+html[data-theme="dark"] .sb-demo--light .d2 .field input,
+html[data-theme="dark"] .sb-demo--light .d2 .search input{background-color:#15121E;color:var(--ink);border-color:#3D414C}
+html[data-theme="dark"] .sb-demo--light .d2 .chip .mk-dot{background:#15121E}
+html[data-theme="dark"] .sb-demo--light .d2 .chip[aria-checked="true"]{background:rgba(27,112,255,.18);color:#8FBAFF}
+html[data-theme="dark"] .sb-demo--light .d2 .chip[aria-checked="true"] .mk-dot{background:#1B70FF}
 .rio-prefs--sb{--prefs-line:#D5DCE5;--prefs-bg:#fff;--prefs-hover:#F1F4F8;--prefs-ink:#3B4250;--prefs-menu:#fff;background:transparent;padding:0}
+
+/* Contrast fixes: Immersive (Design 1) in light theme, second screen in light theme */
+html[data-theme="light"] body[data-design="1"]{
+  --rio-border:#7E8A99; --rio-border-strong:#7E8A99; --rio-text-4:#5B6776; --rio-link:#1463E6;
+}
+html[data-theme="light"] body[data-design="1"] .rio-text-field__input,
+html[data-theme="light"] body[data-design="1"] .rio-text-field.is-filled .rio-text-field__input,
+html[data-theme="light"] body[data-design="1"] .rio-option-tile,
+html[data-theme="light"] body[data-design="1"] .rio-select{border-color:#7E8A99}
+html[data-theme="light"] body[data-design="1"] .rio-text-field__input::placeholder{color:#5B6776}
+
+/* Contrast fixes: Storytelling (Design 2), default light theme */
+body[data-design="2"] .btn-primary:disabled{background:#DCE3EE;color:#4B5563}
+html:not([data-theme="dark"]) body[data-design="2"] .field input,
+html:not([data-theme="dark"]) body[data-design="2"] .search input,
+html:not([data-theme="dark"]) body[data-design="2"] .phone select,
+html:not([data-theme="dark"]) body[data-design="2"] .phone input,
+html:not([data-theme="dark"]) body[data-design="2"] .other-input,
+html:not([data-theme="dark"]) body[data-design="2"] .chip:not([aria-checked="true"]){border-color:#7E8A99}
+html:not([data-theme="dark"]) body[data-design="2"] .field input:focus,
+html:not([data-theme="dark"]) body[data-design="2"] .search input:focus{border-color:#1A6EFF}
+html:not([data-theme="dark"]) body[data-design="2"] .field.is-error input{border-color:#D14343}
+html:not([data-theme="dark"]) body[data-design="2"] input::placeholder{color:#5F6B7A}
+html:not([data-theme="dark"]) body[data-design="2"] .opt-tag,
+html:not([data-theme="dark"]) body[data-design="2"] .why{color:#5F6B7A}
+
+/* Contrast fixes: Storytelling (Design 2) in dark theme */
+html[data-theme="dark"] body[data-design="2"] .field input,
+html[data-theme="dark"] body[data-design="2"] .search input,
+html[data-theme="dark"] body[data-design="2"] .phone select,
+html[data-theme="dark"] body[data-design="2"] .phone input,
+html[data-theme="dark"] body[data-design="2"] .other-input,
+html[data-theme="dark"] body[data-design="2"] .chip:not([aria-checked="true"]){border-color:#6B7280}
+html[data-theme="dark"] body[data-design="2"] .field input:focus,
+html[data-theme="dark"] body[data-design="2"] .search input:focus{border-color:#1B70FF}
+html[data-theme="dark"] body[data-design="2"] .field.is-error input{border-color:#FF6B63}
+html[data-theme="dark"] body[data-design="2"] input::placeholder{color:#9AA3B2}
+html[data-theme="dark"] body[data-design="2"] .btn-primary:disabled{background:#2A3142;color:#A9B1BC}
+html[data-theme="dark"] body[data-design="2"] .done-link:not(.is-primary),
+html[data-theme="dark"] body[data-design="2"] .ws-name{color:#A9B1BC}
+html[data-theme="dark"] body[data-design="2"] .grp-t .req{color:#FF6B63}
+
+/* Marketing panel cards stay white in both themes */
+body[data-design="2"] .ai-tag{color:#1463E6}
+body[data-design="2"] .flow b{color:#6B7280}
+html[data-theme="dark"] body[data-design="2"] .req{color:#FF6B63!important}
+body[data-design="2"] .mk-card:not(.dark) .hd{color:#5F6875}
+body[data-design="2"] .mk-card .av-one{background:#1463E6}
+body[data-design="2"] .flow b{color:#5F6875}
+html:not([data-theme="dark"]) body[data-design="2"] .done-link.is-primary{color:#1463E6}
+
+/* Storybook: the theme switch flips the whole docs page (white <-> #06010E) and every demo of both designs */
+html[data-theme="dark"] body.sb-show-main, html[data-theme="dark"] .sbdocs-wrapper{background:#06010E!important}
+html[data-theme="dark"]{
+  --doc-ink:#F2F3F5; --doc-muted:#A9B1BC; --doc-line:#2A2D36; --doc-soft:#06010E;
+}
+html[data-theme="dark"] body{background:#06010E;color:#F2F3F5}
+html[data-theme="dark"] .sbdocs h1, html[data-theme="dark"] .sbdocs .sbdocs-title,
+html[data-theme="dark"] .sbdocs h2, html[data-theme="dark"] .sbdocs h3,
+html[data-theme="dark"] .sbdocs p, html[data-theme="dark"] .sbdocs li{color:#F2F3F5!important}
+html[data-theme="dark"] .sbdocs .doc-lead, html[data-theme="dark"] .sbdocs .doc-lead p{color:#A9B1BC}
+html[data-theme="dark"] .sbdocs .sbdocs-preview, html[data-theme="dark"] .sbdocs .docs-story{background:#06010E!important}
+html[data-theme="dark"] .sbdocs .docblock-code-toggle, html[data-theme="dark"] .sbdocs .sbdocs-preview-actions{background:#06010E!important}
+html[data-theme="dark"] .sbdocs table th{background:#06010E}
+html[data-theme="dark"] .sbdocs table td:first-child code{color:#8FBAFF;background:rgba(27,112,255,.16)}
+html[data-theme="dark"] .sbdocs .doc-links a{color:#F2F3F5}
+html[data-theme="dark"] .sbdocs .doc-links a.primary{color:#fff}
+html[data-theme="dark"] .sb-demo--dark{border:1px solid #2A2D36}
+html[data-theme="dark"] .rio-prefs--sb{--prefs-line:rgba(255,255,255,.16);--prefs-bg:#0E0B16;--prefs-hover:rgba(255,255,255,.1);--prefs-ink:#E6E6E8;--prefs-menu:#14101c}
+
+/* Storybook light: Immersive demos in light theme get the contrast fixes too */
+html[data-theme="light"] .sb-demo--dark{
+  --rio-border:#7E8A99; --rio-border-strong:#7E8A99; --rio-text-4:#5B6776; --rio-link:#1463E6;
+}
+html[data-theme="light"] .sb-demo--dark .rio-text-field__input,
+html[data-theme="light"] .sb-demo--dark .rio-option-tile,
+html[data-theme="light"] .sb-demo--dark .rio-select{border-color:#7E8A99}
+html[data-theme="light"] .sb-demo--dark .rio-text-field__input::placeholder{color:#5B6776}
+html[data-theme="light"] .sb-demo--dark{background-color:#FFFFFF;background-image:none}
+
+/* Storybook dark: Storytelling demos, contrast fixes */
+html[data-theme="dark"] .sb-demo--light .d2 .field input,
+html[data-theme="dark"] .sb-demo--light .d2 .search input,
+html[data-theme="dark"] .sb-demo--light .d2 .chip:not([aria-checked="true"]){border-color:#6B7280}
+html[data-theme="dark"] .sb-demo--light .d2 input::placeholder{color:#9AA3B2}
+html[data-theme="dark"] .sb-demo--light .d2 .btn-primary:disabled{background:#2A3142;color:#A9B1BC}
+/* Storybook light: Storytelling demos, contrast fixes */
+html[data-theme="light"] .sb-demo--light .d2 .field input,
+html[data-theme="light"] .sb-demo--light .d2 .search input,
+html[data-theme="light"] .sb-demo--light .d2 .chip:not([aria-checked="true"]){border-color:#7E8A99}
+html[data-theme="light"] .sb-demo--light .d2 input::placeholder{color:#5F6B7A}
+.sb-demo--light .d2 .btn-primary:disabled{background:#DCE3EE;color:#4B5563}

@@ -61,7 +61,7 @@ function TextField({id,label,placeholder,value='',required=false,search=false,er
   root.setError=m=>{root.classList.toggle('is-error',!!m);input.setAttribute('aria-invalid',m?'true':'false');msg.textContent=m||help;};
   input.addEventListener('input',()=>{refresh();root.setError('');onInput&&onInput(input.value)});
   input.addEventListener('keydown',e=>{if(e.key==='Enter')onEnter&&onEnter(input.value)});
-  input.addEventListener('blur',()=>{if(required&&!input.value.trim())root.setError(error)});
+  // No error on blur: the required-field error shows only on a Next attempt (goNext).
   refresh();
   root.input=input; if(autofocus)setTimeout(()=>input.focus(),60);
   return root;

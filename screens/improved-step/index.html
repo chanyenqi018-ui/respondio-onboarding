@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>respond.io · Set up your workspace</title>
+<title>respond.io · Immersive design — set up your workspace</title>
 <link rel="icon" href="../../components/assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,6 @@
 <div class="app">
   <header class="topbar">
     <div class="logo"><img src="../../components/assets/respond-io-logo.svg" alt="respond.io" width="124" height="20"></div>
-    <button class="skip-ws" id="skipWs">Skip to workspace</button>
   </header>
   <div class="stage">
     <main class="stage-main" id="main" aria-live="polite"></main>
@@ -115,8 +114,6 @@ function clearDoneTimer(){clearTimeout(doneTimer);doneTimer=null;}
 function render(){
   clearDoneTimer();
   main.replaceChildren(); bar.replaceChildren(); setHash();
-  // "Skip to workspace" only from step 2 onward, once the org name exists; never on the done or workspace view.
-  document.getElementById('skipWs').hidden=!(view==='t2'&&!done&&step>=2&&ans.org.trim());
   if(view==='ws')return renderWorkspace();
   if(done)return renderDone();
   const q=Q[step-1], n=step;
@@ -231,7 +228,6 @@ function renderWorkspace(){
 function replay(){clearDoneTimer();ans=blank();filter='';step=1;done=false;doneAuto=false;donePaused=false;view='t2';lastAnimatedStep=null;render();}
 
 
-document.getElementById('skipWs').onclick=()=>{if(!ans.org.trim())return;view='t2';done=true;doneAuto=true;donePaused=false;render();};
 /* deep links: #task2-step1 … #task2-step9, #task2-done, #workspace */
 (function init(){const m=location.hash.match(/task2-step(\d+)/);
   if(location.hash==='#workspace'){view='ws';} else if(location.hash==='#task2-done'){done=true;doneAuto=false;} else if(m)step=Math.min(TOTAL,Math.max(1,+m[1]));

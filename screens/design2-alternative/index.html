@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>respond.io · Design 2 v4 — 3 fast steps with feature panel</title>
+<title>respond.io · Storytelling design — 3 steps with feature panel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -350,6 +350,12 @@
     .actionbar{padding-left:20px;padding-right:20px}
   }
 
+  /* Content sits near the top on every step: 64-96px below the header, same heading position on steps 1-3 */
+  .stage{align-items:flex-start;padding-top:80px}
+  .q{margin:0 auto}
+  .q.is-moment{margin-top:auto;margin-bottom:auto}
+  @media (max-width:900px){.stage{padding-top:64px}}
+  @media (max-height:700px) and (min-width:901px){.stage{padding-top:48px}}
   /* Step 1 regrouped: stacked fields, top-aligned like the other steps */
   .grp.stack{display:flex;flex-direction:column;gap:14px}
   .q.is-moment{align-self:center;margin-top:auto;margin-bottom:auto}
@@ -413,7 +419,6 @@
 </clipPath>
 </defs>
 </svg></div>
-      <a class="skip-ws" href="#done" id="skipWs">Skip to workspace</a>
     </header>
 
     <div class="stage">
@@ -478,7 +483,7 @@
   "use strict";
   var state = { step: 1, org: "", website: "", industry: "", size: "", customers: "", goals: [], role: "", phone: "", cc: "+60", source: "", filter: "", other: { industry: "", goals: "", role: "", source: "" } };
 
-  /* All 9 real respond.io onboarding questions. Options copied from Design 1 (respondio-onboarding-preview.html). */
+  /* All 9 real respond.io onboarding questions. Options copied from the Immersive design (respondio-onboarding-preview.html). */
   var INDUSTRY = ['E-commerce & Retail','SaaS & Technology','Healthcare','Education','Financial Services','Travel & Hospitality','Real Estate','Agency / Consulting','Other'];
   var SIZE = ['1–10','11–50','51–250','251–500','501–1,000','More than 1,000'];
   var CUSTOMERS = ['Consumers (B2C)','Businesses (B2B)','Both B2C & B2B'];
@@ -533,8 +538,6 @@
   }
 
   function renderStep(){
-    // "Skip to workspace" only past the org name screen, once the org name exists; never on the done view.
-    document.getElementById("skipWs").hidden = !(view === 'steps' && state.org.trim() && (state.step === 2 || state.step === 3));
     main.classList.toggle("is-moment", state.step === "done" || view === 'ws');
     var h = "";
     main.classList.remove("multi");
@@ -747,7 +750,6 @@
     var s = stepFromHash();
     if (s !== state.step || view === 'ws'){ view = 'steps'; doneAuto = false; donePaused = false; clearTimeout(doneTimer); state.step = s; renderStep(); renderBar(); updatePreview(); }
   });
-  document.getElementById("skipWs").addEventListener("click", function(e){ e.preventDefault(); if (!state.org.trim()) return; go("done"); });
 
   state.step = stepFromHash();
   if ((location.hash || "").toLowerCase() === "#workspace") view = 'ws';

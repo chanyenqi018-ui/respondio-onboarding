@@ -10,7 +10,7 @@ export const chip = (label, { kind = 'single', checked = false, hover = false } 
 export const chipGroup = (labels, { kind = 'single', selected = [], hover = '' } = {}) =>
   html('<div class="chips" role="' + (kind === 'multi' ? 'group' : 'radiogroup') + '">' + labels.map((l) => chip(l, { kind, checked: selected.includes(l), hover: hover === l })).join('') + '</div>');
 
-/* Click a chip to select it (single) or toggle it (multi), like Design 2. */
+/* Click a chip to select it (single) or toggle it (multi), like Storytelling design. */
 export const bindChips = (root) => {
   root.querySelectorAll('.chip[data-kind]').forEach((c) => {
     c.addEventListener('click', () => {

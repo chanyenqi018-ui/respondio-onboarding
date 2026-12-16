@@ -1,0 +1,66 @@
+/* Storytelling design marketing panel, copied from screens/design2-alternative/index.html and scoped under .sb-panel */
+.sb-panel .right{width:44%;position:relative;overflow:hidden;background:#06010E;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:40px 36px;color:#fff}
+.sb-panel .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.sb-panel .orb.p{width:520px;height:520px;background:#541773;opacity:.55;top:-160px;right:-180px}
+.sb-panel .orb.b1{width:560px;height:560px;background:#003999;opacity:.6;bottom:-220px;left:-200px}
+.sb-panel .orb.b2{width:360px;height:360px;background:#004AC7;opacity:.35;bottom:10%;right:-120px}
+.sb-panel .mk-stage{position:relative;width:100%;height:470px;perspective:1400px}
+.sb-panel .mk-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s var(--ease),visibility 0s linear .55s}
+.sb-panel .mk-slide.is-active{opacity:1;visibility:visible;transition:opacity .55s var(--ease)}
+.sb-panel .mk-scene{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s var(--ease);will-change:transform}
+.sb-panel .mk-photo{position:absolute;left:50%;top:6px;width:290px;height:392px;margin-left:-145px;border-radius:22px;overflow:hidden;
+    transform:translateZ(0) rotateY(-7deg) rotateX(2deg);
+    box-shadow:0 40px 80px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.10),0 0 90px -20px rgba(84,23,115,.55)}
+.sb-panel .mk-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.sb-panel .mk-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,1,14,.55) 0%,rgba(6,1,14,0) 38%)}
+.sb-panel .mk-floor{position:absolute;left:50%;bottom:34px;width:300px;height:46px;margin-left:-150px;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(27,112,255,.38),rgba(84,23,115,.18) 45%,rgba(6,1,14,0) 72%);filter:blur(6px);transform:translateZ(-40px)}
+.sb-panel .mk-card{position:absolute;display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:14px;
+    background:rgba(255,255,255,.96);color:#1C1D21;box-shadow:0 24px 44px -14px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.5) inset;
+    transform-style:preserve-3d;opacity:0}
+.sb-panel .mk-slide.is-active .mk-card{animation:mkIn .6s cubic-bezier(.2,.8,.2,1) forwards, mkFloat 6s ease-in-out 1s infinite}
+.sb-panel .mk-card .ic{flex:0 0 28px;height:28px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff}
+.sb-panel .mk-card .ic svg{width:16px;height:16px;display:block}
+.sb-panel .mk-card .tx{min-width:0}
+.sb-panel .mk-card .hd{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:#6B7280;line-height:1.3}
+.sb-panel .mk-card .bd{display:block;font-size:13px;font-weight:500;line-height:1.35;color:#1C1D21;margin-top:1px}
+.sb-panel .mk-card.dark{background:rgba(20,14,34,.92);color:#fff;box-shadow:0 24px 44px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.14) inset}
+.sb-panel .mk-card.dark .hd{color:#A9B4C6}
+.sb-panel .mk-card.dark .bd{color:#fff}
+@keyframes mkIn{from{opacity:0}to{opacity:1}}
+@keyframes mkFloat{0%,100%{margin-top:0}50%{margin-top:-7px}}
+.sb-panel .mk-copy{margin-top:6px;text-align:center;min-height:92px;position:relative;width:100%}
+.sb-panel .mk-text{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .5s var(--ease)}
+.sb-panel .mk-text.is-active{opacity:1}
+.sb-panel .mk-text h2{margin:0 0 8px;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.015em;color:#fff}
+.sb-panel .mk-text p{margin:0 auto;max-width:380px;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.70)}
+@media (max-width: 900px){.sb-panel .left,.sb-panel .right{width:100%}.sb-panel .right{padding:28px 20px 32px}.sb-panel .mk-stage{height:400px}.sb-panel .mk-photo{width:250px;height:338px;margin-left:-125px}}
+@media (prefers-reduced-motion: reduce){.sb-panel *{animation:none!important;transition:none!important}}
+.sb-panel .mk-slide{transition:opacity .45s var(--ease),visibility 0s linear .45s}
+.sb-panel .mk-slide.is-active{transition:opacity .45s var(--ease)}
+.sb-panel .mk-slide.is-active .mk-photo{animation:photoIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes photoIn{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+.sb-panel .mk-slide.is-active .mk-card{animation:cardPop .35s cubic-bezier(.3,1.45,.55,1) both, cardFloat 6s ease-in-out infinite}
+.sb-panel .mk-slide.is-active .mk-card:nth-of-type(3){animation-delay:.22s,.9s;animation-duration:.35s,5.6s}
+.sb-panel .mk-slide.is-active .mk-card:nth-of-type(4){animation-delay:.29s,2.4s;animation-duration:.35s,6.4s}
+.sb-panel .mk-slide.is-active .mk-card:nth-of-type(5){animation-delay:.36s,3.8s;animation-duration:.35s,7s}
+@keyframes cardPop{0%{opacity:0;scale:.9}100%{opacity:1;scale:1}}
+@keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.sb-panel .mk-card .ic,.sb-panel .mk-card .av-one,.sb-panel .mk-card .avs,.sb-panel .mk-card .ch-icons,.sb-panel .mk-card .flow{animation:none}
+.sb-panel .mk-slide.is-active .mk-card .ic,.sb-panel .mk-slide.is-active .mk-card .av-one,.sb-panel .mk-slide.is-active .mk-card .avs,.sb-panel .mk-slide.is-active .mk-card .ch-icons,.sb-panel .mk-slide.is-active .mk-card .flow{animation:iconPop .35s cubic-bezier(.3,1.6,.55,1) both;animation-delay:inherit}
+.sb-panel .mk-slide.is-active .mk-card:nth-of-type(3) :is(.ic,.av-one,.avs,.ch-icons,.flow){animation-delay:.30s}
+.sb-panel .mk-slide.is-active .mk-card:nth-of-type(4) :is(.ic,.av-one,.avs,.ch-icons,.flow){animation-delay:.37s}
+.sb-panel .mk-slide.is-active .mk-card:nth-of-type(5) :is(.ic,.av-one,.avs,.ch-icons,.flow){animation-delay:.44s}
+@keyframes iconPop{0%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+@media (max-width:900px){.sb-panel .right{padding:24px 16px 32px}}
+@media (max-width:420px){.sb-panel .mk-stage{height:380px}}
+@media (prefers-reduced-motion: reduce){.sb-panel .mk-card{opacity:1!important;scale:1!important}.sb-panel *{animation:none!important;transition:none!important}}
+/* Marketing card: flow pills fit inside the card */
+.sb-panel .c-flow{width:max-content;margin-left:0;transform:translateX(-50%) translateZ(120px) rotateX(8deg);max-width:calc(100% - 16px)}
+.sb-panel .c-flow .flow{flex-wrap:wrap;justify-content:center;row-gap:6px}
+/* Storybook framing */
+.sb-panel{--ease:cubic-bezier(.4,0,.2,1);width:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.sb-panel .right{width:100%;min-height:680px;border-radius:8px;box-sizing:border-box}
+.sb-panel .mk-replay{margin-top:18px;height:32px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;font:500 13px/1 Inter,sans-serif;cursor:pointer}
+.sb-panel .mk-replay:hover{background:rgba(255,255,255,.14)}

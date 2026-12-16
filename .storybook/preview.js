@@ -13,13 +13,7 @@ export default {
     controls: { disable: true },
     actions: { disable: true },
     options: {
-      storySort: {
-        order: [
-          'Introduction',
-          'Design 1 · Dark', ['QuestionShell', 'StepProgress', 'OptionTile', 'TextField', 'ActionBar'],
-          'Design 2 · Light', ['QuestionShell', 'StepProgress', 'OptionTile', 'TextField', 'ActionBar'],
-        ],
-      },
+      storySort: { order: ['Introduction', 'Storytelling design', ['QuestionShell', 'StepProgress', 'OptionTile', 'TextField', 'ActionBar'], 'Immersive design', ['QuestionShell', 'StepProgress', 'OptionTile', 'TextField', 'ActionBar']] },
     },
     docs: {
       toc: false,

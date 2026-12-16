@@ -1,5 +1,5 @@
 /* Storybook docs look: Buefy-style docs site in respond.io's brand. */
-:root{--doc-ink:#1F2328;--doc-muted:#57606A;--doc-line:#E6EAF0;--doc-soft:#F6F8FB;--doc-blue:#1B70FF}
+:root{--doc-ink:#1F2328;--doc-muted:#57606A;--doc-line:#E6E8EB;--doc-soft:#FFFFFF;--doc-blue:#1B70FF}
 body{background:#fff;color:var(--doc-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;margin:0}
 
 /* Demo boxes */
@@ -31,7 +31,7 @@ body{background:#fff;color:var(--doc-ink);font-family:Inter,-apple-system,BlinkM
 .sbdocs .docblock-code-toggle button{color:var(--doc-blue)!important;font-family:Inter,sans-serif!important;font-weight:500}
 .sbdocs .docblock-source{margin:0!important;border:1px solid var(--doc-line)!important;border-top:0!important;border-radius:0 0 8px 8px!important;box-shadow:none!important}
 .sbdocs table{font-family:Inter,sans-serif;border:1px solid var(--doc-line);border-radius:8px;box-shadow:none!important;margin:16px 0 0!important}
-.sbdocs table th{font-size:12px!important;text-transform:uppercase;letter-spacing:.04em;color:var(--doc-muted)!important;background:#FAFBFC}
+.sbdocs table th{font-size:12px!important;text-transform:uppercase;letter-spacing:.04em;color:var(--doc-muted)!important;background:#FFFFFF}
 .sbdocs table td{font-size:14px!important;color:var(--doc-ink)!important}
 .sbdocs table td:first-child code{color:#0F4FC4;background:#F0F5FF}
 .sbdocs .doc-links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}

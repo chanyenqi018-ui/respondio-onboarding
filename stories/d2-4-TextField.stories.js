@@ -1,8 +1,9 @@
 import { light, field, search, html } from './d2-helpers.js';
 
 export default {
-  title: 'Design 2 · Light/TextField',
-  parameters: { docs: { description: { component: 'A white text input with an 8px radius and a label above it. Design 2 uses it for the organization name, website, search and phone number. You can type in every demo.' } } },
+  tags: ['!dev'],
+  title: 'Storytelling design/TextField',
+  parameters: { docs: { description: { component: 'A white text input with an 8px radius and a label above it. Storytelling design uses it for the organization name, website, search and phone number. You can type in every demo.' } } },
 };
 const f = (o) => light(html(field(o)), { width: 'sm' });
 

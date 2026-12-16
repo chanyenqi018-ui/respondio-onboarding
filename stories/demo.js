@@ -9,7 +9,7 @@ export const el = (tag, attrs = {}, ...kids) => {
   return e;
 };
 
-/* A demo box. theme: 'dark' (Design 1) or 'light' (Design 2). */
+/* A demo box. theme: 'dark' (Immersive design) or 'light' (Storytelling design). */
 export const box = (theme, node, { width = 'lg', bar = false } = {}) => {
   const b = el('div', { class: 'sb-demo sb-demo--' + theme + (bar ? ' sb-demo--bar' : '') });
   if (theme === 'light') node = el('div', { class: 'd2 sb-w-' + width }, node);

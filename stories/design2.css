@@ -1,5 +1,5 @@
-/* Design 2 · Light: the left-pane styles copied from screens/design2-alternative/index.html,
-   scoped under .d2 so they only style Design 2 demos. Values are the final ones used on that page. */
+/* Storytelling design: the left-pane styles copied from screens/design2-alternative/index.html,
+   scoped under .d2 so they only style Storytelling design demos. Values are the final ones used on that page. */
 .d2{
   --blue:#1A6EFF; --blue-hover:#0058F0; --blue-tint:#F0F5FF;
   --ink:#282E34; --ink-2:#626F7F; --ink-3:#8A96A3;

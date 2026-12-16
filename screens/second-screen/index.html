@@ -19,7 +19,6 @@
 <div class="app">
   <header class="topbar">
     <div class="logo"><img src="../../components/assets/respond-io-logo.svg" alt="respond.io" width="124" height="20"></div>
-    <button class="skip-ws" id="skipWs">Skip to workspace</button>
   </header>
   <div class="stage">
     <main class="stage-main" id="main" aria-live="polite"></main>
@@ -61,7 +60,6 @@ function drawT3Bar(){
            {label:channel?'Connect '+channel+' →':'Connect →',variant:'primary',disabled:!channel,onClick:()=>{if(channel)toast('Prototype: would start '+channel+' setup.')}}]}));
 }
 
-document.getElementById('skipWs').onclick=()=>{location.href='../improved-step/index.html#workspace';};
 render();
 
 </script>

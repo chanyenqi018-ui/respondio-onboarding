@@ -1,8 +1,9 @@
 import { light, field, chipGroup, bindChips, html } from './d2-helpers.js';
 
 export default {
-  title: 'Design 2 · Light/QuestionShell',
-  parameters: { docs: { description: { component: 'Design 2 has no QuestionShell component. Its screens use a plain heading block: a title and one short line under it, left-aligned, then grouped questions. The closest real piece is shown below.' } } },
+  tags: ['!dev'],
+  title: 'Storytelling design/QuestionShell',
+  parameters: { docs: { description: { component: 'Storytelling design has no QuestionShell component. Its screens use a plain heading block: a title and one short line under it, left-aligned, then grouped questions. The closest real piece is shown below.' } } },
 };
 
 export const StepHeading = {

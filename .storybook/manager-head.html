@@ -13,3 +13,14 @@
   button[title="Outline tool"], button[aria-label="Outline tool"],
   button[title="Measure tool"], button[aria-label="Measure tool"] { display: none !important; }
 </style>
+<style>
+  /* Sidebar: plain, no coloured icons; selected item in #1B70FF */
+  .sidebar-container svg { color: #8A94A3 !important; }
+  .sidebar-container [data-selected="true"], .sidebar-container [data-selected="true"] * { color: #1B70FF !important; }
+  html[data-sb-theme="dark"] body, html[data-sb-theme="dark"] .sidebar-container, html[data-sb-theme="dark"] #storybook-panel-root { background: #06010E !important; }
+  html[data-sb-theme="dark"] .sidebar-container svg { color: #7E8794 !important; }
+  html[data-sb-theme="dark"] .sidebar-container [data-selected="true"], html[data-sb-theme="dark"] .sidebar-container [data-selected="true"] * { color: #4C8DFF !important; }
+</style>
+<script>
+  (function () { try { document.documentElement.setAttribute('data-sb-theme', localStorage.getItem('rio-theme-sb') === 'dark' ? 'dark' : 'light'); } catch (e) {} })();
+</script>
