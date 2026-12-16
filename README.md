@@ -23,9 +23,13 @@ I made two designs: **[▶ Storytelling design](https://chanyenqi018-ui.github.i
 - **For users:** they must answer every required question, even "How did you hear about us?", before they get any value.
 - **For respond.io:** users who leave here never connect a channel, and forced answers give weak data.
 
-**Also noticed**
-- Connecting a channel takes too many screens, and the Inbox pop-up's main button is "How?".
-- A welcome video and a trial banner come before any setup.
+### The issues, ranked
+
+| Rank | Issue seen in a real trial account (11 Dec) | Why it ranks here |
+|---|---|---|
+| 1 | The sign-up survey: required answers across 3 steps, no Skip, no reason given | Every new user hits it before seeing the product, and it is small enough to fix and test |
+| 2 | The Inbox is a dead end until a real channel is connected: no way to try a reply ([screen](evidence/08-inbox-empty-state.jpg)) | The biggest gap to first value, but it comes after the survey and needs product and channel work |
+| 3 | Competing prompts: welcome video, trial banner, pop-ups and 4 equal checklist items ([screen](evidence/04-welcome-modal-trial-banner.jpg)) | Distracting, but it does not block anyone |
 
 ## The fix (Task 2)
 
@@ -48,13 +52,20 @@ I made two designs: **[▶ Storytelling design](https://chanyenqi018-ui.github.i
 
 ## How we'd know it worked
 
-- **Primary:** share of new users who finish onboarding in their first session. Expected: up.
-- **Secondary:** share of new users who connect a channel in their first session. Expected: up.
-- **Guardrail:** survey answer quality must not collapse. No baseline is given, because I have no respond.io analytics.
+- **Events:** `onboarding_step_viewed` (step), `onboarding_question_skipped` (question), `onboarding_completed`, `channel_connected` (channel).
+- **Test:** A/B the new flow against today's survey for new sign-ups. I have no respond.io analytics, so today's funnel is measured first as the baseline.
+- **Success:** more users finish onboarding in their first session, **and** first-session channel connections do not drop. If only the first is true, it is not a win.
+- **Guardrail:** skips per question. A question most people skip moves later, or gets asked again inside the product if the business needs it.
+
+**What I'd do next:** test both designs with 5 people who don't know respond.io, A/B the stronger one, then tackle issue 2 so users can try a reply before connecting a real channel.
 
 ## Reusable components (Task 3)
 
 5 components build every screen: QuestionShell, StepProgress, OptionTile, TextField, ActionBar. See them in [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/), read the [usage notes](docs/components.md), and see the [second screen](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/second-screen/) built from them.
+
+**How another team adopts them:** include `tokens/tokens.css`, `components/layout.css`, `components/rio-components.css` and `components/rio-components.js`, follow the [usage notes](docs/components.md), and check each state in Storybook. An AI tool gets the same notes as its first instruction.
+
+**How to request a change:** open a GitHub issue with the screen, what is needed, and why the 5 components don't cover it. An accepted change updates the component, tokens, story and usage note in one pull request.
 
 ## How I used AI tools
 
