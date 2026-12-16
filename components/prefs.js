@@ -8,7 +8,7 @@
   var root = document.documentElement;
   var sb = /storybook/.test(location.pathname) || /viewMode=/.test(location.search);
   var design = sb ? 'sb' : document.body.getAttribute('data-design') === '2' ? '2' : '1';
-  var DEFAULT_THEME = design === '1' ? 'dark' : 'light';
+  var DEFAULT_THEME = design === '2' ? 'light' : 'dark'; // Storytelling opens light; Immersive and Storybook open dark
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   var LANGS = [['🇬🇧', 'English', 'en'], ['🇸🇦', 'عربي', 'ar'], ['🇪🇸', 'Español', 'es'], ['🇵🇹', 'Português', 'pt'],
