@@ -401,7 +401,6 @@
   .privacy.safe{display:block;margin:20px 0 0;line-height:1.7}
   @media (min-height:1000px){.privacy.safe{margin-top:64px}}
   @media (min-width:901px) and (max-width:1100px){.privacy.safe{margin-top:4px;line-height:1.45;font-size:12px}}
-  .privacy.safe a{color:var(--blue);text-decoration:underline}
   .privacy.safe svg{display:inline-block;vertical-align:-2px;margin-right:6px}
   /* story text takes the height it needs, so the panel dots never sit on top of it */
   .mk-copy{display:grid}
@@ -615,7 +614,7 @@
           '<span class="done-sep" aria-hidden="true"></span>' +
           '<button type="button" class="done-link is-primary" id="doneOpen">Open workspace now →</button></div></div>';
     }
-    if (view !== 'ws' && state.step === 1) h += '<p class="privacy safe">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>Your answers are safe. We use them to improve your experience.<br>Read the <a href="https://respond.io/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://respond.io/terms-of-service" target="_blank" rel="noopener">Terms of Service</a>.</span></p>';
+    if (view !== 'ws' && state.step === 1) h += '<p class="privacy safe">' + icon('<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>') + '<span>Your answers are safe. We use them to improve your experience.</span></p>';
     main.innerHTML = h;
     bindStep();
   }

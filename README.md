@@ -57,7 +57,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 
 - The same questions, and the same required and optional fields as today.
 - Every step says why we ask.
-- One safety line on the first screen: "Your answers are safe. We use them to improve your experience.", with links to respond.io's Privacy Policy and Terms of Service.
+- One safety line on the first screen: "Your answers are safe. We use them to improve your experience."
 - More design than a standard form: Storytelling shows the product beside the questions, and Immersive asks one question per screen.
 - Wrong input is caught: letters or too few digits in the phone number, or a website with no domain, show an error. Both fields can still be left empty.
 - respond.io's "Have an account? Sign in" stays on the first screen.

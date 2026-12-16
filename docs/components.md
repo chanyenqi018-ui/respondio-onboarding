@@ -45,7 +45,7 @@ For the theme and language controls, add `data-design="1"` to `<body>`, link `co
 
 The centred frame for one question: eyebrow, title, helper, the answer area, then an optional note.
 
-- Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`, `note` (small line under the answer; on the first screen only, the safety line with the Privacy Policy and Terms links).
+- Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`, `note` (small line under the answer; on the first screen only, the safety line).
 - Don't use it for dashboards, tables, or screens with several questions.
 - States: default, or with the "Optional" badge. It has no interactive states.
 
@@ -55,7 +55,7 @@ main.append(QuestionShell({
   title: "What's your organization name?",
   helper: 'We use it to name your workspace. You can change it later.',
   children: TextField({ id: 'org', label: 'Organization name', required: true }),
-  note: 'Your answers are safe. We use them to improve your experience. Read the Privacy Policy and Terms of Service.'
+  note: 'Your answers are safe. We use them to improve your experience.'
 }));
 ```
 

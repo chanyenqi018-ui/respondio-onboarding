@@ -176,7 +176,7 @@ function render(){
     if(of)body=h('div',{},body,of);
   }
   main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body,
-    note:n===1?h('span',null,lockIcon(),SAFE,h('br'),'Read the ',h('a',{href:'https://respond.io/privacy-policy',target:'_blank',rel:'noopener'},'Privacy Policy'),' and ',h('a',{href:'https://respond.io/terms-of-service',target:'_blank',rel:'noopener'},'Terms of Service'),'.'):null}));
+    note:n===1?h('span',null,lockIcon(),SAFE):null}));
   // Same step re-rendered (e.g. an option was clicked): don't replay the entry animation.
   if(step===lastAnimatedStep)main.querySelector('.rio-question-shell').style.animation='none'; else lastAnimatedStep=step;
   drawBar();
