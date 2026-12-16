@@ -48,7 +48,7 @@ body{background:#fff;color:var(--doc-ink);font-family:Inter,-apple-system,BlinkM
 .sbdocs table.doc-props th,.sbdocs table.doc-props td{text-align:left;padding:10px 14px;border-top:1px solid var(--doc-line);border-left:0;border-right:0;border-bottom:0}
 .sbdocs table.doc-props th{border-top:0}
 .sbdocs table.doc-props td:first-child{width:180px;white-space:nowrap}
-.sbdocs .sbdocs-preview-actions{margin-top:0!important;padding:4px 8px;border:1px solid var(--doc-line);border-top:0;border-radius:0 0 8px 8px;background:#fff}
+.sbdocs .sbdocs-preview-actions{margin:0!important;padding:4px 8px;border:1px solid var(--doc-line);border-top:0;border-radius:0 0 8px 8px;background:#fff}
 .sbdocs .sbdocs-preview{border-radius:8px 8px 0 0!important}
 
 /* Foundations pages */
