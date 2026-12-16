@@ -37,7 +37,7 @@ html[data-theme="light"] body[data-design="1"] .rio-btn--primary{color:#fff}
 html[data-theme="light"] body[data-design="1"] .rio-option-tile[aria-checked="true"] .rio-option-tile__mark::after,
 html[data-theme="light"] body[data-design="1"] .rio-option-tile .rio-option-tile__mark svg{color:#fff}
 html[data-theme="light"] body[data-design="1"] .logo img{content:url("assets/respond-io-logo-dark.svg")}
-html[data-theme="light"] body[data-design="1"] .rio-step-progress__dot{background:rgba(28,29,33,.18)}
+html[data-theme="light"] body[data-design="1"] .rio-step-progress__dot:not(.is-active):not(.is-done){background:rgba(28,29,33,.18)}
 html[data-theme="light"] body[data-design="1"] .rio-select option{background:#fff}
 html[data-theme="light"] body[data-design="1"] .rio-text-field.is-filled .rio-text-field__input{border-color:#B7C2D0}
 html[data-theme="light"] body[data-design="1"] .rio-btn--primary[aria-disabled="true"],
@@ -90,7 +90,7 @@ html[data-theme="light"] .sb-demo--dark{
   --rio-border:#D5DCE5; --rio-border-strong:#C3CDD9; --rio-link:#1B70FF; --rio-danger-text:#C62828;
   background-color:#F7F9FC;color:#1C1D21;
   background-image:radial-gradient(600px 300px at 15% 0%,rgba(84,23,115,.10),transparent 70%),radial-gradient(600px 320px at 100% 100%,rgba(0,57,153,.10),transparent 70%)}
-html[data-theme="light"] .sb-demo--dark .rio-step-progress__dot{background:rgba(28,29,33,.18)}
+html[data-theme="light"] .sb-demo--dark .rio-step-progress__dot:not(.is-active):not(.is-done){background:rgba(28,29,33,.18)}
 html[data-theme="light"] .sb-demo--dark .rio-select option{background:#fff}
 html[data-theme="light"] .sb-demo--dark .rio-btn--primary{color:#fff}
 html[data-theme="light"] .sb-demo--dark .rio-btn--primary[aria-disabled="true"]{background:#E3E8EF;color:#4B5563}
@@ -237,3 +237,13 @@ html[data-theme="light"] body[data-design="2"] .field:not(.is-error) input:hover
 html[data-theme="light"] .sb-demo--light .d2 .field:not(.is-error) input:hover:not(:focus){border-color:#3F4C5C}
 html[data-theme="dark"] body[data-design="2"] .field:not(.is-error) input:hover:not(:focus),
 html[data-theme="dark"] .sb-demo--light .d2 .field:not(.is-error) input:hover:not(:focus){border-color:#6B7386}
+
+/* Storybook dark: hover, table rows and inline code stay readable */
+html[data-theme="dark"] .sb-demo--light .d2 .btn-ghost:hover,
+html[data-theme="dark"] .sb-demo--light .d2 .btn-ghost.is-hover{background:rgba(255,255,255,.1);color:var(--ink)}
+html[data-theme="dark"] .sb-demo--light .d2 .chip:not([aria-checked="true"]):hover,
+html[data-theme="dark"] .sb-demo--light .d2 .chip.is-hover:not([aria-checked="true"]){background:#262233;border-color:#C3C9D4}
+html[data-theme="dark"] .sb-demo--light .d2 .field input:hover,
+html[data-theme="dark"] .sb-demo--light .d2 .field input.is-hover{border-color:#C3C9D4}
+html[data-theme="dark"] .sbdocs table tr{background:#06010E!important}
+html[data-theme="dark"] .sbdocs :not(pre)>code{background:rgba(27,112,255,.16)!important;color:#8FBAFF!important;border-color:transparent!important}

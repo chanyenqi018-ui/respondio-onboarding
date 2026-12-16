@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-DegCx91M.js";import{a as s,c,i as l,n as u,o as d,r as f,s as p,t as m}from"./d2-5-ActionBar.stories-s5RCpFBy.js";function h(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...n(),...e.components};return(0,_.jsxs)(_.Fragment,{children:[(0,_.jsx)(a,{of:p,name:`Docs`,tags:[`dev`]}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-DP-a4wHm.js";import{a as s,c,i as l,n as u,o as d,r as f,s as p,t as m}from"./d2-5-ActionBar.stories-s5RCpFBy.js";function h(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...n(),...e.components};return(0,_.jsxs)(_.Fragment,{children:[(0,_.jsx)(a,{of:p,name:`Docs`,tags:[`dev`]}),`
 `,(0,_.jsx)(`span`,{className:`doc-design`,children:`Storytelling design`}),`
 `,(0,_.jsx)(t.h1,{id:`actionbar`,children:`ActionBar`}),`
 `,(0,_.jsx)(`div`,{className:`doc-lead`,children:d.parameters.docs.description.component}),`

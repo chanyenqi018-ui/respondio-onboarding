@@ -2,7 +2,7 @@ import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{n}from"./demo-D
   <h1>Tell us about your organization</h1>
   <p class="sub">We use this to set up your workspace. You can change it later in Settings.</p>
   …grouped questions…
-</main>`}}}},d={name:`Question group`,render:()=>s(a(n(`<div class="grp"><div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div>`+i([`1–10`,`11–50`,`51–250`,`251–1,000`],{selected:[`11–50`]})+`</div>`)),{width:`md`}),parameters:{docs:{source:{code:`<div class="grp">
+</main>`}}}},d={name:`Question group`,render:()=>{let e=n(`<div class="grp"><div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div></div>`);return e.append(i([`1–10`,`11–50`,`51–250`,`251–1,000`],{selected:[`11–50`]})),s(a(e),{width:`md`})},parameters:{docs:{source:{code:`<div class="grp">
   <div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div>
   <div class="chips" role="radiogroup">…pill chips…</div>
 </div>`}}}},f=[`StepHeading`,`QuestionGroup`],u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`{
@@ -18,8 +18,11 @@ import{n as e,r as t}from"./rolldown-runtime-Dxh6kD9_.js";import{n}from"./demo-D
     '</main>'].join('\\n') } } },
 }`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
   name: 'Question group',
-  render: () => light(bindChips(html('<div class="grp"><div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div>' +
-    chipGroup(['1–10', '11–50', '51–250', '251–1,000'], { selected: ['11–50'] }) + '</div>')), { width: 'md' }),
+  render: () => {
+    const grp = html('<div class="grp"><div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div></div>');
+    grp.append(chipGroup(['1–10', '11–50', '51–250', '251–1,000'], { selected: ['11–50'] }));
+    return light(bindChips(grp), { width: 'md' });
+  },
   parameters: { docs: { source: { code: [
     '<div class="grp">',
     '  <div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div>',

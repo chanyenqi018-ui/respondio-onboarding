@@ -4,7 +4,7 @@ import { state } from './demo.js';
 export default {
   tags: ['!dev'],
   title: 'Storytelling design/TextField',
-  parameters: { docs: { description: { component: 'A white text input with an 8px radius and a label above it. Storytelling design uses it for the organization name, website, search and phone number. You can type in every demo.' } } },
+  parameters: { docs: { description: { component: 'A text input with an 8px radius and a label above it. Storytelling design uses it for the organization name, website, search and phone number. You can type in every demo.' } } },
 };
 const f = (o) => light(html(field(o)), { width: 'sm' });
 

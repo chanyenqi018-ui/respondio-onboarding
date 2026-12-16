@@ -21,8 +21,11 @@ export const StepHeading = {
 
 export const QuestionGroup = {
   name: 'Question group',
-  render: () => light(bindChips(html('<div class="grp"><div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div>' +
-    chipGroup(['1–10', '11–50', '51–250', '251–1,000'], { selected: ['11–50'] }) + '</div>')), { width: 'md' }),
+  render: () => {
+    const grp = html('<div class="grp"><div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div></div>');
+    grp.append(chipGroup(['1–10', '11–50', '51–250', '251–1,000'], { selected: ['11–50'] }));
+    return light(bindChips(grp), { width: 'md' });
+  },
   parameters: { docs: { source: { code: [
     '<div class="grp">',
     '  <div class="grp-h"><span class="grp-t">How many people work at your organization?</span></div>',

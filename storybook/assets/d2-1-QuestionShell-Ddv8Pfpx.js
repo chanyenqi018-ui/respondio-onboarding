@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-DegCx91M.js";import{a as s,i as c,n as l,r as u,t as d}from"./d2-1-QuestionShell.stories-OAYT0tt1.js";function f(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...n(),...e.components};return(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(a,{of:c,name:`Docs`,tags:[`dev`]}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t,P as n,b as r,n as i,o as a,s as o}from"./blocks-DP-a4wHm.js";import{a as s,i as c,n as l,r as u,t as d}from"./d2-1-QuestionShell.stories-B5sz6IMt.js";function f(e){let t={h1:`h1`,h2:`h2`,h3:`h3`,...n(),...e.components};return(0,m.jsxs)(m.Fragment,{children:[(0,m.jsx)(a,{of:c,name:`Docs`,tags:[`dev`]}),`
 `,(0,m.jsx)(`span`,{className:`doc-design`,children:`Storytelling design`}),`
 `,(0,m.jsx)(t.h1,{id:`questionshell`,children:`QuestionShell`}),`
 `,(0,m.jsx)(`div`,{className:`doc-lead`,children:u.parameters.docs.description.component}),`

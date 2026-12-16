@@ -53,7 +53,7 @@ const dark = create({
   inputBorderRadius: 8,
 });
 
-const read = () => { try { return localStorage.getItem('rio-theme-sb') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } };
+const read = () => { try { return localStorage.getItem('rio-theme-sb') === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } };
 let current = read();
 const apply = (t) => {
   current = t;
