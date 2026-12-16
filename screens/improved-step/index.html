@@ -52,6 +52,23 @@
 @media (min-height:860px){.rio-question-shell__note{top:16vh}}
 </style>
 <link rel="stylesheet" href="../../components/prefs.css">
+<style>
+/* Phones: the bottom bar is one slim row, and the questions fade into it instead of stopping at a hard banner */
+@media (max-width:720px){
+  .stage-main{padding-bottom:28px;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 44px),transparent);
+            mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 44px),transparent)}
+  html body[data-design="1"] .rio-action-bar{background:transparent;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;
+    grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;row-gap:6px;padding:4px 16px max(14px,env(safe-area-inset-bottom))}
+  html body[data-design="1"] .rio-action-bar__left{grid-column:1;grid-row:1}
+  html body[data-design="1"] .rio-action-bar .rio-step-progress{grid-column:2;grid-row:1;gap:4px}
+  html body[data-design="1"] .rio-action-bar__right{grid-column:3;grid-row:1;justify-self:end}
+  html body[data-design="1"] .rio-action-bar .rio-step-progress__dots{gap:4px;height:6px}
+  html body[data-design="1"] .rio-action-bar .rio-step-progress__dot{width:6px;height:6px}
+  html body[data-design="1"] .rio-action-bar .rio-step-progress__dot.is-active{width:16px}
+  html body[data-design="1"] .rio-action-bar .signin{grid-column:1 / -1;grid-row:2;margin:2px 0 0}
+}
+</style>
 </head>
 <body data-design="1">
 <div class="bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
