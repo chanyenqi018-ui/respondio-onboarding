@@ -45,7 +45,7 @@ export const actionbar = ({ step = 1, done = false, nextDisabled = false }) => {
     : step === 3
     ? '<button type="button" class="btn btn-primary">Get started →</button>'
     : '<button type="button" class="btn btn-primary"' + (nextDisabled ? ' disabled' : '') + '>Next →</button>';
-  return html('<footer class="actionbar"><div class="ab-left"><button type="button" class="btn btn-ghost' + (step === 1 ? ' hidden' : '') + '">← Back</button></div>' + progress(step) + '<div class="ab-right">' + right + '</div></footer>');
+  return html('<footer class="actionbar"><div class="ab-left"><button type="button" class="btn btn-ghost' + (step === 1 ? ' hidden' : '') + '">← Back</button></div>' + progress(step) + '<div class="ab-right">' + right + '</div>' + (step === 1 ? '<p class="signin">Have an account? <a href="https://app.respond.io/user/login" target="_blank" rel="noopener">Sign in</a></p>' : '') + '</footer>');
 };
 
 export const light = (node, opts) => box('light', node, opts);

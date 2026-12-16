@@ -45,7 +45,7 @@ For the theme and language controls, add `data-design="1"` to `<body>`, link `co
 
 The centred frame for one question: eyebrow, title, helper, the answer area, then an optional note.
 
-- Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`, `note` (small line under the answer, for example the privacy and terms links).
+- Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`, `note` (small line under the answer; on the first screen only, the safety line with the Privacy Policy and Terms links).
 - Don't use it for dashboards, tables, or screens with several questions.
 - States: default, or with the "Optional" badge. It has no interactive states.
 
@@ -55,7 +55,7 @@ main.append(QuestionShell({
   title: "What's your organization name?",
   helper: 'We use it to name your workspace. You can change it later.',
   children: TextField({ id: 'org', label: 'Organization name', required: true }),
-  note: 'Read the Privacy Policy and Terms of Service.'
+  note: 'Your answers are safe. We use them to improve your experience. Read the Privacy Policy and Terms of Service.'
 }));
 ```
 
@@ -109,7 +109,9 @@ The bottom bar of every flow screen: Back, progress, main action.
 
 - Props: `back` (`{label, onClick}` or null on step 1), `progress` (StepProgress props or null), `right` (up to 2 buttons: `{label, variant, disabled, loading, onClick}`).
 - The right button reads **Next →**, and **Get started →** on the last step. It stays disabled until a required question has an answer and, on the last step, until the consent tick.
-- For an optional action (for example connecting a channel), show **Skip**, and add the action button once a choice is made.
+- Survey questions have no Skip. An optional question just shows **Next →**.
+- For an optional action (for example connecting a channel on the second screen), show **Skip for now**, and add the action button once a choice is made.
+- On the first screen, put "Have an account? Sign in" under the progress (`p.signin` inside the bar), as respond.io has it today.
 - For a result or confirmation state, reuse QuestionShell with a title and helper.
 - States of its buttons: default, hover, focus, disabled, loading.
 - Don't use it inside a card or as navigation between product areas. It holds at most 2 buttons on the right.
@@ -118,7 +120,7 @@ The bottom bar of every flow screen: Back, progress, main action.
 bar.replaceChildren(ActionBar({
   back: { label: '← Back', onClick: goBack },
   progress: { current: 2, total: 9 },
-  right: [{ label: 'Skip', variant: 'secondary', onClick: goNext }]
+  right: [{ label: 'Next →', variant: 'primary', onClick: goNext }]
 }));
 ```
 

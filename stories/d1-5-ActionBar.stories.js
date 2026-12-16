@@ -16,9 +16,9 @@ const code = (left, right) => ['<footer class="rio-action-bar">', '  <div class=
 const back = '<button class="rio-btn rio-btn--ghost">← Back</button>';
 
 export const FirstStep = {
-  name: 'First step (Next disabled)',
-  render: () => bar({ back: null, progress: { current: 1, total: 9 }, right: [{ label: 'Next →', variant: 'primary', disabled: true, onClick: flash }] }),
-  parameters: { docs: { source: { code: code('', '<button class="rio-btn rio-btn--primary" aria-disabled="true">Next →</button>') } } },
+  name: 'First step (Next disabled, Sign in)',
+  render: () => { const b = bar({ back: null, progress: { current: 1, total: 9 }, right: [{ label: 'Next →', variant: 'primary', disabled: true, onClick: flash }] }); b.querySelector('.rio-action-bar').insertAdjacentHTML('beforeend', '<p class="signin">Have an account? <a href="https://app.respond.io/user/login" target="_blank" rel="noopener">Sign in</a></p>'); return b; },
+  parameters: { docs: { source: { code: code('', '<button class="rio-btn rio-btn--primary" aria-disabled="true">Next →</button>').replace('</footer>', '  <p class="signin">Have an account? <a href="https://app.respond.io/user/login">Sign in</a></p>\n</footer>') } } },
 };
 export const Next = {
   render: () => bar({ back: { label: '← Back', onClick: flash }, progress: { current: 4, total: 9 }, right: [{ label: 'Next →', variant: 'primary', onClick: flash }] }),
@@ -27,11 +27,6 @@ export const Next = {
 export const Hover = {
   render: () => state(bar({ back: { label: '← Back', onClick: flash }, progress: { current: 4, total: 9 }, right: [{ label: 'Next →', variant: 'primary', onClick: flash }] }), '.rio-btn', 'is-hover'),
   parameters: { docs: { source: { code: '.rio-btn--primary:hover {\n  background: var(--rio-primary-hover);\n}\n.rio-btn--ghost:hover {\n  background: var(--rio-fill-08);\n}' } } },
-};
-export const Skip = {
-  name: 'Skip (optional action)',
-  render: () => bar({ back: { label: '← Back', onClick: flash }, progress: { current: 2, total: 9 }, right: [{ label: 'Skip', variant: 'secondary', onClick: flash }] }),
-  parameters: { docs: { source: { code: code(back, '<button class="rio-btn rio-btn--secondary">Skip</button>') } } },
 };
 export const GetStarted = {
   name: 'Get started (last step)',

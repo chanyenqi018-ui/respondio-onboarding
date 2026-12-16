@@ -118,3 +118,8 @@
   .rio-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 }
 @media (prefers-reduced-motion:reduce){.rio-question-shell{animation:none}.rio-btn,.rio-option-tile,.rio-text-field__input,.rio-step-progress__dot{transition:none}}
+
+/* ActionBar: "Have an account? Sign in" under the progress, first screen only (as respond.io has it today) */
+.rio-action-bar .signin{grid-column:2;justify-self:center;margin:var(--rio-space-2) 0 0;font:var(--rio-type-caption);color:var(--rio-text-2);white-space:nowrap}
+.rio-action-bar .signin a{color:var(--rio-link);text-decoration:underline}
+@media (max-width:720px){.rio-action-bar .signin{grid-column:1 / -1;grid-row:3}}

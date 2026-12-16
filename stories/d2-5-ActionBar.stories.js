@@ -11,9 +11,9 @@ const code = (left, mid, right) => ['<footer class="actionbar">', '  <div class=
 const back = '<button type="button" class="btn btn-ghost">← Back</button>';
 
 export const Step1Empty = {
-  name: 'Step 1 (Next disabled)',
+  name: 'Step 1 (Next disabled, Sign in)',
   render: () => light(live(actionbar({ step: 1, nextDisabled: true })), { bar: true }),
-  parameters: { docs: { source: { code: code('<button type="button" class="btn btn-ghost hidden">← Back</button>', '<div class="progress">…Step 1 of 3…</div>', '<button type="button" class="btn btn-primary" disabled>Next →</button>') } } },
+  parameters: { docs: { source: { code: code('<button type="button" class="btn btn-ghost hidden">← Back</button>', '<div class="progress">…Step 1 of 3…</div>', '<button type="button" class="btn btn-primary" disabled>Next →</button>').replace('</footer>', '<p class="signin">Have an account? <a href="https://app.respond.io/user/login">Sign in</a></p>\n</footer>') } } },
 };
 export const Step2 = {
   name: 'Step 2 (Back + Next)',
