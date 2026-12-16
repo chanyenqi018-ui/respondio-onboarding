@@ -1,72 +1,100 @@
 # respond.io onboarding · Product Designer assessment
 
-**Chris Chan Yen Qi** · I fixed the one problem that stops new users before they see the product.
+**Chris Chan Yen Qi** · I fixed the first problem a new user hits: a sign-up survey they cannot skip.
 
-I made two designs: **[▶ Storytelling design](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)** · **[▶ Immersive design](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)** · [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/)
+I made two designs:
 
-**Today's onboarding:** respond.io's current onboarding is a plain, tidy B2B SaaS setup form: clear and safe, but with little personality or guidance.
+| Link | What it is |
+|---|---|
+| **[▶ Storytelling design](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/)** | Prototype: 3 short steps beside a product story |
+| **[▶ Immersive design](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)** | Prototype: one calm question per screen |
+| **[Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/)** | The components and their states |
+| **[Second screen](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/second-screen/)** | Task 3: built by an AI tool from the docs |
 
-| Design | Pro | Con |
-|---|---|---|
-| Today's respond.io | Straightforward, quick onboarding | A plain, tidy B2B SaaS setup form: clear and safe, but with little personality or guidance |
-| Storytelling design | Shows what respond.io can do while you answer; only 3 short steps | More on screen at once, so it's heavier to build and maintain |
-| Immersive design | One calm question at a time, with nothing to distract you | More screens (9 steps), so it can feel longer |
+Contents: [🔍 Task 1](#-task-1--find-the-problem) · [🧱 Task 2](#-task-2--build-the-improvement) · [🤖 Task 3](#-task-3--make-it-reusable) · [🛠️ How I used AI tools](#️-how-i-used-ai-tools)
 
-## The problem (Task 1)
+## 🔍 Task 1 · Find the problem
 
-**The sign-up survey forces answers on all 3 steps. There is no Skip, and no reason is given.** New users are blocked before they see the product.
+I signed up for a free trial on 11 December and went from sign-up to the Inbox on desktop Chrome. All screenshots are in [evidence/](evidence/).
+
+### Issue 1 · The survey makes you answer before you see the product
+
+- **Where:** sign-up, setup steps 1 to 3 ([1](evidence/01-create-organization-step1of3.jpg), [2](evidence/02-about-your-organization-step2of3.jpg), [3](evidence/03-profile-step3of3.jpg)).
+- **What goes wrong:** all 3 steps have required questions. Next stays grey, there is no Skip, and no reason is given.
+- **Who it affects:** every new user, who cannot reach the product until they answer. respond.io risks losing them before they connect a channel, and forced answers make weak data.
 
 ![Current survey, step 2 of 3: both questions are required, Next is greyed out, and there is no Skip](evidence/02-about-your-organization-step2of3.jpg)
 
-*Step 2 of 3 today. Both questions are required (\*). Next is greyed out. There is no Skip.*
+### Issue 2 · The Inbox is a dead end until a channel is connected
 
-- **For users:** they must answer every required question, even "How did you hear about us?", before they get any value.
-- **For respond.io:** users who leave here never connect a channel, and forced answers give weak data.
+- **Where:** the first visit to the Inbox ([pop-up](evidence/07-inbox-empty-with-modal.jpg), [empty state](evidence/08-inbox-empty-state.jpg)).
+- **What goes wrong:** the Inbox is empty, and the only way forward is to connect a real channel. There is no way to try a reply. The pop-up's main button says "How?".
+- **Who it affects:** users who cannot connect a channel yet. They never reach a first reply, so respond.io's main value goes unseen during the trial.
 
-### The issues, ranked
+### Issue 3 · Too many things ask for attention at once
 
-| Rank | Issue seen in a real trial account (11 Dec) | Why it ranks here |
+- **Where:** the [welcome pop-up](evidence/04-welcome-modal-trial-banner.jpg) and the [checklist](evidence/05-onboarding-checklist-0of4.jpg).
+- **What goes wrong:** a welcome video, a trial banner with "Upgrade now", a toast, then 4 equal checklist items with no order or time estimate.
+- **Who it affects:** first-time users, who don't know what to do first. For respond.io, connecting a channel competes with everything else.
+
+### Ranking
+
+| Rank | Issue | Why it ranks here |
 |---|---|---|
-| 1 | The sign-up survey: required answers across 3 steps, no Skip, no reason given | Every new user hits it before seeing the product, and it is small enough to fix and test |
-| 2 | The Inbox is a dead end until a real channel is connected: no way to try a reply ([screen](evidence/08-inbox-empty-state.jpg)) | The biggest gap to first value, but it comes after the survey and needs product and channel work |
-| 3 | Competing prompts: welcome video, trial banner, pop-ups and 4 equal checklist items ([screen](evidence/04-welcome-modal-trial-banner.jpg)) | Distracting, but it does not block anyone |
+| 1 | The survey cannot be skipped | Every new user hits it, and it comes before anything else |
+| 2 | The Inbox is a dead end | The biggest gap to first value, but users only reach it after the survey |
+| 3 | Competing prompts | Distracting, but it does not block anyone |
 
-## The fix (Task 2)
+### The issue I chose: the survey
+
+It comes first, so a user who leaves here never sees the other two. It can be fixed in the onboarding screens alone and tested quickly. Issue 2 matters a lot too, but it needs channel and product work.
+
+### How I would measure it (PostHog or Pendo)
+
+- **Funnel:** `signup_completed` → `onboarding_step_viewed` (step) → `onboarding_completed` → `channel_connected` → `first_reply_sent`. Also `onboarding_question_skipped` (question).
+- **Number I expect to change:** the share of new users who finish onboarding in their first session, then the share who connect a channel in that session.
+- **It worked if:** in an A/B test against today's survey, more users finish **and** channel connections do not drop. I have no respond.io analytics, so today's funnel gives the baseline.
+- **Guardrail:** skips per question. A question most people skip moves later, or is asked again inside the product.
+
+## 🧱 Task 2 · Build the improvement
 
 ![Before: required, no Skip, no reason given. After: one question, why we ask, Skip](docs/screenshots/before-after.png)
 
+**What changed**
+
 - All 9 real questions stay: 3 grouped steps in Storytelling, one per screen in Immersive.
+- Org name is the only required question. Everything after it can be skipped.
 - Each question says in one line why we ask it.
-- Org name is the only required question; everything after it can be skipped.
 - respond.io's brand stays. This is a refreshed onboarding layer, not a new design system.
-- "Other + free text" on industry, chat goals, role and "How did you hear about us?" is my addition. It is not in respond.io's current survey.
-- Both designs have a light/dark theme toggle and a language picker with flags, placed like respond.io's own survey. Only English is live; the other languages say "not available" instead of showing unchecked translations.
+- "Other + free text" on industry, chat goals, role and "How did you hear about us?" is my addition.
+- A light/dark toggle and a language picker with flags, placed like respond.io's own survey. Only English is live; other languages say "not available" instead of showing unchecked translations.
 
-## Why I designed it this way
-- **Keep the questions, remove the pressure.** respond.io still needs the 9 answers, so I kept them all. Only the org name is required, and each question says why we ask.
+### 💡 Why I designed it this way
+
+- **Keep the questions, remove the pressure.** respond.io still needs the answers, so I kept them all and explained each one.
 - **Two designs, two bets.** Storytelling bets that showing the product while you answer keeps people going. Immersive bets that one calm question at a time feels lighter.
-- **Group by topic.** Storytelling puts the 9 questions into 3 steps: your organization, your customers, then you.
-- **Reuse, don't replace.** It keeps respond.io's brand and tokens, so it can ship without a new design system.
+- **Reuse, don't replace.** It uses respond.io's brand and tokens, so it can ship without a new design system.
 
-[Try the Storytelling design →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/design2-alternative/) · [Try the Immersive design →](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/improved-step/)
+| Design | Pro | Con |
+|---|---|---|
+| Today's respond.io | Plain, tidy and clear | Every step must be answered, with little guidance |
+| Storytelling design | Shows what respond.io can do while you answer; only 3 steps | More on screen, so heavier to build and maintain |
+| Immersive design | One calm question at a time | 9 screens, so it can feel longer |
 
-## How we'd know it worked
+**The trade-off:** when people can skip, some answers will be missing. I accept that and watch skips per question.
 
-- **Events:** `onboarding_step_viewed` (step), `onboarding_question_skipped` (question), `onboarding_completed`, `channel_connected` (channel).
-- **Test:** A/B the new flow against today's survey for new sign-ups. I have no respond.io analytics, so today's funnel is measured first as the baseline.
-- **Success:** more users finish onboarding in their first session, **and** first-session channel connections do not drop. If only the first is true, it is not a win.
-- **Guardrail:** skips per question. A question most people skip moves later, or gets asked again inside the product if the business needs it.
+**What I would do next:** test both designs with 5 people who don't know respond.io, A/B test the stronger one, then tackle issue 2 so users can try a reply before connecting a real channel.
 
-**What I'd do next:** test both designs with 5 people who don't know respond.io, A/B the stronger one, then tackle issue 2 so users can try a reply before connecting a real channel.
+## 🤖 Task 3 · Make it reusable
 
-## Reusable components (Task 3)
+5 components build the screens: **QuestionShell, StepProgress, OptionTile, TextField, ActionBar**. The [usage notes](docs/components.md) say what each is for, when not to use it, its props and states, and the general rules. The [second screen](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/second-screen/) was built from them; the exact prompt and my corrections are in [docs/prompt.md](docs/prompt.md).
 
-5 components build every screen: QuestionShell, StepProgress, OptionTile, TextField, ActionBar. See them in [Storybook](https://chanyenqi018-ui.github.io/respondio-onboarding/storybook/), read the [usage notes](docs/components.md), and see the [second screen](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/second-screen/) built from them.
+**Start using them:** include `tokens/tokens.css`, `components/layout.css`, `components/rio-components.css` and `components/rio-components.js`, then follow the usage notes. An AI tool gets the same notes as its first instruction.
 
-**How another team adopts them:** include `tokens/tokens.css`, `components/layout.css`, `components/rio-components.css` and `components/rio-components.js`, follow the [usage notes](docs/components.md), and check each state in Storybook. An AI tool gets the same notes as its first instruction.
+**Get updates:** releases are tagged, starting with `v1.0.0`. A change updates the component, its Storybook story and its usage note together. Teams stay on their tag until they choose to upgrade.
 
-**How to request a change:** open a GitHub issue with the screen, what is needed, and why the 5 components don't cover it. An accepted change updates the component, tokens, story and usage note in one pull request.
+**Ask for a change or a new component:** open a GitHub issue with the screen, what is needed, and why the 5 components don't cover it. A design owner reviews it before anyone builds a one-off.
 
-## How I used AI tools
+## 🛠️ How I used AI tools
 
-I used AI coding tools to build the prototype, the components and Storybook from my briefs. I checked every screen on desktop and phone, and fixed what was wrong. The prompt for the second screen is in [docs/prompt.md](docs/prompt.md).
+I used AI coding tools (Claude Code and Grok Bot) to build the prototypes, components and Storybook from my briefs. I reviewed the screens on desktop and phone and had them fixed where they were wrong. For Task 3, a fresh AI helper built the second screen from the usage notes alone.

@@ -32,6 +32,8 @@ Each component is a function. It takes one options object and returns a DOM node
 6. The bottom bar is always ActionBar: Back on the left, StepProgress in the middle, the main action on the right.
 7. Keep copy honest. No invented numbers or promises.
 8. Keyboard works: wrap tiles in OptionGroup, and keep a label on every field.
+9. Tokens: space with `--rio-space-1` to `--rio-space-8`. Text is `--rio-text`, helper text `--rio-text-2`, the main action and selected state `--rio-primary`, success `--rio-success` (finished states only), errors `--rio-danger`. Corners are `--rio-radius`.
+10. New screens use these components only. If none fits, request a change instead of styling a one-off.
 
 ## 1. QuestionShell
 
@@ -39,6 +41,7 @@ The centred frame for one question: eyebrow, title, helper, then the answer area
 
 - Props: `eyebrow`, `title`, `helper`, `optional` (shows the badge), `children`.
 - Don't use it for dashboards, tables, or screens with several questions.
+- States: default, or with the "Optional" badge. It has no interactive states.
 
 ```js
 main.append(QuestionShell({
@@ -55,6 +58,8 @@ Shows where the user is: dots plus "Step X of N".
 
 - Props: `current` (1-based), `total`, optional `label`.
 - Leave `progress` out of ActionBar on a single screen with no flow.
+- States: each dot is done, current or upcoming.
+- Don't use it for loading or upload progress, percentages, or a single screen.
 
 ```js
 StepProgress({ current: 4, total: 9 });
@@ -67,6 +72,8 @@ One choice in a list. Single choice (radio) or multiple (checkbox).
 - Props: `label`, `meta`, `kind` (`'single'` or `'multi'`), `selected`, `disabled`, `wide`, `compact`, `onSelect(label)`.
 - OptionGroup wraps tiles: `{ kind, cols: 1|2|3, scroll, compact, ariaLabel, children }`. It adds arrow keys.
 - For more than about 12 options, put a search TextField above, like the industry step.
+- States: default, hover, focus, selected, disabled.
+- Don't use it for actions or navigation (use ActionBar buttons) or for free text.
 
 ```js
 OptionGroup({ kind: 'single', cols: 2, ariaLabel: 'Team size', children:
@@ -80,6 +87,8 @@ Short text input: name, website, phone number, search.
 
 - Props: `id` (required), `label`, `placeholder`, `value`, `required`, `error`, `help`, `search`, `disabled`, `onInput(value)`, `onEnter(value)`.
 - Phone: wrap a `select.rio-select` and a TextField in `.rio-phone-row`. See step 8 in `screens/improved-step/`.
+- States: default, hover, focus, filled, error (`field.setError(message)`), disabled.
+- Don't use it for long multi-line text, or for picking from a short fixed list (use OptionTile).
 
 ```js
 TextField({ id: 'website', label: 'Company website', placeholder: 'https://example.com', onInput: v => answers.website = v });
@@ -91,6 +100,8 @@ The bottom bar of every flow screen: Back, progress, main action.
 
 - Props: `back` (`{label, onClick}` or null on step 1), `progress` (StepProgress props or null), `right` (up to 2 buttons: `{label, variant, disabled, loading, onClick}`).
 - The right button reads **Next →** with an answer, **Skip** when an optional question is empty, and **Get started →** on the last step.
+- States of its buttons: default, hover, focus, disabled, loading.
+- Don't use it inside a card or as navigation between product areas. It holds at most 2 buttons on the right.
 
 ```js
 bar.replaceChildren(ActionBar({
