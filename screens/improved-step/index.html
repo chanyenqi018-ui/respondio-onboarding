@@ -88,6 +88,7 @@ const COUNTRY_CODES=[['🇲🇾 +60','+60','Malaysia'],['🇸🇬 +65','+65','Si
 const blank=()=>({org:'',website:'',industry:'',size:'',customers:'',goals:[],role:'',phone:'',cc:'+60',source:''});
 
 let view='t2', step=1, done=false;
+let lastAnimatedStep=null; // entry animation plays only when the step changes
 const {h,QuestionShell,StepProgress,OptionTile,OptionGroup,TextField,ActionBar}=window.RIO;
 let doneAuto=false, donePaused=false, doneTimer=null;
 let ans=blank();
@@ -102,6 +103,8 @@ function clearDoneTimer(){clearTimeout(doneTimer);doneTimer=null;}
 function render(){
   clearDoneTimer();
   main.replaceChildren(); bar.replaceChildren(); setHash();
+  // "Skip to workspace" only from step 2 onward, once the org name exists; never on the done or workspace view.
+  document.getElementById('skipWs').hidden=!(view==='t2'&&!done&&step>=2&&ans.org.trim());
   if(view==='ws')return renderWorkspace();
   if(done)return renderDone();
   const q=Q[step-1], n=step;
@@ -136,7 +139,7 @@ function render(){
       const f=filter.trim().toLowerCase();
       const opts=q.options.filter(o=>!f||o.toLowerCase().includes(f)||o==='Other');
       const g=OptionGroup({kind:'single',scroll:true,ariaLabel:q.title,children:opts.map(o=>OptionTile({label:o,kind:'single',selected:ans.industry===o,
-        onSelect:v=>{ans.industry=v;render();}}))});
+        onSelect:v=>{ans.industry=v;render();focusTile(v);}}))});
       list.replaceChildren(g); g.__sync&&queueMicrotask(g.__sync);
     };
     const tf=TextField({id:'industry-search',label:null,placeholder:'Search industries',value:filter,search:true,onInput:v=>{filter=v;draw();},autofocus:false});
@@ -149,6 +152,8 @@ function render(){
                     else ans[q.key]=(ans[q.key]===v&&q.optional)?'':v; render(); focusTile(v);}}))});
   }
   main.append(QuestionShell({eyebrow,title:q.title,helper:q.helper,optional:q.optional,children:body}));
+  // Same step re-rendered (e.g. an option was clicked): don't replay the entry animation.
+  if(step===lastAnimatedStep)main.querySelector('.rio-question-shell').style.animation='none'; else lastAnimatedStep=step;
   drawBar();
 
   function drawBar(){
@@ -208,10 +213,10 @@ function renderWorkspace(){
       h('span',{class:'done-sep','aria-hidden':'true'}),
       h('a',{class:'done-link is-primary',href:'../second-screen/index.html'},'Connect your first channel →'))));
 }
-function replay(){clearDoneTimer();ans=blank();filter='';step=1;done=false;doneAuto=false;donePaused=false;view='t2';render();}
+function replay(){clearDoneTimer();ans=blank();filter='';step=1;done=false;doneAuto=false;donePaused=false;view='t2';lastAnimatedStep=null;render();}
 
 
-document.getElementById('skipWs').onclick=()=>{view='t2';done=true;doneAuto=true;donePaused=false;render();};
+document.getElementById('skipWs').onclick=()=>{if(!ans.org.trim())return;view='t2';done=true;doneAuto=true;donePaused=false;render();};
 /* deep links: #task2-step1 … #task2-step9, #task2-done, #workspace */
 (function init(){const m=location.hash.match(/task2-step(\d+)/);
   if(location.hash==='#workspace'){view='ws';} else if(location.hash==='#task2-done'){done=true;doneAuto=false;} else if(m)step=Math.min(TOTAL,Math.max(1,+m[1]));

@@ -34,6 +34,7 @@ const main=document.getElementById('main'), bar=document.getElementById('bar'), 
 function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('show'),2400);}
 function focusTile(label){const t=[...document.querySelectorAll('.rio-option-tile')].find(x=>x.dataset.label===label);if(t){t.tabIndex=0;t.focus();}}
 let channel='';
+let entered=false; // entry animation plays once, not on every option click
 function render(){renderTask3();}
 /* =====================================================================
    Task 3: "Connect your first channel". Same components, no new CSS.
@@ -48,6 +49,7 @@ function renderTask3(){
     onSelect:v=>{channel=v;renderTask3Keep(v);}}))});
   main.replaceChildren(QuestionShell({eyebrow:'First channel · Optional',title:'Which channel do you want to connect first?',
     helper:'Pick one to start. Setup times are honest estimates. You can add more channels later.',children:g}));
+  if(entered)main.querySelector('.rio-question-shell').style.animation='none'; entered=true;
   drawT3Bar();
 }
 function renderTask3Keep(v){render();focusTile(v);}
