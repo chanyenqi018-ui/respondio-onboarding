@@ -1,5 +1,5 @@
 import { box, state } from './demo.js';
-const { OptionTile, OptionGroup } = window.RIO;
+const { OptionTile, OptionGroup, TextField } = window.RIO;
 
 export default {
   tags: ['!dev'],
@@ -84,4 +84,16 @@ export const WideWithMeta = {
     '    <span class="rio-option-tile__meta">~2 min · Paste 1 script</span>',
     '  </span>',
     '</button>'].join('\n') } } },
+};
+
+export const NoAnswer = {
+  name: 'Error: Next with no answer',
+  render: () => { const w = singleGroup(OPTS, ''); const t = document.createElement('div'); t.setAttribute('role', 'status'); t.style.cssText = 'display:inline-block;margin-top:16px;padding:10px 16px;border-radius:8px;background:#1C1D21;color:#fff;font-size:13px;font-weight:500'; t.textContent = 'Choose an answer to continue.'; const b = document.createElement('div'); b.style.textAlign = 'center'; b.append(w, t); return box('dark', b, { width: 'md' }); },
+  parameters: { docs: { source: { code: '<div class="toast show" role="status">Choose an answer to continue.</div>' } } },
+};
+export const Other = {
+  name: 'Other, with "Please specify"',
+  render: () => { const w = document.createElement('div'); const tf = TextField({ id: 'd1-other', label: null, placeholder: 'Please specify' }); tf.classList.add('other-wrap'); tf.input.setAttribute('aria-label', 'Please specify');
+    w.append(OptionGroup({ kind: 'single', cols: 2, ariaLabel: 'Industry', children: ['Healthcare', 'Education', 'Real Estate', 'Other'].map((o) => OptionTile({ label: o, kind: 'single', selected: o === 'Other' })) }), tf); return box('dark', w, { width: 'md' }); },
+  parameters: { docs: { source: { code: tileCode('Other', 'single', true) + '\n<div class="rio-text-field other-wrap">\n  <input class="rio-text-field__input" placeholder="Please specify" aria-label="Please specify">\n</div>' } } },
 };

@@ -1,4 +1,4 @@
-import { light, chipGroup, bindChips, chip } from './d2-helpers.js';
+import { light, chipGroup, bindChips, chip, html } from './d2-helpers.js';
 import { state } from './demo.js';
 
 export default {
@@ -28,4 +28,16 @@ export const MultiSelect = {
   name: 'Multi-select',
   render: () => light(bindChips(chipGroup(['Assist with online checkout', 'Booking appointments', 'Customer support', 'Receive payment'], { kind: 'multi', selected: ['Booking appointments'] })), { width: 'md' }),
   parameters: { docs: { source: { code: chip('Booking appointments', { kind: 'multi', checked: true }) } } },
+};
+
+export const NoAnswer = {
+  name: 'Error: no answer, Next disabled',
+  render: () => { const w = document.createElement('div'); w.append(bindChips(chipGroup(SIZES)), html('<div style="margin-top:16px"><button type="button" class="btn btn-primary" disabled>Next →</button></div>')); return light(w, { width: 'md' }); },
+  parameters: { docs: { source: { code: '<button type="button" class="btn btn-primary" disabled>Next →</button>' } } },
+};
+const otherHtml = '<div class="other-wrap"><input class="other-input" type="text" placeholder="Please specify" aria-label="Please specify" autocomplete="off"></div>';
+export const Other = {
+  name: 'Other, with "Please specify"',
+  render: () => { const w = document.createElement('div'); w.append(bindChips(chipGroup(['Healthcare', 'Education', 'Real Estate', 'Other'], { selected: ['Other'] })), html(otherHtml)); return light(w, { width: 'md' }); },
+  parameters: { docs: { source: { code: chip('Other', { checked: true }) + '\n' + otherHtml } } },
 };

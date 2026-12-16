@@ -39,6 +39,18 @@ import * as S from './d1-3-OptionTile.stories.js';
 
 <Canvas of={S.WideWithMeta} sourceState="hidden" />
 
+### Error: Next with no answer
+
+A required question with nothing picked. Clicking Next shows this message and stays on the question.
+
+<Canvas of={S.NoAnswer} sourceState="hidden" />
+
+### Other, with "Please specify"
+
+Picking Other opens a short text box, so nobody is forced into a wrong answer.
+
+<Canvas of={S.Other} sourceState="hidden" />
+
 ## Props
 
 <table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>label</code></td><td>Text on the tile.</td></tr><tr><td><code>meta</code></td><td>Optional second line.</td></tr><tr><td><code>kind</code></td><td>'single' (radio) or 'multi' (checkbox).</td></tr><tr><td><code>selected</code></td><td>Marks the tile as chosen.</td></tr><tr><td><code>disabled</code></td><td>Greys it out.</td></tr><tr><td><code>onSelect(label)</code></td><td>Called when the tile is clicked.</td></tr></tbody></table>

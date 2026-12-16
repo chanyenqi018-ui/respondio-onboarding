@@ -81,7 +81,9 @@ One choice in a list. Single choice (radio) or multiple (checkbox).
 - For more than about 12 options, put a search TextField above, like the industry step.
 - States: default, hover, focus, selected, disabled.
 - Don't use it for actions or navigation (use ActionBar buttons) or for free text.
-- Consent tick: use one `multi`, `wide` tile (last screen of the Immersive design). Keep Next disabled until it is ticked.
+- Consent tick: use one `multi`, `wide` tile (last screen of the Immersive design). Keep Next disabled until it is ticked; a click anyway says "Tick the box to continue."
+- No answer: on a required question, a click on Next says "Choose an answer to continue." and stays put.
+- Other: picking Other opens a TextField (class `other-wrap`, placeholder "Please specify") under the options.
 
 ```js
 OptionGroup({ kind: 'single', cols: 2, ariaLabel: 'Team size', children:

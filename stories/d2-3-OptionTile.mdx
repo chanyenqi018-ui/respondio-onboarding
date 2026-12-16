@@ -31,6 +31,18 @@ import * as S from './d2-3-OptionTile.stories.js';
 
 <Canvas of={S.MultiSelect} sourceState="hidden" />
 
+### Error: no answer, Next disabled
+
+Until every required question has an answer, Next stays disabled.
+
+<Canvas of={S.NoAnswer} sourceState="hidden" />
+
+### Other, with "Please specify"
+
+Picking Other opens a short text box, so nobody is forced into a wrong answer.
+
+<Canvas of={S.Other} sourceState="hidden" />
+
 ## Props
 
 <table className="doc-props"><thead><tr><th>Prop</th><th>What it does</th></tr></thead><tbody><tr><td><code>.chip</code></td><td>One pill choice.</td></tr><tr><td><code>aria-checked</code></td><td>"true" when selected.</td></tr><tr><td><code>data-kind</code></td><td>'single' (round mark) or 'multi' (square mark).</td></tr></tbody></table>
