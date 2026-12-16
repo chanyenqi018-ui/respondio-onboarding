@@ -96,6 +96,7 @@ Short text input: name, website, phone number, search.
 - Props: `id` (required), `label`, `placeholder`, `value`, `required`, `error`, `help`, `search`, `disabled`, `onInput(value)`, `onEnter(value)`.
 - Phone: wrap a `select.rio-select` and a TextField in `.rio-phone-row`. See step 8 in `screens/improved-step/`.
 - States: default, hover, focus, filled, error (`field.setError(message)`), disabled.
+- Errors: a required field may not be empty. An optional one may be empty, but not wrong: a phone number needs 7 to 15 digits and no letters, a website needs a domain. Say what to do, for example "Use numbers only, or leave it empty."
 - Don't use it for long multi-line text, or for picking from a short fixed list (use OptionTile).
 
 ```js

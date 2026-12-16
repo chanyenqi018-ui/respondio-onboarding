@@ -31,9 +31,23 @@ import * as S from './d2-4-TextField.stories.js';
 
 <Canvas of={S.Optional} sourceState="hidden" />
 
-### Error
+### Error: required field empty
 
 <Canvas of={S.Error} sourceState="hidden" />
+
+### Error: wrong phone number
+
+The phone number is optional, so empty is fine. A wrong one is not.
+
+<Canvas of={S.WrongPhone} sourceState="hidden" />
+
+### Error: letters in phone number
+
+<Canvas of={S.PhoneLetters} sourceState="hidden" />
+
+### Error: wrong website
+
+<Canvas of={S.WrongWebsite} sourceState="hidden" />
 
 ### Search
 

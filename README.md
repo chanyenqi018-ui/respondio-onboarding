@@ -60,6 +60,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 - One safety line on the first screen: "Your answers are safe. We use them to improve your experience."
 - One tick on the last step, so users confirm they know why they were asked. The first screen links respond.io's Privacy Policy and Terms of Service.
 - More design than a standard form: Storytelling shows the product beside the questions, and Immersive asks one question per screen.
+- Wrong input is caught: letters or too few digits in the phone number, or a website with no domain, show an error. Both fields can still be left empty.
 - respond.io's brand stays. "Other + free text", the light/dark toggle and the language picker are my additions. Only English is live.
 
 ### 💡 Why I designed it this way

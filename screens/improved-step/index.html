@@ -111,6 +111,9 @@ function otherField(key){
   return tf;
 }
 
+/* Website and phone are optional: empty is fine, a wrong value is not */
+function phoneError(v){v=String(v||'').trim();if(!v)return '';if(/[^0-9\s()+-]/.test(v))return 'Use numbers only, or leave it empty.';var d=v.replace(/\D/g,'').length;return d<7||d>15?'Enter a valid phone number, or leave it empty.':'';}
+function webError(v){v=String(v||'').trim();if(!v)return '';return /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(v)?'':'Enter a website like example.com, or leave it empty.';}
 let view='t2', step=1, done=false;
 let lastAnimatedStep=null; // entry animation plays only when the step changes
 const {h,QuestionShell,StepProgress,OptionTile,OptionGroup,TextField,ActionBar}=window.RIO;
@@ -142,7 +145,8 @@ function render(){
   } else if(q.type==='website'){
     const tf=TextField({id:'website',label:'Company website',placeholder:'https://example.com',value:ans.website,autofocus:true,
       onInput:v=>{ans.website=v;setNext();},onEnter:()=>goNext()});
-    body=tf;
+    tf.input.addEventListener('change',()=>tf.setError(webError(ans.website)));
+    body=tf; window.__tf=tf;
   } else if(q.type==='phone'){
     const sel=h('select',{class:'rio-select',id:'phone-cc','aria-label':'Country code'},
       COUNTRY_CODES.map(([txt,code,name])=>h('option',{value:code,selected:ans.cc===code},txt)));
@@ -151,6 +155,7 @@ function render(){
     const tf=TextField({id:'phone',label:null,placeholder:'12 345 6789',value:ans.phone,autofocus:true,
       onInput:v=>{ans.phone=v;setNext();},onEnter:()=>goNext()});
     tf.input.type='tel'; tf.input.setAttribute('aria-label','Phone number'); tf.input.setAttribute('inputmode','tel');
+    tf.input.addEventListener('change',()=>tf.setError(phoneError(ans.phone))); window.__tf=tf;
     const lock=h('span',{'aria-hidden':'true',style:'display:inline-flex'});
     lock.innerHTML='<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
     body=h('div',{},
@@ -205,6 +210,8 @@ function focusTile(label){const t=[...document.querySelectorAll('.rio-option-til
 function goNext(){
   const q=Q[step-1];
   if(q.required&&!hasAnswer(q)){if(q.key!=='org'){toast('Choose an answer to continue.');return;} window.__tf&&window.__tf.setError('Enter your organization name to continue.');window.__tf&&window.__tf.input.focus();return;}
+  const wrong=q.type==='phone'?phoneError(ans.phone):q.type==='website'?webError(ans.website):'';
+  if(wrong){window.__tf.setError(wrong);window.__tf.input.focus();return;}
   if(step===TOTAL&&!ans.consent){toast('Tick the box to continue.');setTimeout(()=>focusTile(CONSENT),0);return;}
   if(step<TOTAL){step++;filter='';render();} else finish();
 }
