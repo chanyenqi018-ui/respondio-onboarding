@@ -87,7 +87,7 @@ It comes first, so a user who leaves here never sees the other two. It can be fi
 
 ## 🤖 Task 3 · Make it reusable
 
-5 components build the screens: **QuestionShell, StepProgress, OptionTile, TextField, ActionBar**. The [usage notes](docs/components.md) say what each is for, when not to use it, its props and states, and the general rules. The [second screen](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/second-screen/) was built from them; the exact prompt and my corrections are in [docs/prompt.md](docs/prompt.md).
+5 components: **QuestionShell, StepProgress, OptionTile, TextField, ActionBar**. The Immersive design and the second screen run on them and on the tokens. The Storytelling design is a layout exploration with its own page styles; its Storybook pages recreate its parts. The [usage notes](docs/components.md) say what each is for, when not to use it, its props and states, and the general rules. The [second screen](https://chanyenqi018-ui.github.io/respondio-onboarding/screens/second-screen/) was built from them; the exact prompt and my corrections are in [docs/prompt.md](docs/prompt.md).
 
 **Start using them:** include `tokens/tokens.css`, `components/layout.css`, `components/rio-components.css` and `components/rio-components.js`, then follow the usage notes (add `components/prefs.css` and `prefs.js` for theme and language). An AI tool gets the same notes as its first instruction.
 

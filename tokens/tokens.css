@@ -42,3 +42,19 @@
   /* Motion */
   --rio-ease:cubic-bezier(.4,0,.2,1); --rio-fast:.15s; --rio-medium:.25s;
 }
+
+/* fills and states used by the 5 components */
+:root{
+  --rio-fill-06:rgba(255,255,255,.06);
+  --rio-fill-07:rgba(255,255,255,.07);
+  --rio-fill-08:rgba(255,255,255,.08);
+  --rio-fill-10:rgba(255,255,255,.1);
+  --rio-fill-20:rgba(255,255,255,.2);
+  --rio-fill-30:rgba(255,255,255,.3);
+  --rio-fill-35:rgba(255,255,255,.35);
+  --rio-step-done:rgba(109,164,255,.7);
+  --rio-danger-ring:rgba(255,59,48,.2);
+  --rio-menu:#14101c;
+  --rio-bar-bg:rgba(6,1,14,.5);
+  --rio-on-primary:#fff;
+}
