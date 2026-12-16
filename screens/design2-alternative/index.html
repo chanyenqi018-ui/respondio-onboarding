@@ -419,6 +419,12 @@
   @media (min-height:1000px){.privacy.safe{margin-top:88px}}
   @media (min-width:901px) and (max-width:1100px){.grp{margin-bottom:28px}.privacy.safe{margin-top:28px}}
   @media (max-width:900px){.grp{margin-bottom:28px}.privacy.safe{margin-top:36px}}
+  /* Sign-in sits under the bar without making it taller, so Next and the dots stay put on every step */
+  @media (min-width:901px){
+    .actionbar{position:relative}
+    .actionbar .signin{grid-column:1 / -1;grid-row:auto;position:absolute;left:0;right:0;bottom:6px;margin:0;text-align:center;transform:none;pointer-events:none}
+    .actionbar .signin a{pointer-events:auto}
+  }
 </style>
 <link rel="stylesheet" href="../../components/prefs.css">
 </head>

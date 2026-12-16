@@ -126,3 +126,4 @@
 /* "Other" picked: a "Please specify" TextField under the options */
 .other-wrap{margin-top:12px}
 .other-wrap .rio-text-field__msg:empty{display:none}
+@media (min-width:721px){.rio-action-bar{position:relative}.rio-action-bar .signin{grid-column:1 / -1;grid-row:auto;position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;transform:none;pointer-events:none}.rio-action-bar .signin a{pointer-events:auto}}
