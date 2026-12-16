@@ -28,6 +28,9 @@
 @keyframes drawTick{to{stroke-dashoffset:0}}
 .done-title{font:var(--rio-type-display);letter-spacing:var(--rio-tracking-display);margin-bottom:var(--rio-space-3);animation:rise .45s var(--rio-ease) .25s both}
 .done-sub{font:var(--rio-type-body);color:var(--rio-text-3);animation:rise .45s var(--rio-ease) .4s both}
+.done-title .who{display:block;margin-bottom:6px;font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:#1B70FF;overflow-wrap:anywhere}
+.done-proto{margin-top:6px;font-size:12px;opacity:.8}
+@media (max-width:720px){.done-title .who{font-size:40px}}
 .done-progress{width:180px;height:2px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:22px}
 .done-progress i{display:block;height:100%;width:0;border-radius:2px;background:var(--rio-success);opacity:.85}
 .done-progress.is-running i{animation:fillBar 1.8s linear forwards}
@@ -200,7 +203,7 @@ function renderDone(){
   const openBtn=h('button',{type:'button',class:'done-link is-primary',id:'doneOpen'},'Open workspace now →');
   main.append(h('section',{class:'done',id:'task2-done',role:'status','aria-live':'polite'},
     h('div',{class:'done-check'},svg),
-    h('h1',{class:'done-title'},name+' is ready'),
+    h('h1',{class:'done-title'},h('span',{class:'who'},name),' is ready'),
     h('p',{class:'done-sub'},donePaused?'Paused.':'Taking you to your workspace...'),
     prog,
     h('div',{class:'done-links'},pauseBtn,h('span',{class:'done-sep','aria-hidden':'true'}),openBtn)));
@@ -217,9 +220,9 @@ function renderDone(){
 function renderWorkspace(){
   const name=ans.org.trim()||'Your workspace';
   main.append(h('section',{class:'done'},
-    h('p',{class:'rio-question-shell__eyebrow'},name),
-    h('h1',{class:'done-title'},'Welcome to your workspace'),
-    h('p',{class:'done-sub'},'Prototype: this is where the respond.io homepage opens.'),
+    ans.org.trim()?h('h1',{class:'done-title'},'Welcome, ',h('span',{class:'who'},name)):h('h1',{class:'done-title'},'Welcome'),
+    h('p',{class:'done-sub'},'Your workspace is ready for your first customer chat.'),
+    h('p',{class:'done-sub done-proto'},'Prototype: this is where the respond.io homepage opens.'),
     h('div',{class:'done-links'},
       h('button',{type:'button',class:'done-link',onclick:replay},'Replay flow'),
       h('span',{class:'done-sep','aria-hidden':'true'}),

@@ -36,7 +36,7 @@ I made two designs: **[▶ Storytelling design](https://chanyenqi018-ui.github.i
 - Org name is the only required question; everything after it can be skipped.
 - respond.io's brand stays. This is a refreshed onboarding layer, not a new design system.
 - "Other + free text" on industry, chat goals, role and "How did you hear about us?" is my addition. It is not in respond.io's current survey.
-- Both designs have a light/dark theme toggle and a language picker (English, Bahasa Melayu, 简体中文), like respond.io's own survey.
+- Both designs have a light/dark theme toggle and a language picker with flags, placed like respond.io's own survey. Only English is live; the other languages say "not available" instead of showing unchecked translations.
 
 ## Why I designed it this way
 - **Keep the questions, remove the pressure.** respond.io still needs the 9 answers, so I kept them all. Only the org name is required, and each question says why we ask.

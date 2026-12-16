@@ -198,3 +198,33 @@ html[data-theme="light"] .sb-demo--light .d2 .search input,
 html[data-theme="light"] .sb-demo--light .d2 .chip:not([aria-checked="true"]){border-color:#7E8A99}
 html[data-theme="light"] .sb-demo--light .d2 input::placeholder{color:#5F6B7A}
 .sb-demo--light .d2 .btn-primary:disabled{background:#DCE3EE;color:#4B5563}
+
+/* Flags and the "not available" note */
+.rio-lang__flag{font-size:15px;line-height:1}
+.rio-lang__menu{min-width:190px}
+.rio-lang__menu li{display:flex;align-items:center;gap:10px}
+.rio-lang__menu li[aria-selected="true"]::after{float:none;margin-left:auto}
+.rio-lang__note{position:absolute;right:0;top:calc(100% + 6px);z-index:19;width:max-content;max-width:min(260px,80vw);margin:0;padding:8px 12px;
+  border-radius:8px;border:1px solid var(--prefs-line);background:var(--prefs-menu);color:var(--prefs-ink);box-shadow:0 12px 28px -8px rgba(0,0,0,.25);
+  font:500 13px/18px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.rio-lang__note:empty{display:none}
+
+/* Light theme is plain white: no tint and no background glows */
+html[data-theme="light"] body[data-design="1"]{--rio-bg:#FFFFFF}
+html[data-theme="light"] body[data-design="1"] .bg{display:none}
+html[data-theme="light"] body[data-design="1"] .rio-action-bar{background:#fff}
+/* keep the selected tile and focused field blue on top of the stronger grey borders */
+html[data-theme="light"] body[data-design="1"] .rio-option-tile[aria-checked="true"],
+html[data-theme="light"] body[data-design="1"] .rio-text-field__input:focus{border-color:#1B70FF}
+
+/* Immersive dark: slightly stronger borders and placeholder text */
+html[data-theme="dark"] body[data-design="1"] .rio-text-field__input:not(:focus),
+html[data-theme="dark"] body[data-design="1"] .rio-option-tile:not([aria-checked="true"]),
+html[data-theme="dark"] body[data-design="1"] .rio-select:not(:focus){border-color:rgba(255,255,255,.38)}
+html[data-theme="dark"] body[data-design="1"] .rio-text-field__input::placeholder{color:#A9ADB8}
+
+/* Storytelling on small screens: keep Next in view at the bottom while the questions scroll */
+@media (max-width:900px){
+  body[data-design="2"] .actionbar{position:sticky;bottom:0;z-index:5;background:#fff;border-top:1px solid #E3E8EF;padding-top:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  html[data-theme="dark"] body[data-design="2"] .actionbar{background:#0B0812;border-top-color:#2A2D36}
+}
