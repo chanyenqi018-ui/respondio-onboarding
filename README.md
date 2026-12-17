@@ -31,16 +31,23 @@ I signed up for a free trial on 11 December and went from sign-up to the Inbox o
 - **What the user sees:** plain fields, dropdowns and radio buttons, like most B2B software sign-ups. No glimpse of the product, and no hint of what the answers will change.
 - **Who it affects:** new users, who get little reason to feel the form is worth finishing. respond.io misses its first chance to show what it does.
 
+### Potential Issue 3 · The last step ends without a warm, personal welcome
+
+- **Where:** right after **Get started** on step 3 ([welcome](evidence/04-welcome-modal-trial-banner.jpg)).
+- **What the user sees:** the app opens at once with a "Welcome to respond.io!" pop-up about the trial and its features, a "trial ends in 7 days" banner and a pop-up notice, all at the same time. Nothing greets them by name or by their organization, or says their workspace is ready.
+- **Who it affects:** every new user, at the moment they finish. They just shared their details, and the first thing back is about the plan, not about them.
+
 ### Ranking
 
 | Rank | Issue | Why it ranks here |
 |---|---|---|
 | 1 | Users are not told why | It is about trust, and it comes first |
 | 2 | A standard form that shows no value | It affects motivation, but matters less once users trust the questions |
+| 3 | No warm, personal welcome at the end | It shapes the first feeling in the product, but comes after the questions are answered |
 
 ### The issue I chose: telling users why
 
-Trust comes before anything else in the product. It can be fixed with clear words, without changing what respond.io asks or adding a step. The two designs also explore answers to issue 2.
+Trust comes before anything else in the product. It can be fixed with clear words, without changing what respond.io asks or adding a step. The two designs also explore answers to issues 2 and 3.
 
 ### How I would measure it (PostHog or Pendo)
 
@@ -58,6 +65,7 @@ Trust comes before anything else in the product. It can be fixed with clear word
 - The same questions, and the same required and optional fields as today.
 - Every step says why we ask.
 - One safety line on the first screen: "Your answers are safe. We use them to improve your experience."
+- A warm ending: both designs greet the organization by name and say the workspace is ready, before the app opens.
 - More design than a standard form: Storytelling shows the product beside the questions, and Immersive asks one question per screen.
 - Wrong input is caught: letters or too few digits in the phone number, or a website with no domain, show an error. Both fields can still be left empty.
 - respond.io's "Have an account? Sign in" stays on the first screen.
